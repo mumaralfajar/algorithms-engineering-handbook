@@ -287,6 +287,14 @@ jobs:
               03-typescript/bagian-6-string-geometri-dan-probabilistik/34-probabilistic-data-structures/kode
               03-typescript/bagian-6-string-geometri-dan-probabilistik/35-consistent-hashing-dan-lsm-tree/kode
               03-typescript/bagian-6-string-geometri-dan-probabilistik/36-persistent-data-structures/kode
+          - batch: Bagian VII (M37-M42)
+            targets: |
+              03-typescript/bagian-7-kompleksitas-dan-topik-khusus/37-kelas-p-np-dan-verifikasi/kode
+              03-typescript/bagian-7-kompleksitas-dan-topik-khusus/38-np-completeness-dan-reduksi/kode
+              03-typescript/bagian-7-kompleksitas-dan-topik-khusus/39-approximation-algorithms/kode
+              03-typescript/bagian-7-kompleksitas-dan-topik-khusus/40-randomized-dan-online-algorithms/kode
+              03-typescript/bagian-7-kompleksitas-dan-topik-khusus/41-parallel-dan-lock-free-algorithms/kode
+              03-typescript/bagian-7-kompleksitas-dan-topik-khusus/42-optimasi-v8-typedarray-dan-wasm/kode
           - batch: Capstone Full-Text Search Engine
             targets: |
               03-typescript/capstone-search-engine/kode

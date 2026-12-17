@@ -1,4 +1,3 @@
-<!-- status:draft -->
 # Capstone · Mini Full-Text Search Engine
 
 > **Track:** TypeScript 7 (Node.js 24) · Dibangun bertahap dalam 5 milestone (`M1`–`M5`)
@@ -25,6 +24,7 @@ Proyek akhir Track TypeScript adalah membangun **Mini Full-Text Search Engine** 
 - **Milestone M2 (Selesai):** Menambahkan `RadixAutocomplete` (Compressed Radix Tree berbobot untuk autocomplete prefix instan), `PopularityFenwick` berbasis `Int32Array` untuk skor klik & query rentang $O(\log N)$, serta fasad `SearchEngineM2`.
 - **Milestone M3 (Selesai):** Menambahkan `levenshteinDistance` & `fuzzyMatchTerms` (Levenshtein Edit Distance DP space-optimized $O(\min(m, n))$ dengan early cutoff), `TopKMinHeap` ($O(N \log K)$ tanpa sort penuh), serta fasad `SearchEngineM3` untuk pencarian toleran typo dan pemeringkatan Top-$K$.
 - **Milestone M4 (Selesai):** Menambahkan `computePageRank` (Power Iteration pada `Float64Array` ganda dengan penanganan dangling nodes untuk kekekalan massa probabilitas $\sum PR = 1.0$) serta fasad `SearchEngineM4` yang menggabungkan relevansi fuzzy, popularitas Fenwick, dan otoritas graf PageRank.
+- **Milestone M5 (Selesai):** Menambahkan `kmpSearch`, `AhoCorasickScanner` untuk pemindaian multi-frasa $O(n + z)$, `buildSuffixArrayAndLcp` (Suffix Array + Kasai LCP), `Bm25Index` (Okapi BM25), serta fasad final `SearchEngineM5` dengan suite micro-benchmark.
 
 ```powershell
 Set-Location kode

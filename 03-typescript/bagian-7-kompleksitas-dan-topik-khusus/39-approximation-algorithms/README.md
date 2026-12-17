@@ -1,15 +1,64 @@
-<!-- kerangka:stub -->
 # Modul 39 · Approximation algorithms, rasio aproksimasi & FPTAS
 
-> **Track:** TypeScript (TypeScript 7 / Node.js 24) · **Bagian VII:** Teori kompleksitas & optimasi runtime · **Estimasi:** ±4 jam · **Status:** Belum ditulis (Fase 7)
+> **Track:** TypeScript (TypeScript 7 / Node.js 24) · **Bagian VII:** Teori kompleksitas & optimasi runtime · **Estimasi:** ±4 jam
 
-Halaman ini masih kerangka. Isi lengkapnya ditulis pada Fase 7 mengikuti [template modul](../../../_template/README-modul.md) dan [panduan penulisan](../../../PANDUAN-PENULISAN.md).
+Ketika masalah optimasi bersifat NP-Hard dan $\text{P} \neq \text{NP}$, kita memerlukan **approximation algorithm** waktu polinomial dengan **jaminan rasio aproksimasi matematis** serta **FPTAS** (Fully Polynomial-Time Approximation Scheme).
 
-## Cakupan yang direncanakan
+---
 
-- 2-approximation Vertex Cover
-- Metric TSP 2-approx & Christofides 1.5-approx
-- PTAS & FPTAS untuk Knapsack
+## Tujuan pembelajaran
+
+Setelah menyelesaikan modul ini, Anda mampu:
+
+1. Membuktikan rasio $2$-approximation untuk **Vertex Cover** menggunakan batas bawah maximal matching.
+2. Membuktikan rasio $2$-approximation untuk **Metric TSP** (Prim MST + preorder walk) dan memahami peningkatan ke $1.5$-approximation pada **Christofides**.
+3. Mengimplementasikan **FPTAS** untuk 0/1 Knapsack dengan galat terkendali $\epsilon \in (0, 1)$ dalam waktu $O(n^3 / \epsilon)$ di TypeScript 7.
+
+---
+
+## Fondasi teori & pembuktian
+
+### 1. Vertex Cover 2-Approximation
+
+Memilih sisi belum tercakup dan memasukkan kedua ujungnya menghasilkan maximal matching $M$. Setiap vertex cover optimal wajib memuat minimal satu simpul per sisi di $M$, sehingga $\text{OPT} \ge |M|$, sementara ukuran cover kita $2|M| \le 2 \cdot \text{OPT}$.
+
+### 2. Metric TSP 2-Approx & Christofides 1.5-Approx
+
+Dengan ketaksamaan segitiga: $w(\text{MST}) \le \text{OPT}$. Penelusuran preorder DFS melewati setiap sisi MST dua kali ($2 \cdot w(\text{MST})$), dan shortcutting tidak pernah menambah panjang jalur sehingga total biaya $\le 2 \cdot \text{OPT}$. Algoritma **Christofides** memperbaiki batas ini menjadi $1.5 \cdot \text{OPT}$ melalui minimum weight perfect matching pada simpul berderajat ganjil di MST.
+
+```mermaid
+flowchart TD
+    Q1{"Apakah graf memenuhi ketaksamaan segitiga?"} -->|Tidak| R1["Tidak ada aproksimasi polinomial rasio konstan (kecuali P = NP)"]
+    Q1 -->|Ya| Q2{"Perlu rasio <= 1.5 dari OPT?"}
+    Q2 -->|Tidak| R2["Gunakan MST Preorder Walk (2-Approx)"]
+    Q2 -->|Ya| R3["Gunakan Christofides: MST + Odd Matching (1.5-Approx)"]
+```
+
+### 3. FPTAS untuk 0/1 Knapsack
+
+Dengan faktor skala $K = \frac{\epsilon \cdot v_{\max}}{n}$ dan nilai $v'_i = \lfloor v_i / K \rfloor$, DP terindeks nilai berjalan dalam $O(n^3 / \epsilon)$ dan menjamin $\text{val}(S) \ge (1 - \epsilon) \cdot \text{OPT}$.
+
+> [!IMPORTANT]
+> **Di dunia nyata:** Mesin perutean logistik memakai tur 2-Approx / Christofides sebagai inisialisasi cepat sebelum disempurnakan dengan local search 2-Opt atau Lin-Kernighan.
+
+> [!WARNING]
+> **Jebakan:** Jaminan rasio Metric TSP tidak berlaku jika jarak melanggar ketaksamaan segitiga atau graf bersifat berarah asimetris.
+
+---
+
+## Implementasi & pengujian (TypeScript 7)
+
+Project mandiri modul ini berada di [kode/package.json](kode/package.json):
+
+- [approximationAlgorithms.ts](kode/src/approximationAlgorithms.ts): `vertexCover2Approx`, `metricTsp2Approx`, dan `knapsackFptas`.
+- [approximationAlgorithms.test.ts](kode/tests/approximationAlgorithms.test.ts): pengujian diferensial terhadap oracle eksak Vertex Cover, Held-Karp TSP, dan Knapsack DP.
+
+```powershell
+Set-Location kode
+pnpm install --frozen-lockfile
+pnpm run typecheck
+pnpm test
+```
 
 ---
 

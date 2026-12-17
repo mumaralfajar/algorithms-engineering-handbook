@@ -1,15 +1,62 @@
-<!-- kerangka:stub -->
 # Modul 40 · Randomized (Las Vegas vs Monte Carlo) & online algorithms
 
-> **Track:** TypeScript (TypeScript 7 / Node.js 24) · **Bagian VII:** Teori kompleksitas & optimasi runtime · **Estimasi:** ±3 jam · **Status:** Belum ditulis (Fase 7)
+> **Track:** TypeScript (TypeScript 7 / Node.js 24) · **Bagian VII:** Teori kompleksitas & optimasi runtime · **Estimasi:** ±3 jam
 
-Halaman ini masih kerangka. Isi lengkapnya ditulis pada Fase 7 mengikuti [template modul](../../../_template/README-modul.md) dan [panduan penulisan](../../../PANDUAN-PENULISAN.md).
+Modul ini membahas dua paradigma penting di luar algoritma deterministik offline: **randomized algorithm** (Las Vegas vs Monte Carlo dan amplifikasi probabilitas) serta **online algorithm** (pengambilan keputusan tanpa mengetahui masukan masa depan dengan jaminan **competitive ratio**).
 
-## Cakupan yang direncanakan
+---
 
-- Amplifikasi probabilitas sukses
-- Miller-Rabin primality test
-- Competitive analysis: Ski Rental & LRU Paging
+## Tujuan pembelajaran
+
+Setelah menyelesaikan modul ini, Anda mampu:
+
+1. Membedakan **Las Vegas** (selalu benar, waktu ekspektasi cepat) dan **Monte Carlo** (waktu terjamin, peluang galat terkendali).
+2. Mengamplifikasi akurasi Monte Carlo menjadi $1 - 4^{-k}$ melalui pengulangan independen.
+3. Mengimplementasikan **Miller-Rabin primality test** berbasis `bigint` yang deterministik untuk bilangan $< 2^{64}$.
+4. Menganalisis **competitive ratio** pada **Ski Rental** ($2$-competitive) dan **LRU Paging** ($k$-competitive terhadap Belady Optimal).
+
+---
+
+## Fondasi teori & pembuktian
+
+### 1. Amplifikasi probabilitas & Miller-Rabin
+
+Pada uji keprimaan Miller-Rabin, jika $n$ komposit ganjil maka minimal $3/4$ basis $a \in [2, n-2]$ merupakan saksi komposit. Dengan $k$ basis independen, peluang komposit lolos turun menjadi $\le 4^{-k}$. Untuk bilangan 64-bit ($< 2^{64}$), 12 basis prima pertama `{2, 3, ..., 37}` menghasilkan akurasi **100% deterministik**.
+
+### 2. Competitive analysis: Ski Rental & LRU Paging
+
+- **Ski Rental:** Menyewa $B - 1$ hari lalu membeli pada hari ke-$B$ menghasilkan biaya terburuk $2B - 1$ saat $\text{OPT} = B$, sehingga rasio kompetitifnya $< 2$.
+- **LRU Paging:** Untuk cache berukuran $k$, setiap marking algorithm termasuk LRU menjamin jumlah cache miss $\le k \cdot \text{OPT}_{\text{Belady}}$.
+
+```mermaid
+flowchart TD
+    Q1{"Apakah seluruh masukan tersedia di awal?"} -->|Ya| R1["Gunakan algoritma offline (contoh: Belady Optimal)"]
+    Q1 -->|Tidak| Q2{"Apakah tersedia distribusi probabilitas masukan?"}
+    Q2 -->|Tidak| R2["Gunakan Online Competitive Analysis (Ski Rental / LRU)"]
+    Q2 -->|Ya| R3["Optimalkan ekspektasi biaya atau amplifikasi Monte Carlo"]
+```
+
+> [!IMPORTANT]
+> **Di dunia nyata:** Kebijakan eviction cache (`Map` LRU di Node.js/browser) dan strategi penskalaan cloud (spot vs reserved instance) mengandalkan prinsip analisis kompetitif.
+
+> [!WARNING]
+> **Jebakan:** Di JavaScript/TypeScript, perkalian modular `(a * b) % n` memakai tipe `number` akan kehilangan presisi di atas $2^{53} - 1$. Selalu gunakan `bigint` untuk aritmetika modular Miller-Rabin.
+
+---
+
+## Implementasi & pengujian (TypeScript 7)
+
+Project mandiri modul ini berada di [kode/package.json](kode/package.json):
+
+- [randomizedOnline.ts](kode/src/randomizedOnline.ts): `isProbablePrimeMillerRabin` (`bigint`), `skiRentalOnlineCost`, `lruPagingMisses`, dan `beladyOptimalMisses`.
+- [randomizedOnline.test.ts](kode/tests/randomizedOnline.test.ts): pengujian terhadap bilangan Carmichael (`561`, `1105`, `1729`, ...), prima 64-bit, Ski Rental, dan LRU vs Belady.
+
+```powershell
+Set-Location kode
+pnpm install --frozen-lockfile
+pnpm run typecheck
+pnpm test
+```
 
 ---
 

@@ -10,10 +10,10 @@
 | 00 · Fondasi matematika & kompleksitas | 8 | 8 | 0 | 0 |
 | 01 · Track C# | 43 | 43 | 0 | 0 |
 | 02 · Track Java | 43 | 43 | 0 | 0 |
-| 03 · Track TypeScript | 43 | 36 | 1 | 6 |
+| 03 · Track TypeScript | 43 | 43 | 0 | 0 |
 | 04 · Perbandingan | 8 | 0 | 0 | 8 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 152 | 130 | 2 | 20 |
+| **Total** | 152 | 137 | 1 | 14 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -393,20 +393,20 @@ Estimasi ini untuk pembuktian formal, implementasi kode, pengujian invariant, da
 
 ### Bagian VII · [Teori kompleksitas & optimasi runtime](03-typescript/bagian-7-kompleksitas-dan-topik-khusus/README.md) · Fase 7 · ±22 jam
 
-- **[37 · Kelas P, NP, co-NP & verifikasi waktu polinomial](03-typescript/bagian-7-kompleksitas-dan-topik-khusus/37-kelas-p-np-dan-verifikasi/README.md)** · 3 jam · Belum ditulis
+- **[37 · Kelas P, NP, co-NP & verifikasi waktu polinomial](03-typescript/bagian-7-kompleksitas-dan-topik-khusus/37-kelas-p-np-dan-verifikasi/README.md)** · 3 jam · Selesai
   - Decision problem vs optimization problem · Formalisme bahasa & polynomial verifier · Contoh sertifikat Hamiltonian Cycle & Subset Sum
-- **[38 · NP-Completeness & reduksi polinomial formal](03-typescript/bagian-7-kompleksitas-dan-topik-khusus/38-np-completeness-dan-reduksi/README.md)** · 4 jam · Belum ditulis
+- **[38 · NP-Completeness & reduksi polinomial formal](03-typescript/bagian-7-kompleksitas-dan-topik-khusus/38-np-completeness-dan-reduksi/README.md)** · 4 jam · Selesai
   - Teorema Cook-Levin (intuisi) · Rantai reduksi SAT -> 3-SAT -> Clique -> Vertex Cover -> Subset Sum · Menghindari arah reduksi terbalik
-- **[39 · Approximation algorithms, rasio aproksimasi & FPTAS](03-typescript/bagian-7-kompleksitas-dan-topik-khusus/39-approximation-algorithms/README.md)** · 4 jam · Belum ditulis
+- **[39 · Approximation algorithms, rasio aproksimasi & FPTAS](03-typescript/bagian-7-kompleksitas-dan-topik-khusus/39-approximation-algorithms/README.md)** · 4 jam · Selesai
   - 2-approximation Vertex Cover · Metric TSP 2-approx & Christofides 1.5-approx · PTAS & FPTAS untuk Knapsack
-- **[40 · Randomized (Las Vegas vs Monte Carlo) & online algorithms](03-typescript/bagian-7-kompleksitas-dan-topik-khusus/40-randomized-dan-online-algorithms/README.md)** · 3 jam · Belum ditulis
+- **[40 · Randomized (Las Vegas vs Monte Carlo) & online algorithms](03-typescript/bagian-7-kompleksitas-dan-topik-khusus/40-randomized-dan-online-algorithms/README.md)** · 3 jam · Selesai
   - Amplifikasi probabilitas sukses · Miller-Rabin primality test · Competitive analysis: Ski Rental & LRU Paging
-- **[41 · Algoritma paralel (Work-Span) & struktur data lock-free](03-typescript/bagian-7-kompleksitas-dan-topik-khusus/41-parallel-dan-lock-free-algorithms/README.md)** · 4 jam · Belum ditulis
+- **[41 · Algoritma paralel (Work-Span) & struktur data lock-free](03-typescript/bagian-7-kompleksitas-dan-topik-khusus/41-parallel-dan-lock-free-algorithms/README.md)** · 4 jam · Selesai
   - Model DAG Work-Span & Hukum Brent · Worker Threads parallel divide-and-conquer · SharedArrayBuffer & Atomics.compareExchange
-- **[42 · Optimasi V8: Monomorphic IC, TypedArray & pengantar WebAssembly](03-typescript/bagian-7-kompleksitas-dan-topik-khusus/42-optimasi-v8-typedarray-dan-wasm/README.md)** · 4 jam · Belum ditulis
+- **[42 · Optimasi V8: Monomorphic IC, TypedArray & pengantar WebAssembly](03-typescript/bagian-7-kompleksitas-dan-topik-khusus/42-optimasi-v8-typedarray-dan-wasm/README.md)** · 4 jam · Selesai
   - Menjaga inline cache monomorphic · Batch numeric via Float64Array · Kapan memindahkan kernel CPU ke WebAssembly
 
-### Capstone · [Mini Full-Text Search Engine](03-typescript/capstone-search-engine/README.md) · Draft
+### Capstone · [Mini Full-Text Search Engine](03-typescript/capstone-search-engine/README.md) · Selesai
 
 | Milestone | Dikerjakan setelah | Fase | Estimasi | Isi |
 |---|---|---|---|---|

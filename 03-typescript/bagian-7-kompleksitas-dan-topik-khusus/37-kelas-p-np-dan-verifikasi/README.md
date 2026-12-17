@@ -1,15 +1,64 @@
-<!-- kerangka:stub -->
 # Modul 37 · Kelas P, NP, co-NP & verifikasi waktu polinomial
 
-> **Track:** TypeScript (TypeScript 7 / Node.js 24) · **Bagian VII:** Teori kompleksitas & optimasi runtime · **Estimasi:** ±3 jam · **Status:** Belum ditulis (Fase 7)
+> **Track:** TypeScript (TypeScript 7 / Node.js 24) · **Bagian VII:** Teori kompleksitas & optimasi runtime · **Estimasi:** ±3 jam
 
-Halaman ini masih kerangka. Isi lengkapnya ditulis pada Fase 7 mengikuti [template modul](../../../_template/README-modul.md) dan [panduan penulisan](../../../PANDUAN-PENULISAN.md).
+Modul ini membangun fondasi formal teori kompleksitas komputasi: membedakan **decision problem** dari **optimization problem**, memformalkan kelas $\text{P}$, $\text{NP}$, dan $\text{co-NP}$ melalui verifier waktu polinomial, serta mengimplementasikan **polynomial verifier** untuk Hamiltonian Cycle, Subset Sum (`bigint` bebas overflow), dan Boolean SAT.
 
-## Cakupan yang direncanakan
+---
 
-- Decision problem vs optimization problem
-- Formalisme bahasa & polynomial verifier
-- Contoh sertifikat Hamiltonian Cycle & Subset Sum
+## Tujuan pembelajaran
+
+Setelah menyelesaikan modul ini, Anda mampu:
+
+1. Mengubah masalah optimasi menjadi masalah keputusan yang ekuivalen secara polinomial.
+2. Mendefinisikan kelas $\text{NP}$ secara formal menggunakan sertifikat berukuran polinomial dan verifier deterministik $V(x, c)$.
+3. Membedakan kompleksitas **pencarian solusi** dengan **verifikasi sertifikat solusi** dalam waktu $O(n^k)$.
+4. Mengimplementasikan verifier Hamiltonian Cycle $O(V)$, Subset Sum $O(|S|)$, dan CNF-SAT $O(\sum |C_j|)$ di TypeScript 7.
+
+---
+
+## Fondasi teori & pembuktian
+
+### 1. Decision problem vs optimization problem
+
+Masalah optimasi dikonversi menjadi pertanyaan Ya/Tidak dengan parameter batas $k$ (misalnya TSP-DEC: apakah terdapat tur dengan biaya $\le k$?). Jika masalah keputusan dapat diputuskan dalam waktu polinomial, nilai optimum dapat dicari menggunakan binary search pada rentang biaya.
+
+### 2. Formalisme kelas P, NP, dan co-NP
+
+- **Kelas $\text{P}$:** Bahasa $L$ yang dapat diputuskan oleh algoritma deterministik dalam waktu $O(|x|^k)$.
+- **Kelas $\text{NP}$:** Bahasa $L$ yang memiliki verifier deterministik $V(x, c)$ waktu polinomial dan polinomial $p(\cdot)$ sedemikian sehingga:
+  $$x \in L \iff \exists c \text{ dengan } |c| \le p(|x|) \text{ dan } V(x, c) = \text{true}$$
+- **Kelas $\text{co-NP}$:** Bahasa $L$ yang komplemennya $\overline{L} \in \text{NP}$.
+
+```mermaid
+flowchart TD
+    Q1{"Apakah sertifikat solusi berukuran polinomial?"} -->|Tidak| R1["Di luar model verifier NP standar"]
+    Q1 -->|Ya| Q2{"Apakah verifier V berjalan dalam O(n^k)?"}
+    Q2 -->|Tidak| R2["Verifikasi terlalu mahal (bukan NP)"]
+    Q2 -->|Ya| R3["Bahasa termasuk dalam kelas NP"]
+```
+
+> [!IMPORTANT]
+> **Di dunia nyata:** Pemisahan antara sulitnya menemukan solusi dan cepatnya verifikasi menjadi dasar kriptografi kunci publik, zero-knowledge proof, dan audit sertifikat dari SAT/SMT solver.
+
+> [!WARNING]
+> **Jebakan:** Pada JavaScript/TypeScript, tipe `number` hanya presisi hingga $2^{53} - 1$ (`Number.MAX_SAFE_INTEGER`). Untuk verifier Subset Sum dengan bobot besar, gunakan `bigint` agar penjumlahan bebas galat pembulatan.
+
+---
+
+## Implementasi & pengujian (TypeScript 7)
+
+Project mandiri modul ini berada di [kode/package.json](kode/package.json):
+
+- [polynomialVerifiers.ts](kode/src/polynomialVerifiers.ts): `verifyHamiltonianCycle`, `verifySubsetSum`, dan `verifySatAssignment`.
+- [polynomialVerifiers.test.ts](kode/tests/polynomialVerifiers.test.ts): pengujian sertifikat valid, duplikat simpul, sisi penutup hilang, indeks duplikat, dan klausa CNF tidak terpenuhi.
+
+```powershell
+Set-Location kode
+pnpm install --frozen-lockfile
+pnpm run typecheck
+pnpm test
+```
 
 ---
 
