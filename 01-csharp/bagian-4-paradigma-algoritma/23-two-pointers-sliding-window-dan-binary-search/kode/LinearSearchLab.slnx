@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/LinearSearchLab/LinearSearchLab.csproj" />
+  <Project Path="tests/LinearSearchLab.Tests/LinearSearchLab.Tests.csproj" />
+</Solution>

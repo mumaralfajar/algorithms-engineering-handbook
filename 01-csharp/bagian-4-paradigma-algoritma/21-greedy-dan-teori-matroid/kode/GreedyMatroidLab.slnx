@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/GreedyMatroidLab/GreedyMatroidLab.csproj" />
+  <Project Path="tests/GreedyMatroidLab.Tests/GreedyMatroidLab.Tests.csproj" />
+</Solution>

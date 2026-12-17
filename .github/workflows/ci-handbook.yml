@@ -66,6 +66,14 @@ jobs:
               test:01-csharp/bagian-3-pohon-dan-indexing/16-btree-dan-bplus-tree/kode/BTreeLab.slnx
               test:01-csharp/bagian-3-pohon-dan-indexing/17-segment-tree-dan-fenwick-bit/kode/RangeQueryLab.slnx
               test:01-csharp/bagian-3-pohon-dan-indexing/18-trie-dan-radix-tree/kode/TrieRadixLab.slnx
+          - batch: Bagian IV (M19-M24)
+            targets: |
+              test:01-csharp/bagian-4-paradigma-algoritma/19-dynamic-programming-dasar/kode/DpBasicsLab.slnx
+              test:01-csharp/bagian-4-paradigma-algoritma/20-dynamic-programming-lanjutan/kode/AdvancedDpLab.slnx
+              test:01-csharp/bagian-4-paradigma-algoritma/21-greedy-dan-teori-matroid/kode/GreedyMatroidLab.slnx
+              test:01-csharp/bagian-4-paradigma-algoritma/22-backtracking-dan-branch-and-bound/kode/BacktrackingLab.slnx
+              test:01-csharp/bagian-4-paradigma-algoritma/23-two-pointers-sliding-window-dan-binary-search/kode/LinearSearchLab.slnx
+              test:01-csharp/bagian-4-paradigma-algoritma/24-meet-in-the-middle-dan-dp-optimization/kode/DpOptimizationLab.slnx
           - batch: Capstone Mini Storage Engine
             targets: |
               test:01-csharp/capstone-storage-engine/kode/MiniStorage.slnx

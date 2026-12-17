@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/DpBasicsLab/DpBasicsLab.csproj" />
+  <Project Path="tests/DpBasicsLab.Tests/DpBasicsLab.Tests.csproj" />
+</Solution>

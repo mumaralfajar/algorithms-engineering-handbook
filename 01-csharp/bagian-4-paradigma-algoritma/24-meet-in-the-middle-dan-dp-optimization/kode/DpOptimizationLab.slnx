@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/DpOptimizationLab/DpOptimizationLab.csproj" />
+  <Project Path="tests/DpOptimizationLab.Tests/DpOptimizationLab.Tests.csproj" />
+</Solution>

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/BacktrackingLab/BacktrackingLab.csproj" />
+  <Project Path="tests/BacktrackingLab.Tests/BacktrackingLab.Tests.csproj" />
+</Solution>
