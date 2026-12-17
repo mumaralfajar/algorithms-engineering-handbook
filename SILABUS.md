@@ -8,12 +8,12 @@
 | Bagian | Unit | Selesai | Draft | Belum ditulis |
 |---|---|---|---|---|
 | 00 · Fondasi matematika & kompleksitas | 8 | 8 | 0 | 0 |
-| 01 · Track C# | 43 | 24 | 1 | 18 |
+| 01 · Track C# | 43 | 30 | 1 | 12 |
 | 02 · Track Java | 43 | 24 | 1 | 18 |
 | 03 · Track TypeScript | 43 | 24 | 1 | 18 |
 | 04 · Perbandingan | 8 | 0 | 0 | 8 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 152 | 80 | 4 | 68 |
+| **Total** | 152 | 86 | 4 | 62 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -121,17 +121,17 @@ Estimasi ini untuk pembuktian formal, implementasi kode, pengujian invariant, da
 
 ### Bagian V · [Algoritma graf & network flow](01-csharp/bagian-5-graf-dan-network-flow/README.md) · Fase 5 · ±23 jam
 
-- **[25 · Representasi graf, BFS, DFS & klasifikasi edge](01-csharp/bagian-5-graf-dan-network-flow/25-representasi-graf-bfs-dan-dfs/README.md)** · 3 jam · Belum ditulis
+- **[25 · Representasi graf, BFS, DFS & klasifikasi edge](01-csharp/bagian-5-graf-dan-network-flow/25-representasi-graf-bfs-dan-dfs/README.md)** · 3 jam · Selesai
   - CSR / Adjacency List vs Matrix · BFS shortest path unweighted · DFS White-Gray-Black & Tree/Back/Forward/Cross edge
-- **[26 · Topological sort, SCC (Kosaraju/Tarjan) & articulation points](01-csharp/bagian-5-graf-dan-network-flow/26-topological-sort-dan-scc/README.md)** · 4 jam · Belum ditulis
+- **[26 · Topological sort, SCC (Kosaraju/Tarjan) & articulation points](01-csharp/bagian-5-graf-dan-network-flow/26-topological-sort-dan-scc/README.md)** · 4 jam · Selesai
   - Kahn algorithm & DFS finish time · Kosaraju & Tarjan SCC O(V+E) · Bridges & articulation points
-- **[27 · Disjoint Set Union (O(alpha(n))) & Minimum Spanning Tree](01-csharp/bagian-5-graf-dan-network-flow/27-dsu-dan-minimum-spanning-tree/README.md)** · 4 jam · Belum ditulis
+- **[27 · Disjoint Set Union (O(alpha(n))) & Minimum Spanning Tree](01-csharp/bagian-5-graf-dan-network-flow/27-dsu-dan-minimum-spanning-tree/README.md)** · 4 jam · Selesai
   - Union by rank + path compression · Teorema cut property MST · Kruskal & Prim dengan binary heap
-- **[28 · Single-source shortest paths: Bellman-Ford, Dijkstra & A*](01-csharp/bagian-5-graf-dan-network-flow/28-single-source-shortest-paths/README.md)** · 4 jam · Belum ditulis
+- **[28 · Single-source shortest paths: Bellman-Ford, Dijkstra & A*](01-csharp/bagian-5-graf-dan-network-flow/28-single-source-shortest-paths/README.md)** · 4 jam · Selesai
   - Relaksasi & deteksi negative cycle (Bellman-Ford) · Bukti kebenaran Dijkstra bobot non-negatif · Admissible & consistent heuristic pada A*
-- **[29 · All-pairs shortest paths: Floyd-Warshall & Johnson](01-csharp/bagian-5-graf-dan-network-flow/29-all-pairs-shortest-paths/README.md)** · 3 jam · Belum ditulis
+- **[29 · All-pairs shortest paths: Floyd-Warshall & Johnson](01-csharp/bagian-5-graf-dan-network-flow/29-all-pairs-shortest-paths/README.md)** · 3 jam · Selesai
   - Transitive closure & Floyd-Warshall O(V^3) · Reweighting Johnson untuk graf sparse · Rekonstruksi path matriks
-- **[30 · Maximum flow & min-cut: Ford-Fulkerson, Edmonds-Karp & Dinic](01-csharp/bagian-5-graf-dan-network-flow/30-maximum-flow-dan-min-cut/README.md)** · 5 jam · Belum ditulis
+- **[30 · Maximum flow & min-cut: Ford-Fulkerson, Edmonds-Karp & Dinic](01-csharp/bagian-5-graf-dan-network-flow/30-maximum-flow-dan-min-cut/README.md)** · 5 jam · Selesai
   - Residual network & Max-Flow Min-Cut Theorem · Edmonds-Karp O(VE^2) · Level graph + blocking flow Dinic & Bipartite Matching
 
 ### Bagian VI · [String, geometri & struktur probabilistik](01-csharp/bagian-6-string-geometri-dan-probabilistik/README.md) · Fase 6 · ±23 jam

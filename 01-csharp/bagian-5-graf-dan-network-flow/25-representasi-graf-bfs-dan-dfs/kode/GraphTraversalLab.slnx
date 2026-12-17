@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/GraphTraversalLab/GraphTraversalLab.csproj" />
+  <Project Path="tests/GraphTraversalLab.Tests/GraphTraversalLab.Tests.csproj" />
+</Solution>

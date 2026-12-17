@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/NetworkFlowLab/NetworkFlowLab.csproj" />
+  <Project Path="tests/NetworkFlowLab.Tests/NetworkFlowLab.Tests.csproj" />
+</Solution>

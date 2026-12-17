@@ -74,6 +74,14 @@ jobs:
               test:01-csharp/bagian-4-paradigma-algoritma/22-backtracking-dan-branch-and-bound/kode/BacktrackingLab.slnx
               test:01-csharp/bagian-4-paradigma-algoritma/23-two-pointers-sliding-window-dan-binary-search/kode/LinearSearchLab.slnx
               test:01-csharp/bagian-4-paradigma-algoritma/24-meet-in-the-middle-dan-dp-optimization/kode/DpOptimizationLab.slnx
+          - batch: Bagian V (M25-M30)
+            targets: |
+              test:01-csharp/bagian-5-graf-dan-network-flow/25-representasi-graf-bfs-dan-dfs/kode/GraphTraversalLab.slnx
+              test:01-csharp/bagian-5-graf-dan-network-flow/26-topological-sort-dan-scc/kode/DirectedGraphLab.slnx
+              test:01-csharp/bagian-5-graf-dan-network-flow/27-dsu-dan-minimum-spanning-tree/kode/MstDsuLab.slnx
+              test:01-csharp/bagian-5-graf-dan-network-flow/28-single-source-shortest-paths/kode/ShortestPathLab.slnx
+              test:01-csharp/bagian-5-graf-dan-network-flow/29-all-pairs-shortest-paths/kode/AllPairsLab.slnx
+              test:01-csharp/bagian-5-graf-dan-network-flow/30-maximum-flow-dan-min-cut/kode/NetworkFlowLab.slnx
           - batch: Capstone Mini Storage Engine
             targets: |
               test:01-csharp/capstone-storage-engine/kode/MiniStorage.slnx

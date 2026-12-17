@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/ShortestPathLab/ShortestPathLab.csproj" />
+  <Project Path="tests/ShortestPathLab.Tests/ShortestPathLab.Tests.csproj" />
+</Solution>
