@@ -76,6 +76,22 @@ export class SearchEngineM2 {
     return this.popularity.rangeScore(leftDocId, rightDocId);
   }
 
+  public vocabulary(): string[] {
+    return this.baseEngine.vocabulary();
+  }
+
+  public postings(term: string): Uint32Array {
+    return this.baseEngine.postings(term);
+  }
+
+  public termFrequency(term: string, docId: number): number {
+    return this.baseEngine.termFrequency(term, docId);
+  }
+
+  public documentScore(docId: number): number {
+    return this.popularity.documentScore(docId);
+  }
+
   public assertInvariants(): void {
     this.baseEngine.assertInvariants();
     this.autocomplete.assertInvariants();

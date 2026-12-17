@@ -215,6 +215,14 @@ jobs:
               03-typescript/bagian-3-pohon-dan-indexing/16-btree-dan-bplus-tree/kode
               03-typescript/bagian-3-pohon-dan-indexing/17-segment-tree-dan-fenwick-bit/kode
               03-typescript/bagian-3-pohon-dan-indexing/18-trie-dan-radix-tree/kode
+          - batch: Bagian IV (M19-M24)
+            targets: |
+              03-typescript/bagian-4-paradigma-algoritma/19-dynamic-programming-dasar/kode
+              03-typescript/bagian-4-paradigma-algoritma/20-dynamic-programming-lanjutan/kode
+              03-typescript/bagian-4-paradigma-algoritma/21-greedy-dan-teori-matroid/kode
+              03-typescript/bagian-4-paradigma-algoritma/22-backtracking-dan-branch-and-bound/kode
+              03-typescript/bagian-4-paradigma-algoritma/23-two-pointers-sliding-window-dan-binary-search/kode
+              03-typescript/bagian-4-paradigma-algoritma/24-meet-in-the-middle-dan-dp-optimization/kode
           - batch: Capstone Full-Text Search Engine
             targets: |
               03-typescript/capstone-search-engine/kode

@@ -176,6 +176,10 @@ export class InvertedIndex {
     return this.index.size;
   }
 
+  public vocabulary(): string[] {
+    return Array.from(this.index.keys());
+  }
+
   public upsertDocument(docId: number, tokens: readonly string[]): void {
     if (!Number.isInteger(docId) || docId < 0 || docId > 0xffff_ffff) {
       throw new RangeError(`docId harus uint32 valid: ${docId}`);

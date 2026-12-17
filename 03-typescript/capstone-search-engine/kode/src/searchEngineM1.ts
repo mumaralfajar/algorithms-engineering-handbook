@@ -52,6 +52,18 @@ export class SearchEngineM1 {
     return this.index.termFrequency(normalized, docId);
   }
 
+  public postings(term: string): Uint32Array {
+    const [normalized] = tokenize(term, this.stopWords);
+    if (normalized === undefined) {
+      return new Uint32Array(0);
+    }
+    return this.index.postings(normalized);
+  }
+
+  public vocabulary(): string[] {
+    return this.index.vocabulary();
+  }
+
   public assertInvariants(): void {
     this.index.assertInvariants();
   }
