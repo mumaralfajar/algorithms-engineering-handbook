@@ -60,7 +60,7 @@ Lihat daftar lengkap seluruh materi di [SILABUS.md](SILABUS.md).
 | 1 | `00-fondasi` (`F01`–`F08`) | 8 modul fondasi | Selesai (8/8 modul fondasi) |
 | 2 | Bagian I–II × 3 track (`M01`–`M12`) + Capstone M1 | 36 modul + 3 Capstone M1 | Selesai (36/36 modul + 3/3 Capstone M1) |
 | 3 | Bagian III × 3 track (`M13`–`M18`) + Capstone M2 | 18 modul + 3 Capstone M2 | Selesai (18/18 modul + 3/3 Capstone M2) |
-| 4 | Bagian IV × 3 track (`M19`–`M24`) + Capstone M3 | 18 modul + 3 Capstone M3 | Sedang berjalan (C# Bagian IV + M3 selesai) |
+| 4 | Bagian IV × 3 track (`M19`–`M24`) + Capstone M3 | 18 modul + 3 Capstone M3 | Sedang berjalan (C# & Java Bagian IV + M3 selesai) |
 | 5 | Bagian V × 3 track (`M25`–`M30`) + Capstone M4 | 18 modul + 3 Capstone M4 | Belum dimulai |
 | 6 | Bagian VI × 3 track (`M31`–`M36`) | 18 modul | Belum dimulai |
 | 7 | Bagian VII × 3 track (`M37`–`M42`) + Capstone M5 (final) | 18 modul + 3 Capstone M5 | Belum dimulai |

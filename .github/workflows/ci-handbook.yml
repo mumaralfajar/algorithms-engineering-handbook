@@ -135,6 +135,14 @@ jobs:
               test:02-java/bagian-3-pohon-dan-indexing/16-btree-dan-bplus-tree/kode
               test:02-java/bagian-3-pohon-dan-indexing/17-segment-tree-dan-fenwick-bit/kode
               test:02-java/bagian-3-pohon-dan-indexing/18-trie-dan-radix-tree/kode
+          - batch: Bagian IV (M19-M24)
+            targets: |
+              test:02-java/bagian-4-paradigma-algoritma/19-dynamic-programming-dasar/kode
+              test:02-java/bagian-4-paradigma-algoritma/20-dynamic-programming-lanjutan/kode
+              test:02-java/bagian-4-paradigma-algoritma/21-greedy-dan-teori-matroid/kode
+              test:02-java/bagian-4-paradigma-algoritma/22-backtracking-dan-branch-and-bound/kode
+              test:02-java/bagian-4-paradigma-algoritma/23-two-pointers-sliding-window-dan-binary-search/kode
+              test:02-java/bagian-4-paradigma-algoritma/24-meet-in-the-middle-dan-dp-optimization/kode
           - batch: Capstone Network & Routing Engine
             targets: |
               test:02-java/capstone-routing-engine/kode

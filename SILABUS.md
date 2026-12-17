@@ -9,11 +9,11 @@
 |---|---|---|---|---|
 | 00 · Fondasi matematika & kompleksitas | 8 | 8 | 0 | 0 |
 | 01 · Track C# | 43 | 24 | 1 | 18 |
-| 02 · Track Java | 43 | 18 | 1 | 24 |
+| 02 · Track Java | 43 | 24 | 1 | 18 |
 | 03 · Track TypeScript | 43 | 18 | 1 | 24 |
 | 04 · Perbandingan | 8 | 0 | 0 | 8 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 152 | 68 | 4 | 80 |
+| **Total** | 152 | 74 | 4 | 74 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -227,17 +227,17 @@ Estimasi ini untuk pembuktian formal, implementasi kode, pengujian invariant, da
 
 ### Bagian IV · [Paradigma perancangan algoritma](02-java/bagian-4-paradigma-algoritma/README.md) · Fase 4 · ±21 jam
 
-- **[19 · Dynamic Programming: optimal substructure & memoization vs tabulation](02-java/bagian-4-paradigma-algoritma/19-dynamic-programming-dasar/README.md)** · 4 jam · Belum ditulis
+- **[19 · Dynamic Programming: optimal substructure & memoization vs tabulation](02-java/bagian-4-paradigma-algoritma/19-dynamic-programming-dasar/README.md)** · 4 jam · Selesai
   - Subproblem DAG · Top-down memoization vs bottom-up tabulation · LCS, Knapsack 0/1 & rekonstruksi solusi
-- **[20 · DP lanjutan: interval, tree, bitmask & digit DP](02-java/bagian-4-paradigma-algoritma/20-dynamic-programming-lanjutan/README.md)** · 4 jam · Belum ditulis
+- **[20 · DP lanjutan: interval, tree, bitmask & digit DP](02-java/bagian-4-paradigma-algoritma/20-dynamic-programming-lanjutan/README.md)** · 4 jam · Selesai
   - Matrix Chain Multiplication (Interval DP) · Tree DP & rerooting · Bitmask TSP O(n^2 2^n) & Digit DP
-- **[21 · Greedy algorithms & pengantar teori matroid](02-java/bagian-4-paradigma-algoritma/21-greedy-dan-teori-matroid/README.md)** · 4 jam · Belum ditulis
+- **[21 · Greedy algorithms & pengantar teori matroid](02-java/bagian-4-paradigma-algoritma/21-greedy-dan-teori-matroid/README.md)** · 4 jam · Selesai
   - Greedy-choice property & exchange argument · Huffman coding & interval scheduling · Struktur matroid (hereditary & exchange)
-- **[22 · Backtracking, pruning & branch-and-bound](02-java/bagian-4-paradigma-algoritma/22-backtracking-dan-branch-and-bound/README.md)** · 3 jam · Belum ditulis
+- **[22 · Backtracking, pruning & branch-and-bound](02-java/bagian-4-paradigma-algoritma/22-backtracking-dan-branch-and-bound/README.md)** · 3 jam · Selesai
   - Search space tree & constraint pruning · N-Queens & Sudoku solver · Lower-bound pruning di Branch-and-Bound
-- **[23 · Two pointers, sliding window & binary search on answer](02-java/bagian-4-paradigma-algoritma/23-two-pointers-sliding-window-dan-binary-search/README.md)** · 3 jam · Belum ditulis
+- **[23 · Two pointers, sliding window & binary search on answer](02-java/bagian-4-paradigma-algoritma/23-two-pointers-sliding-window-dan-binary-search/README.md)** · 3 jam · Selesai
   - Bukti monotonisitas sliding window · Invariant binary search batas kiri/kanan · Parametric search pada fungsi monoton
-- **[24 · Meet-in-the-Middle & optimasi Divide-and-Conquer DP](02-java/bagian-4-paradigma-algoritma/24-meet-in-the-middle-dan-dp-optimization/README.md)** · 3 jam · Belum ditulis
+- **[24 · Meet-in-the-Middle & optimasi Divide-and-Conquer DP](02-java/bagian-4-paradigma-algoritma/24-meet-in-the-middle-dan-dp-optimization/README.md)** · 3 jam · Selesai
   - Pemangkasan O(2^n) ke O(2^(n/2)) · Convex Hull Trick dasar · Divide-and-Conquer DP optimization
 
 ### Bagian V · [Algoritma graf & network flow](02-java/bagian-5-graf-dan-network-flow/README.md) · Fase 5 · ±23 jam

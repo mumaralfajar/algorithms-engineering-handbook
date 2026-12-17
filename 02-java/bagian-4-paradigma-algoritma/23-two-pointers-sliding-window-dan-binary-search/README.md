@@ -1,15 +1,54 @@
-<!-- kerangka:stub -->
 # Modul 23 · Two pointers, sliding window & binary search on answer
 
-> **Track:** Java (Java 25 / Maven) · **Bagian IV:** Paradigma perancangan algoritma · **Estimasi:** ±3 jam · **Status:** Belum ditulis (Fase 4)
+> **Track:** Java (Java 25 / Maven) · **Bagian IV:** Paradigma perancangan algoritma · **Estimasi:** ±3 jam
 
-Halaman ini masih kerangka. Isi lengkapnya ditulis pada Fase 4 mengikuti [template modul](../../../_template/README-modul.md) dan [panduan penulisan](../../../PANDUAN-PENULISAN.md).
+Ketika fungsi predikat bersifat monoton, **Sliding Window** ($O(n)$) dan **Binary Search on Answer** ($O(n \log V)$) memangkas solusi kuadratik menjadi waktu linear atau kuasi-linear.
 
-## Cakupan yang direncanakan
+---
 
-- Bukti monotonisitas sliding window
-- Invariant binary search batas kiri/kanan
-- Parametric search pada fungsi monoton
+## Tujuan pembelajaran
+
+Setelah menyelesaikan modul ini, Anda mampu:
+1. Membuktikan syarat monotonisitas pada Sliding Window.
+2. Menjaga invariant batas separuh-terbuka `[lo, hi)` pada `lowerBound` dan `upperBound`.
+3. Menerapkan Parametric Search pada fungsi monoton `canShip`.
+
+---
+
+## 1. Invariant binary search pada ruang jawaban
+
+```mermaid
+flowchart LR
+    BS["Rentang [lo, hi)"] --> CHK{"mid memenuhi predikat P(mid)?"}
+    CHK -- "Ya" --> HI["hi = mid (pertahankan mid sebagai kandidat)"]
+    CHK -- "Tidak" --> LO["lo = mid + 1 (buang separuh kiri)"]
+```
+
+---
+
+## Implementasi & verifikasi
+
+Implementasi tersedia pada project Maven mandiri [kode/pom.xml](kode/pom.xml):
+- [LinearSearchAlgorithms.java](kode/src/main/java/com/handbook/dsa/m23/LinearSearchAlgorithms.java)
+- [LinearSearchAlgorithmsTest.java](kode/src/test/java/com/handbook/dsa/m23/LinearSearchAlgorithmsTest.java)
+
+```powershell
+Set-Location kode
+.\mvnw.cmd -B test
+```
+
+> [!IMPORTANT]
+> **Di dunia nyata:** Rate limiter jendela geser, penyeimbang beban kapasitas partisi, dan pencarian biner batas rentang pada `Arrays.binarySearch` memakai pola invariant ini.
+
+> [!WARNING]
+> **Jebakan:** Sliding Window akan gagal jika array memuat angka negatif karena jumlah jendela tidak lagi monoton terhadap pergeseran pointer.
+
+---
+
+## Latihan
+
+1. Berikan counterexample array dengan angka negatif di mana `longestSubarraySumAtMost` gagal.
+2. Terapkan Binary Search on Answer untuk mempartisi array menjadi $K$ blok dengan jumlah maksimum terkecil.
 
 ---
 

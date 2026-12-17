@@ -1,15 +1,60 @@
-<!-- kerangka:stub -->
 # Modul 19 · Dynamic Programming: optimal substructure & memoization vs tabulation
 
-> **Track:** Java (Java 25 / Maven) · **Bagian IV:** Paradigma perancangan algoritma · **Estimasi:** ±4 jam · **Status:** Belum ditulis (Fase 4)
+> **Track:** Java (Java 25 / Maven) · **Bagian IV:** Paradigma perancangan algoritma · **Estimasi:** ±4 jam
 
-Halaman ini masih kerangka. Isi lengkapnya ditulis pada Fase 4 mengikuti [template modul](../../../_template/README-modul.md) dan [panduan penulisan](../../../PANDUAN-PENULISAN.md).
+**Dynamic Programming (DP)** memecah persoalan optimasi menjadi graf ketergantungan asiklik berarah (**Subproblem DAG**), menyimpan hasil setiap state tepat satu kali, lalu merekonstruksi solusi optimalnya tanpa enumerasi ulang eksponensial.
 
-## Cakupan yang direncanakan
+---
 
-- Subproblem DAG
-- Top-down memoization vs bottom-up tabulation
-- LCS, Knapsack 0/1 & rekonstruksi solusi
+## Tujuan pembelajaran
+
+Setelah menyelesaikan modul ini, Anda mampu:
+1. Membuktikan **Optimal Substructure** dan **Overlapping Subproblems** pada Subproblem DAG.
+2. Membandingkan **Top-Down Memoization** vs **Bottom-Up Tabulation** beserta pemadatan memori rolling-array.
+3. Mengimplementasikan LCS, 0/1 Knapsack beserta rekonstruksi item, dan Edit Distance.
+
+---
+
+## 1. Subproblem DAG & memoization vs tabulation
+
+```mermaid
+flowchart LR
+    DAG["Subproblem DAG tanpa siklus"] --> DIR{"Hanya sebagian kecil state terpakai?"}
+    DIR -- "Ya" --> MEM["Top-Down Memoization (DFS + cache)"]
+    DIR -- "Tidak" --> TAB["Bottom-Up Tabulation (iteratif, cache-friendly)"]
+```
+
+## 2. Knapsack 0/1 & rekonstruksi
+
+$$
+\text{dp}[i][c] = \max\!\left(\text{dp}[i-1][c], \; \text{dp}[i-1][c - w_i] + v_i\right)
+$$
+
+---
+
+## Implementasi & verifikasi
+
+Implementasi tersedia pada project Maven mandiri [kode/pom.xml](kode/pom.xml):
+- [DpBasics.java](kode/src/main/java/com/handbook/dsa/m19/DpBasics.java)
+- [DpBasicsTest.java](kode/src/test/java/com/handbook/dsa/m19/DpBasicsTest.java)
+
+```powershell
+Set-Location kode
+.\mvnw.cmd -B test
+```
+
+> [!IMPORTANT]
+> **Di dunia nyata:** Algoritma diff kode sumber, pencocokan sekuens DNA, dan penentuan rencana eksekusi query berbasis biaya memakai Dynamic Programming.
+
+> [!WARNING]
+> **Jebakan:** Jika transisi state memiliki siklus, Top-Down Memoization akan memicu `StackOverflowError` di JVM. Pastikan setiap transisi bergerak menuju base case yang lebih kecil.
+
+---
+
+## Latihan
+
+1. Buktikan optimal substructure Edit Distance dengan argumen cut-and-paste.
+2. Padatkan `knapsack01WithItems` menjadi array 1D untuk menghitung nilai maksimum saja.
 
 ---
 

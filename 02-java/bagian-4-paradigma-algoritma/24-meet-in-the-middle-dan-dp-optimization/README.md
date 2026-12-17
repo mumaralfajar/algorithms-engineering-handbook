@@ -1,15 +1,56 @@
-<!-- kerangka:stub -->
 # Modul 24 · Meet-in-the-Middle & optimasi Divide-and-Conquer DP
 
-> **Track:** Java (Java 25 / Maven) · **Bagian IV:** Paradigma perancangan algoritma · **Estimasi:** ±3 jam · **Status:** Belum ditulis (Fase 4)
+> **Track:** Java (Java 25 / Maven) · **Bagian IV:** Paradigma perancangan algoritma · **Estimasi:** ±3 jam
 
-Halaman ini masih kerangka. Isi lengkapnya ditulis pada Fase 4 mengikuti [template modul](../../../_template/README-modul.md) dan [panduan penulisan](../../../PANDUAN-PENULISAN.md).
+**Meet-in-the-Middle** memangkas kompleksitas himpunan bagian $O(2^n)$ menjadi $O(n \cdot 2^{n/2})$, sedangkan **Convex Hull Trick** (memakai `BigInteger` bebas overflow) dan **Divide-and-Conquer DP Optimization** memangkas transisi DP kuadratik $O(k n^2)$ menjadi $O(k n \log n)$.
 
-## Cakupan yang direncanakan
+---
 
-- Pemangkasan O(2^n) ke O(2^(n/2))
-- Convex Hull Trick dasar
-- Divide-and-Conquer DP optimization
+## Tujuan pembelajaran
+
+Setelah menyelesaikan modul ini, Anda mampu:
+1. Membelah masalah eksponensial $O(2^n)$ menjadi $O(2^{n/2})$ dengan Meet-in-the-Middle.
+2. Mengimplementasikan `MonotonicConvexHullTrick` dengan uji determinan `BigInteger`.
+3. Menerapkan Divide-and-Conquer DP saat titik potong optimal $\text{opt}(k, i)$ monoton.
+
+---
+
+## 1. Alur optimasi DP kuadratik
+
+```mermaid
+flowchart LR
+    DP["DP 2D: dp[k][i] = min_p(dp[k-1][p] + cost(p, i))"] --> MON{"opt(k, i) monoton menaik?"}
+    MON -- "Ya" --> DNC["Divide-and-Conquer DP O(k n log n)"]
+    MON -- "Tidak" --> LIN{"Transisi berbentuk m_p * x_i + b_p?"}
+    LIN -- "Ya" --> CHT["Convex Hull Trick O(n)"]
+    LIN -- "Tidak" --> NAIF["Pertahankan transisi umum O(k n^2)"]
+```
+
+---
+
+## Implementasi & verifikasi
+
+Implementasi tersedia pada project Maven mandiri [kode/pom.xml](kode/pom.xml):
+- [DpOptimizations.java](kode/src/main/java/com/handbook/dsa/m24/DpOptimizations.java)
+- [DpOptimizationsTest.java](kode/src/test/java/com/handbook/dsa/m24/DpOptimizationsTest.java)
+
+```powershell
+Set-Location kode
+.\mvnw.cmd -B test
+```
+
+> [!IMPORTANT]
+> **Di dunia nyata:** Analisis kriptografi modern memakai Meet-in-the-Middle, sedangkan segmentasi sinyal dan pemartisian batch data memakai Divide-and-Conquer DP.
+
+> [!WARNING]
+> **Jebakan:** Perkalian selisih gradien dan intercept pada Convex Hull Trick mudah melampaui `Long.MAX_VALUE`; selalu gunakan `BigInteger` pada uji silang determinan.
+
+---
+
+## Latihan
+
+1. Buktikan bahwa fungsi biaya kuadrat memenuhi Quadrangle Inequality.
+2. Tambahkan Li Chao Tree pada `DpOptimizations` untuk gradien tidak monoton.
 
 ---
 
