@@ -13,7 +13,10 @@
 
 ## A
 
-- **Amortized Analysis:** Analisis biaya rata-rata per operasi di atas seluruh urutan operasi *worst case*, menggunakan Aggregate Method, Accounting Method, atau Potential Method ($\hat{c}_i = c_i + \Phi(D_i) - \Phi(D_{i-1})$).
+- **Accounting Method:** Metode amortized analysis yang menetapkan tarif tetap $\hat{c}_i$ untuk tiap operasi sehingga kelebihan kredit $(\hat{c}_i - c_i)$ membayar operasi mahal berikutnya tanpa pernah negatif.
+- **Aggregate Method:** Metode amortized analysis yang menghitung batas atas total biaya $T(n)$ dari sekuens terburuk $n$ operasi lalu membaginya dengan $n$ ($T(n)/n$).
+- **Akra-Bazzi Theorem:** Generalisasi Master Theorem untuk menyelesaikan relasi rekurensi divide-and-conquer dengan ukuran partisi tidak seimbang seperti $T(n/5) + T(7n/10) + \Theta(n)$.
+- **Amortized Analysis:** Analisis biaya rata-rata per operasi di atas seluruh urutan operasi worst case, menggunakan Aggregate Method, Accounting Method, atau Potential Method ($\hat{c}_i = c_i + \Phi(D_i) - \Phi(D_{i-1})$).
 - **Asymptotic Notation ($O, \Omega, \Theta, o, \omega$):** Notasi matematis untuk menggambarkan laju pertumbuhan fungsi waktu/ruang saat ukuran input $n \to \infty$.
 
 ## B
@@ -25,11 +28,15 @@
 
 ## C
 
+- **Cache-Oblivious Algorithm:** Algoritma yang mencapai efisiensi I/O optimal di seluruh level hierarki memori tanpa perlu mengetahui parameter ukuran blok $B$ atau ukuran cache $M$.
+- **Chernoff Bound:** Batas ekor eksponensial untuk penjumlahan variabel acak independen yang membuktikan penyimpangan ekstrem terjadi dengan probabilitas sangat kecil.
 - **Cache Locality (Spatial & Temporal):** Prinsip bahwa CPU jauh lebih cepat mengakses data yang berdekatan di memori (spatial) atau baru saja diakses (temporal) karena pemanfaatan cache line L1/L2/L3.
 - **Constant Factor:** Koefisien tersembunyi $c$ di balik notasi Big-O (misalnya biaya alokasi heap, boxing, atau cache miss) yang sangat menentukan kecepatan riil pada ukuran $n$ praktis.
 - **Cycle / DAG:** Directed Acyclic Graph adalah graf berarah tanpa siklus; syarat mutlak bagi Topological Sort dan formulasi subproblem Dynamic Programming.
 
 ## D
+
+- **Differential Testing:** Teknik pengujian dengan membandingkan hasil implementasi baru terhadap referensi sederhana (oracle) atau standard library pada ribuan input acak.
 
 - **Disjoint Set Union (DSU):** Struktur data union-find yang mengelola partisi himpunan saling lepas; dengan union by rank dan path compression mencapai kompleksitas amortized $O(\alpha(n))$ per operasi.
 - **Dynamic Programming (DP):** Teknik optimasi untuk masalah dengan *optimal substructure* dan *overlapping subproblems*, diimplementasikan via memoization (top-down) atau tabulation (bottom-up).
@@ -38,6 +45,7 @@
 
 - **Edge Classification (DFS):** Pembagian edge graf berarah saat DFS menjadi Tree Edge, Back Edge (penanda siklus), Forward Edge, dan Cross Edge.
 - **Empirical Complexity:** Pengukuran waktu eksekusi pada ukuran input bertingkat (misalnya doubling ratio $T(2n)/T(n)$) untuk memverifikasi apakah implementasi sesuai kelas Big-O teoretis.
+- **External Memory Model (DAM):** Model komputasi I/O antara RAM berukuran $M$ dan disk berblok $B$ untuk menganalisis algoritma dataset raksasa seperti B+Tree dan External Merge Sort.
 
 ## F
 
@@ -71,6 +79,7 @@
 
 ## M
 
+- **Markov Inequality:** Batas probabilitas ekor dasar untuk variabel acak non-negatif $X \ge 0$: $\Pr\{X \ge a\} \le E[X]/a$.
 - **Master Theorem:** Teorema untuk menyelesaikan rekurensi divide-and-conquer berbentuk $T(n) = a\,T(n/b) + f(n)$ melalui 3 kasus perbandingan $f(n)$ terhadap $n^{\log_b a}$.
 - **Max-Flow Min-Cut Theorem:** Teorema fundamental jaringan aliran yang menyatakan nilai aliran maksimum dari source ke sink sama persis dengan kapasitas minimum cut yang memisahkan keduanya.
 - **Monotonic Stack / Deque:** Stack atau deque yang menjaga elemennya tetap terurut monoton sehingga berguna untuk mencari *next greater element* atau sliding window maximum dalam $O(n)$.
@@ -102,6 +111,7 @@
 - **Segment Tree:** Pohon biner berbasis interval untuk range query dan range update (via lazy propagation) dalam waktu $O(\log n)$.
 - **Skip List:** Struktur data terurut probabilistik berlapis-lapis dengan ekspektasi pencarian, penyisipan, dan penghapusan $O(\log n)$.
 - **Strongly Connected Component (SCC):** Subgraf maksimal di mana setiap pasangan simpul saling dapat dicapai dalam graf berarah (algoritma Kosaraju dan Tarjan dalam $O(V+E)$).
+- **Structural Induction:** Varian induksi matematis yang membuktikan properti struktur data rekursif (seperti pohon atau list) dari kasus dasar menuju gabungan sub-struktur.
 
 ## T
 

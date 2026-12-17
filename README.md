@@ -57,7 +57,7 @@ Lihat daftar lengkap seluruh materi di [SILABUS.md](SILABUS.md).
 | Fase | Ruang Lingkup | Target Unit | Status |
 |---|---|---|---|
 | 0 | Struktur repo, kurikulum, panduan LaTeX, glosarium awal, CI | Fondasi repo & kerangka | Selesai |
-| 1 | `00-fondasi` (`F01`–`F08`) | 8 modul fondasi | Belum dimulai |
+| 1 | `00-fondasi` (`F01`–`F08`) | 8 modul fondasi | Selesai (8/8 modul fondasi) |
 | 2 | Bagian I–II × 3 track (`M01`–`M12`) + Capstone M1 | 36 modul + 3 Capstone M1 | Belum dimulai |
 | 3 | Bagian III × 3 track (`M13`–`M18`) + Capstone M2 | 18 modul + 3 Capstone M2 | Belum dimulai |
 | 4 | Bagian IV × 3 track (`M19`–`M24`) + Capstone M3 | 18 modul + 3 Capstone M3 | Belum dimulai |

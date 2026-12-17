@@ -7,13 +7,13 @@
 
 | Bagian | Unit | Selesai | Draft | Belum ditulis |
 |---|---|---|---|---|
-| 00 · Fondasi matematika & kompleksitas | 8 | 0 | 0 | 8 |
+| 00 · Fondasi matematika & kompleksitas | 8 | 8 | 0 | 0 |
 | 01 · Track C# | 43 | 0 | 1 | 42 |
 | 02 · Track Java | 43 | 0 | 1 | 42 |
 | 03 · Track TypeScript | 43 | 0 | 1 | 42 |
 | 04 · Perbandingan | 8 | 0 | 0 | 8 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 152 | 0 | 4 | 148 |
+| **Total** | 152 | 8 | 4 | 140 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -36,21 +36,21 @@ Estimasi ini untuk pembuktian formal, implementasi kode, pengujian invariant, da
 
 ## 00 · Fondasi matematika & kompleksitas · Fase 1
 
-- **[F01 · Logika proposisional, induksi matematis & teknik pembuktian](00-fondasi/F01-logika-induksi-dan-teknik-pembuktian/README.md)** · 3 jam · Belum ditulis
+- **[F01 · Logika proposisional, induksi matematis & teknik pembuktian](00-fondasi/F01-logika-induksi-dan-teknik-pembuktian/README.md)** · 3 jam · Selesai
   - Kuantor & implikasi · Direct proof & kontradiksi · Weak vs Strong Induction · Structural induction pada tree
-- **[F02 · Loop invariant & pembuktian kebenaran algoritma](00-fondasi/F02-loop-invariant-dan-kebenaran-algoritma/README.md)** · 3 jam · Belum ditulis
+- **[F02 · Loop invariant & pembuktian kebenaran algoritma](00-fondasi/F02-loop-invariant-dan-kebenaran-algoritma/README.md)** · 3 jam · Selesai
   - Initialization, Maintenance, Termination · Pembuktian binary search & insertion sort · Termination via variant function
-- **[F03 · Notasi asimtotik (O, Omega, Theta, o, omega) & pertumbuhan fungsi](00-fondasi/F03-notasi-asimtotik-dan-pertumbuhan-fungsi/README.md)** · 3 jam · Belum ditulis
+- **[F03 · Notasi asimtotik (O, Omega, Theta, o, omega) & pertumbuhan fungsi](00-fondasi/F03-notasi-asimtotik-dan-pertumbuhan-fungsi/README.md)** · 3 jam · Selesai
   - Definisi formal batas atas, bawah & ketat · Little-o dan little-omega · Hierarki laju pertumbuhan & Stirling approximation
-- **[F04 · Relasi rekurensi, pohon rekursi, Master Theorem & Akra-Bazzi](00-fondasi/F04-rekurensi-dan-master-theorem/README.md)** · 4 jam · Belum ditulis
+- **[F04 · Relasi rekurensi, pohon rekursi, Master Theorem & Akra-Bazzi](00-fondasi/F04-rekurensi-dan-master-theorem/README.md)** · 4 jam · Selesai
   - Substitution method · Recursion tree · 3 kasus Master Theorem · Pengantar Akra-Bazzi untuk partisi tak seimbang
-- **[F05 · Probabilitas diskrit, variabel acak & analisis algoritma acak](00-fondasi/F05-probabilitas-diskrit-dan-algoritma-acak/README.md)** · 3 jam · Belum ditulis
+- **[F05 · Probabilitas diskrit, variabel acak & analisis algoritma acak](00-fondasi/F05-probabilitas-diskrit-dan-algoritma-acak/README.md)** · 3 jam · Selesai
   - Linearity of expectation · Indicator random variables · Tail bounds (Markov & Chernoff)
-- **[F06 · Amortized analysis (Aggregate, Accounting & Potential Method)](00-fondasi/F06-amortized-analysis/README.md)** · 4 jam · Belum ditulis
+- **[F06 · Amortized analysis (Aggregate, Accounting & Potential Method)](00-fondasi/F06-amortized-analysis/README.md)** · 4 jam · Selesai
   - Aggregate method · Accounting method · Potential function Phi(D_i) · Studi kasus multipop stack & binary counter
-- **[F07 · Model komputasi RAM, hierarki memori & algoritma cache-oblivious](00-fondasi/F07-model-ram-dan-hierarki-memori/README.md)** · 3 jam · Belum ditulis
+- **[F07 · Model komputasi RAM, hierarki memori & algoritma cache-oblivious](00-fondasi/F07-model-ram-dan-hierarki-memori/README.md)** · 3 jam · Selesai
   - Word-RAM vs External Memory (DAM) · L1/L2/L3 cache line & spatial locality · Pengaruh pointer chasing terhadap throughput
-- **[F08 · Metodologi pengujian invariant & benchmark kompleksitas empiris](00-fondasi/F08-pengujian-invariant-dan-benchmark-empiris/README.md)** · 3 jam · Belum ditulis
+- **[F08 · Metodologi pengujian invariant & benchmark kompleksitas empiris](00-fondasi/F08-pengujian-invariant-dan-benchmark-empiris/README.md)** · 3 jam · Selesai
   - Property-based & invariant assertions · Doubling ratio test T(2n)/T(n) · Menghindari bias JIT/GC pada mikrobenchmark
 
 ---
