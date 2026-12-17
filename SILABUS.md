@@ -9,11 +9,11 @@
 |---|---|---|---|---|
 | 00 · Fondasi matematika & kompleksitas | 8 | 8 | 0 | 0 |
 | 01 · Track C# | 43 | 12 | 1 | 30 |
-| 02 · Track Java | 43 | 6 | 1 | 36 |
+| 02 · Track Java | 43 | 12 | 1 | 30 |
 | 03 · Track TypeScript | 43 | 0 | 1 | 42 |
 | 04 · Perbandingan | 8 | 0 | 0 | 8 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 152 | 26 | 4 | 122 |
+| **Total** | 152 | 32 | 4 | 116 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -197,17 +197,17 @@ Estimasi ini untuk pembuktian formal, implementasi kode, pengujian invariant, da
 
 ### Bagian II · [Sorting & order statistics](02-java/bagian-2-sorting-dan-order-statistics/README.md) · Fase 2 · ±20 jam
 
-- **[07 · Insertion sort, merge sort & hibrida Timsort](02-java/bagian-2-sorting-dan-order-statistics/07-insertion-merge-dan-timsort/README.md)** · 3 jam · Belum ditulis
+- **[07 · Insertion sort, merge sort & hibrida Timsort](02-java/bagian-2-sorting-dan-order-statistics/07-insertion-merge-dan-timsort/README.md)** · 3 jam · Selesai
   - Loop invariant Insertion Sort · Merge Sort via Master Theorem · TimSort di Arrays.sort
-- **[08 · Quicksort, Hoare/Lomuto partition & randomized analysis](02-java/bagian-2-sorting-dan-order-statistics/08-quicksort-dan-randomized-analysis/README.md)** · 4 jam · Belum ditulis
+- **[08 · Quicksort, Hoare/Lomuto partition & randomized analysis](02-java/bagian-2-sorting-dan-order-statistics/08-quicksort-dan-randomized-analysis/README.md)** · 4 jam · Selesai
   - Invariant partisi Lomuto & Hoare · Bukti ekspektasi O(n log n) via indicator RV · Dual-Pivot Quicksort
-- **[09 · Binary heap, d-ary heap, Fibonacci heap & heapsort](02-java/bagian-2-sorting-dan-order-statistics/09-heap-heapsort-dan-priority-queue/README.md)** · 4 jam · Belum ditulis
+- **[09 · Binary heap, d-ary heap, Fibonacci heap & heapsort](02-java/bagian-2-sorting-dan-order-statistics/09-heap-heapsort-dan-priority-queue/README.md)** · 4 jam · Selesai
   - Build-heap O(n) deret matematis · Heapsort & konsep Fibonacci heap · Perbandingan PriorityQueue
-- **[10 · Decision tree lower bound & linear-time sorting](02-java/bagian-2-sorting-dan-order-statistics/10-lower-bound-dan-linear-time-sorting/README.md)** · 3 jam · Belum ditulis
+- **[10 · Decision tree lower bound & linear-time sorting](02-java/bagian-2-sorting-dan-order-statistics/10-lower-bound-dan-linear-time-sorting/README.md)** · 3 jam · Selesai
   - Bukti Omega(n log n) decision tree · Counting Sort stabil · Radix Sort & Bucket Sort
-- **[11 · Order statistics: Quickselect & Median-of-Medians](02-java/bagian-2-sorting-dan-order-statistics/11-order-statistics-dan-median-of-medians/README.md)** · 3 jam · Belum ditulis
+- **[11 · Order statistics: Quickselect & Median-of-Medians](02-java/bagian-2-sorting-dan-order-statistics/11-order-statistics-dan-median-of-medians/README.md)** · 3 jam · Selesai
   - Quickselect ekspektasi O(n) · BFPRT Median-of-Medians deterministik O(n) · Pembuktian rekurensi T(n/5)+T(7n/10)+cn
-- **[12 · External sorting, K-way merge & replacement selection](02-java/bagian-2-sorting-dan-order-statistics/12-external-sorting-dan-k-way-merge/README.md)** · 3 jam · Belum ditulis
+- **[12 · External sorting, K-way merge & replacement selection](02-java/bagian-2-sorting-dan-order-statistics/12-external-sorting-dan-k-way-merge/README.md)** · 3 jam · Selesai
   - Model I/O disk & multi-way merge · Min-heap K-way merge · Buffered streams Java NIO
 
 ### Bagian III · [Pohon seimbang & indexing](02-java/bagian-3-pohon-dan-indexing/README.md) · Fase 3 · ±23 jam
