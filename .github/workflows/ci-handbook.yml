@@ -86,3 +86,59 @@ jobs:
           done <<'EOF'
           ${{ matrix.targets }}
           EOF
+
+  verify-java-code:
+    name: Verify Java (${{ matrix.batch }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - batch: Bagian I (M01-M06)
+            targets: |
+              test:02-java/bagian-1-memori-dan-struktur-linear/01-model-memori-runtime/kode
+              test:02-java/bagian-1-memori-dan-struktur-linear/02-dynamic-array-dan-amortized-resizing/kode
+              test:02-java/bagian-1-memori-dan-struktur-linear/03-linked-list-dan-skip-list/kode
+              test:02-java/bagian-1-memori-dan-struktur-linear/04-stack-queue-deque-dan-monotonic/kode
+              test:02-java/bagian-1-memori-dan-struktur-linear/05-hash-table-dan-universal-hashing/kode
+              test:02-java/bagian-1-memori-dan-struktur-linear/06-cache-locality-dan-constant-factor/kode
+          - batch: Capstone Network & Routing Engine
+            targets: |
+              test:02-java/capstone-routing-engine/kode
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Java 25
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'temurin'
+          java-version: '25'
+          cache: 'maven'
+
+      - name: Maven Batch Test
+        shell: bash
+        run: |
+          set -euo pipefail
+          ROOT_DIR="$PWD"
+          while IFS=: read -r goal project; do
+            [ -z "$project" ] && continue
+            echo "::group::$goal $project"
+            cd "$ROOT_DIR/$project"
+            chmod +x mvnw
+            attempt=1
+            until ./mvnw -B "$goal"; do
+              if [ "$attempt" -ge 3 ]; then
+                echo "Maven $goal failed for $project after $attempt attempts"
+                exit 1
+              fi
+              sleep_sec=$((attempt * 10))
+              echo "Transient Maven failure (attempt $attempt/3), retrying in ${sleep_sec}s..."
+              sleep "$sleep_sec"
+              attempt=$((attempt + 1))
+            done
+            echo "::endgroup::"
+          done <<'EOF'
+          ${{ matrix.targets }}
+          EOF

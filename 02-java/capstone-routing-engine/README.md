@@ -17,6 +17,17 @@ Proyek akhir Track Java adalah membangun **Mini Network & Routing Engine** untuk
 | **M4** | Bagian V | 5 | Dijkstra, A* dengan Landmark/Euclidean heuristic, Kruskal/Prim MST, & Dinic Max-Flow |
 | **M5** | Bagian VII | 7 | Aproksimasi Metric TSP (2-Approx + 2-Opt), Parallel Batch Routing (`ForkJoinPool`), & benchmark JMH |
 
+---
+
+## Status implementasi
+
+- **Milestone M1 (Selesai):** Implementasi tersedia di [kode/pom.xml](kode/pom.xml) mencakup `CsrGraph` kontigu (`int[]` / `long[]`), `IndexedBinaryHeap` dengan `pushOrDecrease` $O(\log V)$ serta `assertInvariants()`, dan fasad `RoutingEngineM1`.
+
+```powershell
+Set-Location kode
+.\mvnw.cmd -B test
+```
+
 ```mermaid
 flowchart LR
     G["Road / Network Graph (CSR)"] --> SP["Dijkstra / A* Shortest Path"]

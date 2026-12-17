@@ -9,11 +9,11 @@
 |---|---|---|---|---|
 | 00 · Fondasi matematika & kompleksitas | 8 | 8 | 0 | 0 |
 | 01 · Track C# | 43 | 12 | 1 | 30 |
-| 02 · Track Java | 43 | 0 | 1 | 42 |
+| 02 · Track Java | 43 | 6 | 1 | 36 |
 | 03 · Track TypeScript | 43 | 0 | 1 | 42 |
 | 04 · Perbandingan | 8 | 0 | 0 | 8 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 152 | 20 | 4 | 128 |
+| **Total** | 152 | 26 | 4 | 122 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -182,17 +182,17 @@ Estimasi ini untuk pembuktian formal, implementasi kode, pengujian invariant, da
 
 ### Bagian I · [Memori & struktur data linear](02-java/bagian-1-memori-dan-struktur-linear/README.md) · Fase 2 · ±20 jam
 
-- **[01 · Model memori runtime & representasi data](02-java/bagian-1-memori-dan-struktur-linear/01-model-memori-runtime/README.md)** · 3 jam · Belum ditulis
+- **[01 · Model memori runtime & representasi data](02-java/bagian-1-memori-dan-struktur-linear/01-model-memori-runtime/README.md)** · 3 jam · Selesai
   - JVM object header & compressed OOPs · Primitive vs boxed types · Layout array di JVM
-- **[02 · Dynamic array & bukti amortized resizing](02-java/bagian-1-memori-dan-struktur-linear/02-dynamic-array-dan-amortized-resizing/README.md)** · 3 jam · Belum ditulis
+- **[02 · Dynamic array & bukti amortized resizing](02-java/bagian-1-memori-dan-struktur-linear/02-dynamic-array-dan-amortized-resizing/README.md)** · 3 jam · Selesai
   - Implementasi DynamicArray<E> · Bukti potential method doubling · Perbandingan dengan ArrayList
-- **[03 · Linked list & probabilistic skip list](02-java/bagian-1-memori-dan-struktur-linear/03-linked-list-dan-skip-list/README.md)** · 4 jam · Belum ditulis
+- **[03 · Linked list & probabilistic skip list](02-java/bagian-1-memori-dan-struktur-linear/03-linked-list-dan-skip-list/README.md)** · 4 jam · Selesai
   - Singly & doubly linked list · Analisis ekspektasi O(log n) Skip List · Perbandingan LinkedList & ConcurrentSkipListMap
-- **[04 · Stack, queue, circular deque & monotonic structures](02-java/bagian-1-memori-dan-struktur-linear/04-stack-queue-deque-dan-monotonic/README.md)** · 3 jam · Belum ditulis
+- **[04 · Stack, queue, circular deque & monotonic structures](02-java/bagian-1-memori-dan-struktur-linear/04-stack-queue-deque-dan-monotonic/README.md)** · 3 jam · Selesai
   - Circular ring buffer O(1) · Monotonic stack & monotonic deque · Perbandingan ArrayDeque
-- **[05 · Hash table: chaining, open addressing & universal hashing](02-java/bagian-1-memori-dan-struktur-linear/05-hash-table-dan-universal-hashing/README.md)** · 4 jam · Belum ditulis
+- **[05 · Hash table: chaining, open addressing & universal hashing](02-java/bagian-1-memori-dan-struktur-linear/05-hash-table-dan-universal-hashing/README.md)** · 4 jam · Selesai
   - Separate chaining & treeification · Open addressing & probe sequence · Internal HashMap Java 25
-- **[06 · Cache locality, memory pooling & constant factor](02-java/bagian-1-memori-dan-struktur-linear/06-cache-locality-dan-constant-factor/README.md)** · 3 jam · Belum ditulis
+- **[06 · Cache locality, memory pooling & constant factor](02-java/bagian-1-memori-dan-struktur-linear/06-cache-locality-dan-constant-factor/README.md)** · 3 jam · Selesai
   - Matrix traversal row vs column major · Flat array vs object graph · Benchmark empiris JVM
 
 ### Bagian II · [Sorting & order statistics](02-java/bagian-2-sorting-dan-order-statistics/README.md) · Fase 2 · ±20 jam
