@@ -42,13 +42,16 @@ Contohnya, menyangkal klaim $f(n) \in O(g(n))$ berarti membuktikan negasinya: un
 ```mermaid
 flowchart TD
     S["Pernyataan yang Ingin Dibuktikan: P => Q"] --> Q1{"Apakah Q mengikuti P secara aljabar langsung?"}
-    Q1 -- "Ya" --> D["Direct Proof: asumsikan P, turunkan Q"]
-    Q1 -- "Tidak" --> Q2{"Apakah negasi Q lebih mudah dimanipulasi?"}
-    Q2 -- "Ya" --> C1["Contraposition: asumsikan not Q, turunkan not P"]
-    Q2 -- "Tidak" --> C2["Contradiction: asumsikan P dan not Q, temukan kontradiksi"]
-    S --> Q3{"Pernyataan bergantung pada n diskrit atau struktur rekursif?"}
-    Q3 -- "Ya" --> IND["Weak / Strong / Structural Induction"]
+    Q1 -- "Ya" --> D["Kandidat utama: Direct Proof (asumsikan P, turunkan Q)"]
+    Q1 -- "Tidak" --> Q2{"Apakah pernyataan terhubung rekursif ke kasus lebih kecil (n-1, n/2, subpohon)?"}
+    Q2 -- "Ya" --> IND["Kandidat kuat: Weak / Strong / Structural Induction"]
+    Q2 -- "Tidak" --> Q3{"Apakah negasi Q (not Q) lebih mudah dimanipulasi?"}
+    Q3 -- "Ya" --> C1["Contraposition: asumsikan not Q, turunkan not P"]
+    Q3 -- "Tidak" --> C2["Contradiction: asumsikan P dan not Q, temukan kontradiksi"]
 ```
+
+> [!NOTE]
+> Diagram di atas adalah **heuristik pemilihan kandidat**, bukan aturan wajib yang memaksa satu teknik tunggal. Jika jawaban pada cabang rekursif adalah **Tidak**, pertimbangkan teknik pembuktian non-induksi (Contraposition atau Contradiction). Sebaliknya, jawaban **Ya** (atau sekadar adanya variabel $n$ diskrit) **tidak mewajibkan** penggunaan induksi — induksi hanyalah kandidat kuat ketika klaim pada ukuran $n$ bergantung pada subkasus lebih kecil ($n - 1$, $\lfloor n/2 \rfloor$, atau subpohon). Contohnya, untuk pernyataan *"Untuk setiap bilangan bulat $n$, jika $n$ genap maka $n^2$ genap"*, meskipun bergantung pada $n$ diskrit, pembuktian memakai Direct Proof ($n = 2k \implies n^2 = 4k^2 = 2(2k^2)$) jauh lebih ringkas dan alami daripada induksi.
 
 ### Contoh Proof by Contradiction: Irasionalitas $\sqrt{2}$
 

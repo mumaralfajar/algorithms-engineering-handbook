@@ -10,10 +10,10 @@
 | 00 · Fondasi matematika & kompleksitas | 8 | 8 | 0 | 0 |
 | 01 · Track C# | 43 | 12 | 1 | 30 |
 | 02 · Track Java | 43 | 12 | 1 | 30 |
-| 03 · Track TypeScript | 43 | 0 | 1 | 42 |
+| 03 · Track TypeScript | 43 | 6 | 1 | 36 |
 | 04 · Perbandingan | 8 | 0 | 0 | 8 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 152 | 32 | 4 | 116 |
+| **Total** | 152 | 38 | 4 | 110 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -303,17 +303,17 @@ Estimasi ini untuk pembuktian formal, implementasi kode, pengujian invariant, da
 
 ### Bagian I · [Memori & struktur data linear](03-typescript/bagian-1-memori-dan-struktur-linear/README.md) · Fase 2 · ±20 jam
 
-- **[01 · Model memori runtime & representasi data](03-typescript/bagian-1-memori-dan-struktur-linear/01-model-memori-runtime/README.md)** · 3 jam · Belum ditulis
+- **[01 · Model memori runtime & representasi data](03-typescript/bagian-1-memori-dan-struktur-linear/01-model-memori-runtime/README.md)** · 3 jam · Selesai
   - V8 pointer tagging & Smis · Hidden classes (Shapes) · TypedArray & ArrayBuffer
-- **[02 · Dynamic array & bukti amortized resizing](03-typescript/bagian-1-memori-dan-struktur-linear/02-dynamic-array-dan-amortized-resizing/README.md)** · 3 jam · Belum ditulis
+- **[02 · Dynamic array & bukti amortized resizing](03-typescript/bagian-1-memori-dan-struktur-linear/02-dynamic-array-dan-amortized-resizing/README.md)** · 3 jam · Selesai
   - Implementasi DynamicArray<T> · Bukti potential method doubling · Pertumbuhan Array V8
-- **[03 · Linked list & probabilistic skip list](03-typescript/bagian-1-memori-dan-struktur-linear/03-linked-list-dan-skip-list/README.md)** · 4 jam · Belum ditulis
+- **[03 · Linked list & probabilistic skip list](03-typescript/bagian-1-memori-dan-struktur-linear/03-linked-list-dan-skip-list/README.md)** · 4 jam · Selesai
   - Singly & doubly linked list · Analisis ekspektasi O(log n) Skip List · Biaya pointer chasing di V8
-- **[04 · Stack, queue, circular deque & monotonic structures](03-typescript/bagian-1-memori-dan-struktur-linear/04-stack-queue-deque-dan-monotonic/README.md)** · 3 jam · Belum ditulis
+- **[04 · Stack, queue, circular deque & monotonic structures](03-typescript/bagian-1-memori-dan-struktur-linear/04-stack-queue-deque-dan-monotonic/README.md)** · 3 jam · Selesai
   - Circular ring buffer O(1) · Monotonic stack & monotonic deque · Kenapa Array.shift() lambat O(n)
-- **[05 · Hash table: chaining, open addressing & universal hashing](03-typescript/bagian-1-memori-dan-struktur-linear/05-hash-table-dan-universal-hashing/README.md)** · 4 jam · Belum ditulis
+- **[05 · Hash table: chaining, open addressing & universal hashing](03-typescript/bagian-1-memori-dan-struktur-linear/05-hash-table-dan-universal-hashing/README.md)** · 4 jam · Selesai
   - Separate chaining & Robin Hood hashing · Universal hashing & anti-collision · Perbandingan Map & Set V8
-- **[06 · Cache locality, memory pooling & constant factor](03-typescript/bagian-1-memori-dan-struktur-linear/06-cache-locality-dan-constant-factor/README.md)** · 3 jam · Belum ditulis
+- **[06 · Cache locality, memory pooling & constant factor](03-typescript/bagian-1-memori-dan-struktur-linear/06-cache-locality-dan-constant-factor/README.md)** · 3 jam · Selesai
   - Matrix traversal row vs column major · Float64Array vs object array · Benchmark empiris V8
 
 ### Bagian II · [Sorting & order statistics](03-typescript/bagian-2-sorting-dan-order-statistics/README.md) · Fase 2 · ±20 jam

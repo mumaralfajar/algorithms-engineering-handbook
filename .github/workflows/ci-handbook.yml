@@ -150,3 +150,55 @@ jobs:
           done <<'EOF'
           ${{ matrix.targets }}
           EOF
+
+  verify-typescript-code:
+    name: Verify TypeScript (${{ matrix.batch }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - batch: Bagian I (M01-M06)
+            targets: |
+              03-typescript/bagian-1-memori-dan-struktur-linear/01-model-memori-runtime/kode
+              03-typescript/bagian-1-memori-dan-struktur-linear/02-dynamic-array-dan-amortized-resizing/kode
+              03-typescript/bagian-1-memori-dan-struktur-linear/03-linked-list-dan-skip-list/kode
+              03-typescript/bagian-1-memori-dan-struktur-linear/04-stack-queue-deque-dan-monotonic/kode
+              03-typescript/bagian-1-memori-dan-struktur-linear/05-hash-table-dan-universal-hashing/kode
+              03-typescript/bagian-1-memori-dan-struktur-linear/06-cache-locality-dan-constant-factor/kode
+          - batch: Capstone Full-Text Search Engine
+            targets: |
+              03-typescript/capstone-search-engine/kode
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: '10.15.0'
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+          cache: 'pnpm'
+          cache-dependency-path: '03-typescript/**/pnpm-lock.yaml'
+
+      - name: Typecheck & Test (TypeScript 7 / Vitest)
+        shell: bash
+        run: |
+          set -euo pipefail
+          ROOT_DIR="$PWD"
+          while IFS= read -r project; do
+            [ -z "$project" ] && continue
+            echo "::group::$project"
+            cd "$ROOT_DIR/$project"
+            pnpm install --frozen-lockfile
+            pnpm run typecheck
+            pnpm test
+            echo "::endgroup::"
+          done <<'EOF'
+          ${{ matrix.targets }}
+          EOF

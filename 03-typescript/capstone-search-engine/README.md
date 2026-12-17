@@ -17,6 +17,19 @@ Proyek akhir Track TypeScript adalah membangun **Mini Full-Text Search Engine** 
 | **M4** | Bagian V | 5 | PageRank / Graph ranking keterkaitan dokumen menggunakan Power Iteration |
 | **M5** | Bagian VII | 7 | KMP, Aho-Corasick multi-phrase scanner, Suffix Array + LCP, BM25 scoring, & suite benchmark |
 
+---
+
+## Status implementasi
+
+- **Milestone M1 (Selesai):** Implementasi tersedia di [kode/package.json](kode/package.json) mencakup `tokenize` (normalisasi NFKC + lowercase + filter stop-word), `InvertedIndex` berbasis `Uint32Array` postings list terurut ketat beserta irisan/gabungan $O(m + n)$ dan `assertInvariants()`, serta fasad `SearchEngineM1`.
+
+```powershell
+Set-Location kode
+pnpm install --frozen-lockfile
+pnpm run typecheck
+pnpm test
+```
+
 ```mermaid
 flowchart LR
     Q["Query Pengguna"] --> AC["Radix Tree Autocomplete"]
