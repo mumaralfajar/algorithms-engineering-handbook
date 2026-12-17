@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/MiniStorage/MiniStorage.csproj" />
+  <Project Path="tests/MiniStorage.Tests/MiniStorage.Tests.csproj" />
+</Solution>

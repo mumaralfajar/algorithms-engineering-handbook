@@ -1,15 +1,87 @@
-<!-- kerangka:stub -->
 # Modul 05 · Hash table: chaining, open addressing & universal hashing
 
-> **Track:** C# (C# 14 / .NET 10) · **Bagian I:** Memori & struktur data linear · **Estimasi:** ±4 jam · **Status:** Belum ditulis (Fase 2)
+> **Track:** C# (C# 14 / .NET 10) · **Bagian I:** Memori & struktur data linear · **Estimasi:** ±4 jam · **Prasyarat:** F05 · Probabilitas diskrit & M01 · Model memori runtime.
 
-Halaman ini masih kerangka. Isi lengkapnya ditulis pada Fase 2 mengikuti [template modul](../../../_template/README-modul.md) dan [panduan penulisan](../../../PANDUAN-PENULISAN.md).
+Hash table menjanjikan lookup, insert, dan delete dalam $O(1)$ ekspektasi, namun kinerja riilnya sangat ditentukan oleh dua hal: **kualitas fungsi hash** (tahan terhadap collision adversial) dan **strategi resolusi kolisi** (Separate Chaining vs Open Addressing dengan Robin Hood hashing). Modul ini membuktikan jaminan Universal Hashing dan membandingkannya dengan `Dictionary<TKey, TValue>` .NET 10.
 
-## Cakupan yang direncanakan
+---
 
-- Separate chaining vs Robin Hood hashing
-- Load factor & universal hashing
-- Internal Dictionary<K,V>
+## Tujuan pembelajaran
+
+Setelah menyelesaikan modul ini, Anda mampu:
+1. Membuktikan batas kolisi $\Pr\{h(x) = h(y)\} \le 1/m$ pada Carter-Wegman Universal Hashing dan ekspektasi panjang rantai $O(1 + \alpha)$.
+2. Mengimplementasikan Separate Chaining serta Open Addressing **Robin Hood Hashing** dengan backward-shift deletion.
+3. Menjelaskan arsitektur internal `Dictionary<TKey, TValue>` di .NET 10 dan bahaya HashDoS.
+
+---
+
+## 1. Analisis matematis Universal Hashing
+
+Jika fungsi hash bersifat tetap dan deterministik, penyerang dapat mengirim $n$ kunci yang semuanya jatuh ke bucket yang sama sehingga lookup merosot menjadi $\Theta(n)$. Solusinya adalah memilih fungsi hash secara acak saat startup dari keluarga $\mathcal{H}$ yang **universal**:
+
+$$
+\forall x \neq y \in U, \quad \Pr_{h \in \mathcal{H}}\{h(x) = h(y)\} \le \frac{1}{m}
+$$
+
+Menggunakan **Indicator Random Variable** $X_y = I\{h(y) = h(x)\}$ dan Linearity of Expectation (F05), untuk load factor $\alpha = n/m$, ekspektasi jumlah kunci lain di bucket yang sama dengan $x$ adalah:
+
+$$
+E[N_x] = \sum_{y \neq x} \Pr\{h(y) = h(x)\} \le \sum_{y \neq x} \frac{1}{m} \le \frac{n}{m} = \alpha
+$$
+
+Dengan memilih $p = 2^{61} - 1$ (prima Mersenne) dan $a \in \{1, \dots, p-1\}, b \in \{0, \dots, p-1\}$ acak:
+
+$$
+h_{a,b}(k) = ((a \cdot k + b) \bmod p) \bmod m
+$$
+
+---
+
+## 2. Visualisasi Robin Hood Hashing & Backward-Shift Deletion
+
+```mermaid
+flowchart LR
+    K["Insert (key, DIB=0)"] --> C{"Slot[idx] terisi?"}
+    C -- "Tidak" --> W["Simpan langsung di Slot[idx]"]
+    C -- "Ya" --> D{"Slot.DIB < DIB baru?"}
+    D -- "Ya (Robin Hood Swap)" --> S["Tukar entri, lanjut probe entri lama"]
+    D -- "Tidak" --> N["idx = (idx + 1) % cap, DIB++"]
+```
+
+Berbeda dari linear probing biasa yang menumpuk cluster panjang dan meninggalkan tombstone saat menghapus, Robin Hood menukar entri yang jaraknya dari bucket asal (**DIB — Distance from Initial Bucket**) lebih kecil, sehingga variansi panjang probe menyusut drastis (memungkinkan early-exit saat `Slot.DIB < dib`).
+
+---
+
+## 3. Implementasi & perbandingan dengan `Dictionary<TKey, TValue>`
+
+Project mandiri tersedia di [kode/HashTableLab.slnx](kode/HashTableLab.slnx):
+- [UniversalHasher.cs](kode/src/HashTableLab/UniversalHasher.cs): implementasi Carter-Wegman memakai `UInt128` tanpa overflow.
+- [ChainingHashTable.cs](kode/src/HashTableLab/ChainingHashTable.cs) & [RobinHoodHashTable.cs](kode/src/HashTableLab/RobinHoodHashTable.cs): masing-masing lengkap dengan `AssertInvariants()`.
+- [HashTableTests.cs](kode/tests/HashTableLab.Tests/HashTableTests.cs): fuzz test 4.000 operasi melawan `Dictionary<int, int>` serta verifikasi `MaxProbeDistance` tetap bounded pada load factor $0.75$.
+
+**Internal `Dictionary<TKey, TValue>` .NET 10:** Memakai array `int[] _buckets` + array kontigu `Entry[] _entries` (separate chaining berbasis indeks array, bukan linked list objek di heap—sehingga cache-friendly!) dan me-resize ke bilangan prima berikutnya saat penuh.
+
+> [!IMPORTANT]
+> **Di dunia nyata:** Untuk string keys di .NET, `string.GetHashCode()` sudah dirandomisasi per proses sejak .NET Core untuk mencegah HashDoS. Namun jika Anda membuat key struct/class custom, wajib meng-override `GetHashCode()` dengan `HashCode.Combine(...)`.
+
+> [!WARNING]
+> **Jebakan:** Menggunakan Open Addressing dengan tombstone tanpa pernah membersihkan atau me-rehash saat jumlah tombstone tinggi—meski `Count` kecil, pencarian miss tetap harus menelusuri seluruh rantai tombstone hingga $\Theta(m)$! Backward-shift deletion pada Robin Hood mencegah masalah ini sepenuhnya.
+
+---
+
+## Latihan
+
+1. **Teori:** Buktikan bahwa untuk setiap pasangan $x \neq y \in \{0, \dots, p-1\}$, terdapat tepat satu pasangan $(a, b)$ yang memetakan keduanya ke residu $(r, s) \pmod p$ dengan $r \neq s$, dan hitung $\Pr\{h_{a,b}(x) = h_{a,b}(y)\}$.
+2. **Implementasi:** Tambahkan auto-shrinking (quarter-shrinking) pada `RobinHoodHashTable` saat `Count <= Capacity / 4` dan uji tidak merusak invariant.
+3. **Verifikasi:** Jalankan `dotnet test -c Release` di folder `kode/` dan amati nilai `MaxProbeDistance()` pada $n = 6.000$.
+
+---
+
+## Ringkasan
+
+- Universal Hashing menjamin ekspektasi panjang rantai $O(1 + \alpha)$ bahkan terhadap input adversial.
+- Robin Hood Hashing memperkecil variansi DIB dan mendukung early-exit lookup serta backward-shift deletion tanpa tombstone.
+- `Dictionary<TKey, TValue>` .NET menggabungkan chaining dengan array kontigu `Entry[]` untuk menjaga cache locality.
 
 ---
 

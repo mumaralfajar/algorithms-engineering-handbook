@@ -34,8 +34,47 @@ jobs:
       - name: Run Markdown integrity verification
         run: node .github/scripts/verify-markdown.mjs
 
-  # Batch code verification jobs per Bagian (verify-csharp-code, verify-java-code,
-  # verify-typescript-code) akan ditambahkan bertahap mulai Fase 2:
-  # - dikonsolidasikan per Bagian (Bagian I-VII + Capstone) dengan timeout-minutes: 25
-  # - cache lokal (~/.nuget, ~/.m2/repository, pnpm store) per batch
-  # - retry loop 3x (backoff 10s, 20s) untuk ./mvnw agar tahan terhadap transient Maven Central HTTP 429
+  verify-csharp-code:
+    name: Verify C# (${{ matrix.batch }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - batch: Bagian I (M01-M06)
+            targets: |
+              test:01-csharp/bagian-1-memori-dan-struktur-linear/01-model-memori-runtime/kode/MemoryModel.slnx
+              test:01-csharp/bagian-1-memori-dan-struktur-linear/02-dynamic-array-dan-amortized-resizing/kode/DynamicArrayLab.slnx
+              test:01-csharp/bagian-1-memori-dan-struktur-linear/03-linked-list-dan-skip-list/kode/LinkedSkipLab.slnx
+              test:01-csharp/bagian-1-memori-dan-struktur-linear/04-stack-queue-deque-dan-monotonic/kode/LinearDequeLab.slnx
+              test:01-csharp/bagian-1-memori-dan-struktur-linear/05-hash-table-dan-universal-hashing/kode/HashTableLab.slnx
+              test:01-csharp/bagian-1-memori-dan-struktur-linear/06-cache-locality-dan-constant-factor/kode/CacheLocalityLab.slnx
+          - batch: Capstone Mini Storage Engine
+            targets: |
+              test:01-csharp/capstone-storage-engine/kode/MiniStorage.slnx
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Build or Test (.NET 10)
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS=: read -r mode slnx; do
+            [ -z "$slnx" ] && continue
+            echo "::group::$mode $slnx"
+            if [ "$mode" = "test" ]; then
+              dotnet test "$slnx" -c Release
+            else
+              dotnet build "$slnx" -c Release
+            fi
+            echo "::endgroup::"
+          done <<'EOF'
+          ${{ matrix.targets }}
+          EOF

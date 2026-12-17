@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/DynamicArrayLab/DynamicArrayLab.csproj" />
+  <Project Path="tests/DynamicArrayLab.Tests/DynamicArrayLab.Tests.csproj" />
+</Solution>

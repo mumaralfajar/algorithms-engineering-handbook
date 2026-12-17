@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/HashTableLab/HashTableLab.csproj" />
+  <Project Path="tests/HashTableLab.Tests/HashTableLab.Tests.csproj" />
+</Solution>

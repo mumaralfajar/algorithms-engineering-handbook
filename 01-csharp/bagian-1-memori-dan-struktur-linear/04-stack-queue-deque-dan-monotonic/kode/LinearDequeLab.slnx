@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/LinearDequeLab/LinearDequeLab.csproj" />
+  <Project Path="tests/LinearDequeLab.Tests/LinearDequeLab.Tests.csproj" />
+</Solution>

@@ -8,12 +8,12 @@
 | Bagian | Unit | Selesai | Draft | Belum ditulis |
 |---|---|---|---|---|
 | 00 · Fondasi matematika & kompleksitas | 8 | 8 | 0 | 0 |
-| 01 · Track C# | 43 | 0 | 1 | 42 |
+| 01 · Track C# | 43 | 6 | 1 | 36 |
 | 02 · Track Java | 43 | 0 | 1 | 42 |
 | 03 · Track TypeScript | 43 | 0 | 1 | 42 |
 | 04 · Perbandingan | 8 | 0 | 0 | 8 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 152 | 8 | 4 | 140 |
+| **Total** | 152 | 14 | 4 | 134 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -61,17 +61,17 @@ Estimasi ini untuk pembuktian formal, implementasi kode, pengujian invariant, da
 
 ### Bagian I · [Memori & struktur data linear](01-csharp/bagian-1-memori-dan-struktur-linear/README.md) · Fase 2 · ±20 jam
 
-- **[01 · Model memori runtime & representasi data](01-csharp/bagian-1-memori-dan-struktur-linear/01-model-memori-runtime/README.md)** · 3 jam · Belum ditulis
+- **[01 · Model memori runtime & representasi data](01-csharp/bagian-1-memori-dan-struktur-linear/01-model-memori-runtime/README.md)** · 3 jam · Selesai
   - Stack vs Heap di .NET 10 · Value type struct vs class · Span<T> & MemoryMarshal
-- **[02 · Dynamic array & bukti amortized resizing](01-csharp/bagian-1-memori-dan-struktur-linear/02-dynamic-array-dan-amortized-resizing/README.md)** · 3 jam · Belum ditulis
+- **[02 · Dynamic array & bukti amortized resizing](01-csharp/bagian-1-memori-dan-struktur-linear/02-dynamic-array-dan-amortized-resizing/README.md)** · 3 jam · Selesai
   - Implementasi DynamicArray<T> · Bukti potential method doubling · Perbandingan dengan List<T>
-- **[03 · Linked list & probabilistic skip list](01-csharp/bagian-1-memori-dan-struktur-linear/03-linked-list-dan-skip-list/README.md)** · 4 jam · Belum ditulis
+- **[03 · Linked list & probabilistic skip list](01-csharp/bagian-1-memori-dan-struktur-linear/03-linked-list-dan-skip-list/README.md)** · 4 jam · Selesai
   - Singly & doubly linked list · Analisis ekspektasi O(log n) Skip List · Perbandingan LinkedList<T>
-- **[04 · Stack, queue, circular deque & monotonic structures](01-csharp/bagian-1-memori-dan-struktur-linear/04-stack-queue-deque-dan-monotonic/README.md)** · 3 jam · Belum ditulis
+- **[04 · Stack, queue, circular deque & monotonic structures](01-csharp/bagian-1-memori-dan-struktur-linear/04-stack-queue-deque-dan-monotonic/README.md)** · 3 jam · Selesai
   - Circular ring buffer O(1) · Monotonic stack & monotonic deque · Perbandingan Queue<T> & Stack<T>
-- **[05 · Hash table: chaining, open addressing & universal hashing](01-csharp/bagian-1-memori-dan-struktur-linear/05-hash-table-dan-universal-hashing/README.md)** · 4 jam · Belum ditulis
+- **[05 · Hash table: chaining, open addressing & universal hashing](01-csharp/bagian-1-memori-dan-struktur-linear/05-hash-table-dan-universal-hashing/README.md)** · 4 jam · Selesai
   - Separate chaining vs Robin Hood hashing · Load factor & universal hashing · Internal Dictionary<K,V>
-- **[06 · Cache locality, memory pooling & constant factor](01-csharp/bagian-1-memori-dan-struktur-linear/06-cache-locality-dan-constant-factor/README.md)** · 3 jam · Belum ditulis
+- **[06 · Cache locality, memory pooling & constant factor](01-csharp/bagian-1-memori-dan-struktur-linear/06-cache-locality-dan-constant-factor/README.md)** · 3 jam · Selesai
   - Matrix traversal row vs column major · ArrayPool<T> & struct of arrays · Benchmark empiris L1 cache
 
 ### Bagian II · [Sorting & order statistics](01-csharp/bagian-2-sorting-dan-order-statistics/README.md) · Fase 2 · ±20 jam

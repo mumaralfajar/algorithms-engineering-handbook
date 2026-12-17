@@ -17,6 +17,17 @@ Proyek akhir Track C# adalah membangun **Mini Embedded Storage Engine** berbasis
 | **M4** | Bagian V | 5 | Dependency Graph compaction & deteksi siklus referensi snapshot |
 | **M5** | Bagian VII | 7 | Bloom Filter per SSTable, Concurrent Lock-Free MemTable, & suite benchmark `BenchmarkDotNet` |
 
+---
+
+## Status implementasi
+
+- **Milestone M1 (Selesai):** Implementasi tersedia di [kode/MiniStorage.slnx](kode/MiniStorage.slnx) mencakup `Crc32Checksum`, `LruBufferPool<TKey, TValue>` $O(1)$ dengan `AssertInvariants()`, `WriteAheadLog` biner (deteksi korupsi CRC32 & pemotongan aman torn write), serta `MiniStorageEngineM1`.
+
+```powershell
+Set-Location kode
+dotnet test -c Release
+```
+
 ```mermaid
 flowchart LR
     W["Write Request"] --> WAL["WAL Append"]

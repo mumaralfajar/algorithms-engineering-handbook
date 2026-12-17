@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/CacheLocalityLab/CacheLocalityLab.csproj" />
+  <Project Path="tests/CacheLocalityLab.Tests/CacheLocalityLab.Tests.csproj" />
+</Solution>

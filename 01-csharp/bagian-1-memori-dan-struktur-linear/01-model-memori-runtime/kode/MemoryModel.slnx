@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/MemoryModel/MemoryModel.csproj" />
+  <Project Path="tests/MemoryModel.Tests/MemoryModel.Tests.csproj" />
+</Solution>
