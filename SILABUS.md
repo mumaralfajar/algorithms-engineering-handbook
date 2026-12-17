@@ -9,11 +9,11 @@
 |---|---|---|---|---|
 | 00 · Fondasi matematika & kompleksitas | 8 | 8 | 0 | 0 |
 | 01 · Track C# | 43 | 18 | 1 | 24 |
-| 02 · Track Java | 43 | 12 | 1 | 30 |
+| 02 · Track Java | 43 | 18 | 1 | 24 |
 | 03 · Track TypeScript | 43 | 12 | 1 | 30 |
 | 04 · Perbandingan | 8 | 0 | 0 | 8 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 152 | 50 | 4 | 98 |
+| **Total** | 152 | 56 | 4 | 92 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -212,17 +212,17 @@ Estimasi ini untuk pembuktian formal, implementasi kode, pengujian invariant, da
 
 ### Bagian III · [Pohon seimbang & indexing](02-java/bagian-3-pohon-dan-indexing/README.md) · Fase 3 · ±23 jam
 
-- **[13 · Binary Search Tree & Order-Statistic Tree](02-java/bagian-3-pohon-dan-indexing/13-bst-dan-order-statistic-tree/README.md)** · 3 jam · Belum ditulis
+- **[13 · Binary Search Tree & Order-Statistic Tree](02-java/bagian-3-pohon-dan-indexing/13-bst-dan-order-statistic-tree/README.md)** · 3 jam · Selesai
   - Invariant BST & traversal · Successor, predecessor & deletion · Augmentasi subtree size untuk Select/Rank
-- **[14 · AVL Tree & rotasi seimbang](02-java/bagian-3-pohon-dan-indexing/14-avl-tree/README.md)** · 4 jam · Belum ditulis
+- **[14 · AVL Tree & rotasi seimbang](02-java/bagian-3-pohon-dan-indexing/14-avl-tree/README.md)** · 4 jam · Selesai
   - Bukti tinggi h <= 1.44 log n (Fibonacci) · Single & double rotation (LL, RR, LR, RL) · Verifikasi balance factor invariant
-- **[15 · Red-Black Tree & pembuktian invariant formal](02-java/bagian-3-pohon-dan-indexing/15-red-black-tree/README.md)** · 5 jam · Belum ditulis
+- **[15 · Red-Black Tree & pembuktian invariant formal](02-java/bagian-3-pohon-dan-indexing/15-red-black-tree/README.md)** · 5 jam · Selesai
   - 5 properti Red-Black & bukti tinggi <= 2 log(n+1) · Insert & Delete fixup · Perbandingan TreeMap
-- **[16 · B-Tree & B+Tree untuk disk & database indexing](02-java/bagian-3-pohon-dan-indexing/16-btree-dan-bplus-tree/README.md)** · 4 jam · Belum ditulis
+- **[16 · B-Tree & B+Tree untuk disk & database indexing](02-java/bagian-3-pohon-dan-indexing/16-btree-dan-bplus-tree/README.md)** · 4 jam · Selesai
   - Minimum degree t & analisis tinggi O(log_t n) · Node splitting, merging & range scan B+Tree · Koneksi ke page index database
-- **[17 · Segment Tree (lazy propagation) & Fenwick Tree (BIT)](02-java/bagian-3-pohon-dan-indexing/17-segment-tree-dan-fenwick-bit/README.md)** · 4 jam · Belum ditulis
+- **[17 · Segment Tree (lazy propagation) & Fenwick Tree (BIT)](02-java/bagian-3-pohon-dan-indexing/17-segment-tree-dan-fenwick-bit/README.md)** · 4 jam · Selesai
   - Range query & point/range update O(log n) · Lazy propagation · Fenwick Tree via bit manipulation x & -x
-- **[18 · Trie, compressed radix tree & Patricia trie](02-java/bagian-3-pohon-dan-indexing/18-trie-dan-radix-tree/README.md)** · 3 jam · Belum ditulis
+- **[18 · Trie, compressed radix tree & Patricia trie](02-java/bagian-3-pohon-dan-indexing/18-trie-dan-radix-tree/README.md)** · 3 jam · Selesai
   - Prefix lookup O(L) · Kompresi edge pada Radix Tree · Optimasi memori node
 
 ### Bagian IV · [Paradigma perancangan algoritma](02-java/bagian-4-paradigma-algoritma/README.md) · Fase 4 · ±21 jam

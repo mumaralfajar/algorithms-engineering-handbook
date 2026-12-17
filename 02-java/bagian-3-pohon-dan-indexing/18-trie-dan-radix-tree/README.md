@@ -1,15 +1,55 @@
-<!-- kerangka:stub -->
 # Modul 18 · Trie, compressed radix tree & Patricia trie
 
-> **Track:** Java (Java 25 / Maven) · **Bagian III:** Pohon seimbang & indexing · **Estimasi:** ±3 jam · **Status:** Belum ditulis (Fase 3)
+> **Track:** Java (Java 25 / Maven) · **Bagian III:** Pohon seimbang & indexing · **Estimasi:** ±3 jam
 
-Halaman ini masih kerangka. Isi lengkapnya ditulis pada Fase 3 mengikuti [template modul](../../../_template/README-modul.md) dan [panduan penulisan](../../../PANDUAN-PENULISAN.md).
+**Trie** mengindeks string karakter demi karakter sehingga lookup dan pencarian prefix berjalan dalam $O(L)$ terhadap panjang kunci $L$. **Compressed Radix Tree (Patricia Trie)** memampatkan rantai node non-terminal beranak tunggal menjadi satu edge string utuh untuk menghemat memori dan kedalaman traversal.
 
-## Cakupan yang direncanakan
+---
 
-- Prefix lookup O(L)
-- Kompresi edge pada Radix Tree
-- Optimasi memori node
+## Tujuan pembelajaran
+
+Setelah menyelesaikan modul ini, Anda mampu:
+1. Mengimplementasikan `StandardTrie` untuk lookup dan prefix scan $O(L)$.
+2. Menerapkan kompresi edge pada `RadixTree` beserta edge splitting saat `put` dan edge merging saat `remove`.
+3. Memverifikasi invariant Radix Tree terhadap `HashMap` lewat fuzz differential oracle.
+
+---
+
+## 1. Kompresi edge pada Radix Tree
+
+```mermaid
+flowchart LR
+    P["Cari common prefix sepanjang edge"] --> SPL{"common < edge.length()?"}
+    SPL -- "Ya" --> BRK["Pecah edge pada posisi common, buat node cabang baru"]
+    SPL -- "Tidak" --> NXT["Lanjut turun ke child dengan sisa offset"]
+```
+
+---
+
+## Implementasi & verifikasi
+
+Implementasi tersedia pada project Maven mandiri [kode/pom.xml](kode/pom.xml):
+- [StandardTrie.java](kode/src/main/java/com/handbook/dsa/m18/StandardTrie.java)
+- [RadixTree.java](kode/src/main/java/com/handbook/dsa/m18/RadixTree.java)
+- [TrieRadixTest.java](kode/src/test/java/com/handbook/dsa/m18/TrieRadixTest.java)
+
+```powershell
+Set-Location kode
+.\mvnw.cmd -B test
+```
+
+> [!IMPORTANT]
+> **Di dunia nyata:** Router HTTP performa tinggi, pencocokan prefix alamat IP CIDR, dan indeks kamus istilah di mesin pencari memakai Radix Tree / Adaptive Radix Tree (ART).
+
+> [!WARNING]
+> **Jebakan:** Node non-terminal beranak tunggal yang tertinggal setelah `remove` akan menghancurkan jaminan kepadatan memori Radix Tree; pastikan penggabungan kembali (`child.edge + onlyChild.edge`) selalu dilakukan saat naik dari rekursi.
+
+---
+
+## Latihan
+
+1. Bandingkan jumlah objek `Node` yang dialokasikan antara `StandardTrie` dan `RadixTree` untuk $1.000$ path REST API.
+2. Tambahkan metode `longestPrefixMatch(String query)` pada `RadixTree`.
 
 ---
 

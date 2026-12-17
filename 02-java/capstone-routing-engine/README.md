@@ -22,6 +22,7 @@ Proyek akhir Track Java adalah membangun **Mini Network & Routing Engine** untuk
 ## Status implementasi
 
 - **Milestone M1 (Selesai):** Implementasi tersedia di [kode/pom.xml](kode/pom.xml) mencakup `CsrGraph` kontigu (`int[]` / `long[]`), `IndexedBinaryHeap` dengan `pushOrDecrease` $O(\log V)$ serta `assertInvariants()`, dan fasad `RoutingEngineM1`.
+- **Milestone M2 (Selesai):** Menambahkan `KdTree2D` untuk GPS nearest-neighbor snapping & bounding box range query, `RoadSegmentTree` (Lazy Segment Tree untuk pemantauan kepadatan total dan puncak koridor jalan), serta fasad `RoutingEngineM2`.
 
 ```powershell
 Set-Location kode

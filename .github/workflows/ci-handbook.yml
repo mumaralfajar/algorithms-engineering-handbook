@@ -119,6 +119,14 @@ jobs:
               test:02-java/bagian-2-sorting-dan-order-statistics/10-lower-bound-dan-linear-time-sorting/kode
               test:02-java/bagian-2-sorting-dan-order-statistics/11-order-statistics-dan-median-of-medians/kode
               test:02-java/bagian-2-sorting-dan-order-statistics/12-external-sorting-dan-k-way-merge/kode
+          - batch: Bagian III (M13-M18)
+            targets: |
+              test:02-java/bagian-3-pohon-dan-indexing/13-bst-dan-order-statistic-tree/kode
+              test:02-java/bagian-3-pohon-dan-indexing/14-avl-tree/kode
+              test:02-java/bagian-3-pohon-dan-indexing/15-red-black-tree/kode
+              test:02-java/bagian-3-pohon-dan-indexing/16-btree-dan-bplus-tree/kode
+              test:02-java/bagian-3-pohon-dan-indexing/17-segment-tree-dan-fenwick-bit/kode
+              test:02-java/bagian-3-pohon-dan-indexing/18-trie-dan-radix-tree/kode
           - batch: Capstone Network & Routing Engine
             targets: |
               test:02-java/capstone-routing-engine/kode
