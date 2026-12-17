@@ -239,6 +239,14 @@ jobs:
               03-typescript/bagian-4-paradigma-algoritma/22-backtracking-dan-branch-and-bound/kode
               03-typescript/bagian-4-paradigma-algoritma/23-two-pointers-sliding-window-dan-binary-search/kode
               03-typescript/bagian-4-paradigma-algoritma/24-meet-in-the-middle-dan-dp-optimization/kode
+          - batch: Bagian V (M25-M30)
+            targets: |
+              03-typescript/bagian-5-graf-dan-network-flow/25-representasi-graf-bfs-dan-dfs/kode
+              03-typescript/bagian-5-graf-dan-network-flow/26-topological-sort-dan-scc/kode
+              03-typescript/bagian-5-graf-dan-network-flow/27-dsu-dan-minimum-spanning-tree/kode
+              03-typescript/bagian-5-graf-dan-network-flow/28-single-source-shortest-paths/kode
+              03-typescript/bagian-5-graf-dan-network-flow/29-all-pairs-shortest-paths/kode
+              03-typescript/bagian-5-graf-dan-network-flow/30-maximum-flow-dan-min-cut/kode
           - batch: Capstone Full-Text Search Engine
             targets: |
               03-typescript/capstone-search-engine/kode
