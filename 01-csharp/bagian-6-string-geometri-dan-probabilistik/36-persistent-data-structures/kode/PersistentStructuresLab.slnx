@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/PersistentStructuresLab/PersistentStructuresLab.csproj" />
+  <Project Path="tests/PersistentStructuresLab.Tests/PersistentStructuresLab.Tests.csproj" />
+</Solution>

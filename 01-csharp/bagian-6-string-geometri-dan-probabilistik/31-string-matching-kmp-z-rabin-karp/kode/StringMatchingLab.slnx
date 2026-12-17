@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/StringMatchingLab/StringMatchingLab.csproj" />
+  <Project Path="tests/StringMatchingLab.Tests/StringMatchingLab.Tests.csproj" />
+</Solution>

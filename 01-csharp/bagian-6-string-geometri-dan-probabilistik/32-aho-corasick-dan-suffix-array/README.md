@@ -1,15 +1,60 @@
-<!-- kerangka:stub -->
 # Modul 32 · Aho-Corasick automaton, Suffix Array & LCP
 
-> **Track:** C# (C# 14 / .NET 10) · **Bagian VI:** String, geometri & struktur probabilistik · **Estimasi:** ±4 jam · **Status:** Belum ditulis (Fase 6)
+> **Track:** C# (C# 14 / .NET 10) · **Bagian VI:** String, geometri & struktur probabilistik · **Estimasi:** ±4 jam · **Status:** Selesai
 
-Halaman ini masih kerangka. Isi lengkapnya ditulis pada Fase 6 mengikuti [template modul](../../../_template/README-modul.md) dan [panduan penulisan](../../../PANDUAN-PENULISAN.md).
+Ketika kita harus memindai ribuan kata kunci sekaligus pada satu aliran teks, menjalankan KMP berulang kali tidak lagi efisien. Aho-Corasick menyatukan seluruh pola ke dalam sebuah Trie ber-failure-link sehingga pemindaian hanya memakan satu pass $O(N)$. Sebaliknya, ketika teks bersifat statis dan query datang berulang kali, Suffix Array + LCP (Algoritma Kasai) mengindeks seluruh sufiks dalam $O(N \log N)$.
 
-## Cakupan yang direncanakan
+---
 
-- Failure links multi-pattern Aho-Corasick
-- Konstruksi Suffix Array O(n log n)
-- Kasai LCP array
+## Tujuan pembelajaran
+
+Setelah menyelesaikan modul ini, Anda mampu:
+
+1. Membangun Aho-Corasick Automaton dengan BFS failure link dan dictionary output link untuk mendeteksi pola yang saling tumpang tindih.
+2. Mengimplementasikan konstruksi Suffix Array $O(N \log N)$ dengan teknik Prefix Doubling + Counting Sort.
+3. Menghitung Longest Common Prefix (LCP) Array dalam $\Theta(N)$ menggunakan Algoritma Kasai.
+
+---
+
+## Aho-Corasick vs Suffix Array
+
+| Struktur | Arah Indeks | Kompleksitas Bangun | Kompleksitas Query |
+|---|---|---|---|
+| Aho-Corasick | Mengindeks himpunan pola (kamus) | $O(\sum |P_i|)$ | $O(N + K)$ ($K$ = jumlah kecocokan) |
+| Suffix Array + LCP | Mengindeks seluruh sufiks teks | $O(N \log N)$ | $O(|P| \log N)$ dengan binary search |
+
+```mermaid
+flowchart TD
+    Q{"Apakah himpunan pola tetap dan teks datang terus-menerus?"}
+    Q -- "Ya" --> AC["Aho-Corasick Automaton satu pass O(N + K)"]
+    Q -- "Tidak" --> SA{"Apakah teks tetap dan query substring datang berulang?"}
+    SA -- "Ya" --> SFX["Suffix Array O(N log N) + Kasai LCP O(N)"]
+    SA -- "Tidak" --> KMP["KMP atau Z-Algorithm per pasangan"]
+```
+
+> [!IMPORTANT]
+> **Di dunia nyata:** Mesin antivirus (pemindaian signature), sistem DLP/IDS jaringan (Snort/Suricata), dan indeks substring full-text pada mesin pencari bioinformatika (BWA/FM-Index) bertumpu pada Aho-Corasick dan Suffix Array.
+
+> [!WARNING]
+> **Jebakan:** Pada Aho-Corasick, menelusuri seluruh rantai `Fail` pada setiap karakter teks bisa menurunkan performa menjadi $O(N \cdot \text{panjang pola})$. Gunakan `OutputLink` (shortcut langsung ke node failure terdekat yang merupakan akhir pola) agar hanya node yang benar-benar menghasilkan kecocokan yang dikunjungi.
+
+---
+
+## Implementasi & kompleksitas
+
+Implementasi tersedia di [AdvancedStringAlgorithms.cs](kode/src/AdvancedStringLab/AdvancedStringAlgorithms.cs) dan diuji pada [AdvancedStringTests.cs](kode/tests/AdvancedStringLab.Tests/AdvancedStringTests.cs).
+
+```powershell
+Set-Location kode
+dotnet test -c Release
+```
+
+---
+
+## Ringkasan
+
+- Aho-Corasick memperluas KMP dari satu pola menjadi kamus pola dengan BFS failure link.
+- Algoritma Kasai memanfaatkan fakta bahwa nilai `lcp` menurun paling banyak 1 saat berpindah dari sufiks `i` ke sufiks `i + 1`, sehingga total langkahnya $\Theta(N)$.
 
 ---
 

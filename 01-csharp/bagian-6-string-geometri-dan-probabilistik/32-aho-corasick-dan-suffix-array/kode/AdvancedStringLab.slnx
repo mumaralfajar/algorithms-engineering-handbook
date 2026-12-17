@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/AdvancedStringLab/AdvancedStringLab.csproj" />
+  <Project Path="tests/AdvancedStringLab.Tests/AdvancedStringLab.Tests.csproj" />
+</Solution>

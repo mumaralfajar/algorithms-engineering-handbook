@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/DistributedStructuresLab/DistributedStructuresLab.csproj" />
+  <Project Path="tests/DistributedStructuresLab.Tests/DistributedStructuresLab.Tests.csproj" />
+</Solution>

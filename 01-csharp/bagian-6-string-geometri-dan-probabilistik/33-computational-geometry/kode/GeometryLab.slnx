@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/GeometryLab/GeometryLab.csproj" />
+  <Project Path="tests/GeometryLab.Tests/GeometryLab.Tests.csproj" />
+</Solution>

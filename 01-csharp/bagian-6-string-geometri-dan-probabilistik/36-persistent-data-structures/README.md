@@ -1,15 +1,61 @@
-<!-- kerangka:stub -->
 # Modul 36 · Persistent & immutable data structures
 
-> **Track:** C# (C# 14 / .NET 10) · **Bagian VI:** String, geometri & struktur probabilistik · **Estimasi:** ±3 jam · **Status:** Belum ditulis (Fase 6)
+> **Track:** C# (C# 14 / .NET 10) · **Bagian VI:** String, geometri & struktur probabilistik · **Estimasi:** ±3 jam · **Status:** Selesai
 
-Halaman ini masih kerangka. Isi lengkapnya ditulis pada Fase 6 mengikuti [template modul](../../../_template/README-modul.md) dan [panduan penulisan](../../../PANDUAN-PENULISAN.md).
+Struktur data persisten mempertahankan seluruh versi historisnya setiap kali dimodifikasi, tanpa menyalin seluruh struktur dari nol. Melalui teknik Path Copying dan Structural Sharing, sebuah Persistent Segment Tree hanya mengalokasikan $\Theta(\log N)$ simpul baru per pembaruan sambil tetap mengizinkan query historis maupun percabangan versi dalam $O(\log N)$.
 
-## Cakupan yang direncanakan
+---
 
-- Path copying pada Persistent Array/Segment Tree
-- Structural sharing
-- Perbandingan System.Collections.Immutable
+## Tujuan pembelajaran
+
+Setelah menyelesaikan modul ini, Anda mampu:
+
+1. Mengimplementasikan Persistent Segment Tree berbasis Path Copying pada arena `List<Node>` untuk query rentang historis $O(\log N)$.
+2. Membuktikan bagaimana Structural Sharing mempertahankan konsumsi ruang total $O(N + Q \log N)$ untuk $Q$ pembaruan.
+3. Memahami desain struktur immutable produksi di .NET (`System.Collections.Immutable`) seperti `ImmutableStack<T>` dan `ImmutableDictionary<TKey, TValue>`.
+
+---
+
+## Path Copying & Structural Sharing
+
+| Struktur | Operasi Update | Ruang per Update | Perbandingan .NET `System.Collections.Immutable` |
+|---|---|---|---|
+| `PersistentSegmentTree` | $O(\log N)$ | $\Theta(\log N)$ simpul | Tidak tersedia di BCL (khusus query rentang historis) |
+| `PersistentStack<T>` | $O(1)$ | 1 node | Setara dengan `ImmutableStack<T>` (linked list berbagi tail) |
+| `ImmutableList<T>` / `ImmutableDictionary` | $O(\log N)$ | $\Theta(\log N)$ node AVL/HAMT | Memakai AVL Tree (bukan array) agar update persisten tetap $O(\log N)$ |
+
+```mermaid
+flowchart TD
+    UPD["Update(baseVersion, index, val)"] --> LEAF{"Apakah simpul adalah daun?"}
+    LEAF -- "Ya" --> NEWL["Buat simpul daun baru"]
+    LEAF -- "Tidak" --> DIR{"Apakah index <= mid?"}
+    DIR -- "Ya" --> L["Salin simpul saat ini, ganti anak kiri, bagikan anak kanan lama"]
+    DIR -- "Tidak" --> R["Salin simpul saat ini, bagikan anak kiri lama, ganti anak kanan"]
+```
+
+> [!IMPORTANT]
+> **Di dunia nyata:** Sistem snapshot undo/redo editor, compiler Roslyn (Immutable Syntax Trees yang dibagikan lintas edit di IDE), dan database MVCC/time-travel semuanya mengandalkan Path Copying dan Structural Sharing.
+
+> [!WARNING]
+> **Jebakan:** Menyimpan `ImmutableArray<T>` untuk pembaruan yang sangat sering bukan struktur persisten $O(\log N)$—setiap mutasi `SetItem` pada `ImmutableArray<T>` menyalin seluruh $N$ elemen dalam $O(N)$. Gunakan struktur berbasis pohon seperti `ImmutableList<T>` atau Persistent Segment Tree jika Anda sering membuat versi baru.
+
+---
+
+## Implementasi & kompleksitas
+
+Implementasi tersedia di [PersistentStructures.cs](kode/src/PersistentStructuresLab/PersistentStructures.cs) dan diuji pada [PersistentStructuresTests.cs](kode/tests/PersistentStructuresLab.Tests/PersistentStructuresTests.cs).
+
+```powershell
+Set-Location kode
+dotnet test -c Release
+```
+
+---
+
+## Ringkasan
+
+- Path Copying hanya menyalin simpul di sepanjang lintasan dari akar ke daun yang berubah, sehingga versi lama dan versi baru berbagi seluruh subtree lainnya.
+- Dengan arena `List<Node>`, alokasi simpul menjadi sangat padat tanpa pointer GC individual per node pohon.
 
 ---
 

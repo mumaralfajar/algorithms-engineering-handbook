@@ -1,15 +1,61 @@
-<!-- kerangka:stub -->
 # Modul 35 · Consistent hashing & arsitektur LSM-Tree
 
-> **Track:** C# (C# 14 / .NET 10) · **Bagian VI:** String, geometri & struktur probabilistik · **Estimasi:** ±4 jam · **Status:** Belum ditulis (Fase 6)
+> **Track:** C# (C# 14 / .NET 10) · **Bagian VI:** String, geometri & struktur probabilistik · **Estimasi:** ±4 jam · **Status:** Selesai
 
-Halaman ini masih kerangka. Isi lengkapnya ditulis pada Fase 6 mengikuti [template modul](../../../_template/README-modul.md) dan [panduan penulisan](../../../PANDUAN-PENULISAN.md).
+Sistem penyimpanan terdistribusi menghadapi dua tantangan klasik: memetakan kunci ke shard tanpa rehashing massal saat node bertambah (Consistent Hashing), dan menyerap throughput tulis tinggi tanpa random I/O disk yang mahal (Log-Structured Merge-Tree dengan Bloom Filter).
 
-## Cakupan yang direncanakan
+---
 
-- Virtual nodes & minimal key movement
-- MemTable, SSTable, Compaction & Write Amplification
-- Integrasi Bloom Filter di LSM-Tree
+## Tujuan pembelajaran
+
+Setelah menyelesaikan modul ini, Anda mampu:
+
+1. Mengimplementasikan Consistent Hashing Ring dengan Virtual Nodes dan membuktikan perpindahan kunci mendekati $1/N$ saat menambah node ke-$N$.
+2. Memahami alur tulis LSM-Tree: MemTable $\to$ Immutable SSTable + Tombstone untuk delete.
+3. Mengukur penghematan scan SSTable pada negative lookup menggunakan Bloom Filter per SSTable.
+
+---
+
+## Consistent Hashing & LSM-Tree
+
+| Komponen | Masalah yang Diselesaikan | Kompleksitas | Trade-off |
+|---|---|---|---|
+| Consistent Hash Ring + Virtual Nodes | Rebalancing shard minimal saat scale-out | $O(\log(N \cdot R))$ | Memori ring $N \cdot R$ slot |
+| MemTable + SSTable (LSM-Tree) | Mengubah random write menjadi sequential flush | Write $O(\log M)$ di RAM | Read Amplification pada banyak run |
+| Bloom Filter per SSTable | Menghindari binary search SSTable untuk kunci tak ada | $O(k)$ bit lookup | Memori ekstra ~10 bit per kunci |
+
+```mermaid
+flowchart TD
+    K["Operasi TryGet(key) pada LSM-Tree"] --> MEM{"Apakah key ada di MemTable?"}
+    MEM -- "Ya" --> RET["Kembalikan nilai atau tombstone"]
+    MEM -- "Tidak" --> BL{"Apakah Bloom Filter SSTable menyatakan mungkin ada?"}
+    BL -- "Tidak" --> SKIP["Lewati SSTable tanpa disk read"]
+    BL -- "Ya" --> BS["Binary Search SSTable O(log N)"]
+```
+
+> [!IMPORTANT]
+> **Di dunia nyata:** Apache Cassandra, DynamoDB, dan CockroachDB menggabungkan Consistent Hashing (distribusi partisi) dengan LSM-Tree + Bloom Filter (storage engine lokal tiap node).
+
+> [!WARNING]
+> **Jebakan:** Tanpa Virtual Nodes, hash ring dengan sedikit node fisik mengalami ketimpangan distribusi beban yang parah (skewed ring). Dengan 100–256 virtual nodes per node fisik, varians beban antar-node turun drastis.
+
+---
+
+## Implementasi & kompleksitas
+
+Implementasi tersedia di [DistributedStructures.cs](kode/src/DistributedStructuresLab/DistributedStructures.cs) dan diuji pada [DistributedStructuresTests.cs](kode/tests/DistributedStructuresLab.Tests/DistributedStructuresTests.cs).
+
+```powershell
+Set-Location kode
+dotnet test -c Release
+```
+
+---
+
+## Ringkasan
+
+- Penambahan 1 node ke klaster $N$ node pada Consistent Hashing hanya memindahkan sekitar $\frac{1}{N+1}$ bagian kunci.
+- Pada LSM-Tree, penghapusan tidak menimpa disk di tempat, melainkan menulis penanda tombstone agar generasi lama tetap tertutupi hingga compaction.
 
 ---
 

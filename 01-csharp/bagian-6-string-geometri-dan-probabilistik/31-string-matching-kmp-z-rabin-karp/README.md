@@ -1,15 +1,61 @@
-<!-- kerangka:stub -->
 # Modul 31 · String matching: Rabin-Karp, KMP & Z-Algorithm
 
-> **Track:** C# (C# 14 / .NET 10) · **Bagian VI:** String, geometri & struktur probabilistik · **Estimasi:** ±4 jam · **Status:** Belum ditulis (Fase 6)
+> **Track:** C# (C# 14 / .NET 10) · **Bagian VI:** String, geometri & struktur probabilistik · **Estimasi:** ±4 jam · **Status:** Selesai
 
-Halaman ini masih kerangka. Isi lengkapnya ditulis pada Fase 6 mengikuti [template modul](../../../_template/README-modul.md) dan [panduan penulisan](../../../PANDUAN-PENULISAN.md).
+Pencarian substring naif membutuhkan $\Theta(nm)$ pada kasus terburuk (misalnya mencari `"aa...ab"` di dalam `"aa...aa"`). Knuth-Morris-Pratt (KMP) dan Z-Algorithm menurunkannya menjadi $\Theta(n + m)$ tanpa pernah memundurkan pointer teks, sementara Rabin-Karp memakai rolling hash untuk pencocokan rata-rata $O(n + m)$ yang mudah diperluas ke pencocokan multi-pola atau 2D.
 
-## Cakupan yang direncanakan
+---
 
-- Rolling hash & false-positive check Rabin-Karp
-- Prefix function pi & bukti O(n+m) KMP
-- Z-array & pencocokan linear
+## Tujuan pembelajaran
+
+Setelah menyelesaikan modul ini, Anda mampu:
+
+1. Membuktikan kompleksitas amortisasi $\Theta(n + m)$ pada fungsi prefiks $\pi[i]$ KMP (nilai `j` naik maksimal $n$ kali dan turun tidak pernah di bawah $0$).
+2. Mengimplementasikan Z-Algorithm dengan jendela $[L, R]$ menggunakan array `int[]` dan sentinel `-1` agar aman untuk seluruh karakter UTF-16.
+3. Menerapkan Rabin-Karp rolling hash 64-bit dengan verifikasi kesamaan eksak untuk menjamin nol false positive.
+
+---
+
+## Perbandingan tiga algoritma pencocokan string
+
+| Algoritma | Pra-komputasi | Pencarian | Kasus Terburuk | Kelebihan Utama |
+|---|---|---|---|---|
+| KMP | $\Theta(m)$ | $\Theta(n)$ | $\Theta(n + m)$ | Streaming teks tanpa menyimpan seluruh teks di memori |
+| Z-Algorithm | — | $\Theta(n + m)$ | $\Theta(n + m)$ | Implementasi ringkas untuk pattern & prefix matching |
+| Rabin-Karp | $\Theta(m)$ | $O(n + m)$ rata-rata | $\Theta(nm)$ | Mudah diperluas ke multi-pola & deduplikasi rolling hash (CDC) |
+
+```mermaid
+flowchart TD
+    S{"Apakah pencocokan dilakukan pada stream satu arah tanpa buffer penuh?"}
+    S -- "Ya" --> KMP["Gunakan KMP Prefix Function pi[i]"]
+    S -- "Tidak" --> RH{"Apakah butuh deteksi kesamaan blok atau banyak pola sekaligus?"}
+    RH -- "Ya" --> RK["Gunakan Rabin-Karp Rolling Hash + Verifikasi Eksak"]
+    RH -- "Tidak" --> ZA["Gunakan Z-Algorithm atau KMP"]
+```
+
+> [!IMPORTANT]
+> **Di dunia nyata:** Sistem backup dan sinkronisasi file (rsync, Restic) memakai variasi Rabin-Karp rolling hash (Content-Defined Chunking) untuk mendeteksi blok data identik meski ada penyisipan byte di tengah file.
+
+> [!WARNING]
+> **Jebakan:** Menggunakan karakter `'#'` atau `'$'` sebagai pemisah antara `pattern` dan `text` pada Z-Algorithm akan gagal bila teks masukan memang mengandung karakter tersebut. Gunakan array `int[]` dengan sentinel `-1` agar 100% bebas bentrokan dengan kode `char` UTF-16 mana pun.
+
+---
+
+## Implementasi & kompleksitas
+
+Implementasi tersedia di [StringMatcher.cs](kode/src/StringMatchingLab/StringMatcher.cs) dan diuji pada [StringMatcherTests.cs](kode/tests/StringMatchingLab.Tests/StringMatcherTests.cs).
+
+```powershell
+Set-Location kode
+dotnet test -c Release
+```
+
+---
+
+## Ringkasan
+
+- KMP memundurkan indeks pola ke `pi[j - 1]` saat terjadi mismatch, menjaga kompleksitas linier $\Theta(n + m)$.
+- Rabin-Karp wajib memverifikasi substring secara eksak saat hash cocok untuk menyingkirkan collision modulo.
 
 ---
 
