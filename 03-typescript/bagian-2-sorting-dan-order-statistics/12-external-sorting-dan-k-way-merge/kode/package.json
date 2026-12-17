@@ -1,0 +1,16 @@
+{
+  "name": "m12-external-sorting-dan-k-way-merge",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.15.0",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

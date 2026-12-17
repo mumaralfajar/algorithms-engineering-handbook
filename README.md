@@ -58,7 +58,7 @@ Lihat daftar lengkap seluruh materi di [SILABUS.md](SILABUS.md).
 |---|---|---|---|
 | 0 | Struktur repo, kurikulum, panduan LaTeX, glosarium awal, CI | Fondasi repo & kerangka | Selesai |
 | 1 | `00-fondasi` (`F01`–`F08`) | 8 modul fondasi | Selesai (8/8 modul fondasi) |
-| 2 | Bagian I–II × 3 track (`M01`–`M12`) + Capstone M1 | 36 modul + 3 Capstone M1 | Sedang berjalan (C# & Java Bagian I–II + M1; TypeScript Bagian I + M1 selesai) |
+| 2 | Bagian I–II × 3 track (`M01`–`M12`) + Capstone M1 | 36 modul + 3 Capstone M1 | Selesai (36/36 modul + 3/3 Capstone M1) |
 | 3 | Bagian III × 3 track (`M13`–`M18`) + Capstone M2 | 18 modul + 3 Capstone M2 | Belum dimulai |
 | 4 | Bagian IV × 3 track (`M19`–`M24`) + Capstone M3 | 18 modul + 3 Capstone M3 | Belum dimulai |
 | 5 | Bagian V × 3 track (`M25`–`M30`) + Capstone M4 | 18 modul + 3 Capstone M4 | Belum dimulai |

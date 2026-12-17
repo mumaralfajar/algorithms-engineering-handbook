@@ -10,10 +10,10 @@
 | 00 · Fondasi matematika & kompleksitas | 8 | 8 | 0 | 0 |
 | 01 · Track C# | 43 | 12 | 1 | 30 |
 | 02 · Track Java | 43 | 12 | 1 | 30 |
-| 03 · Track TypeScript | 43 | 6 | 1 | 36 |
+| 03 · Track TypeScript | 43 | 12 | 1 | 30 |
 | 04 · Perbandingan | 8 | 0 | 0 | 8 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 152 | 38 | 4 | 110 |
+| **Total** | 152 | 44 | 4 | 104 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -318,17 +318,17 @@ Estimasi ini untuk pembuktian formal, implementasi kode, pengujian invariant, da
 
 ### Bagian II · [Sorting & order statistics](03-typescript/bagian-2-sorting-dan-order-statistics/README.md) · Fase 2 · ±20 jam
 
-- **[07 · Insertion sort, merge sort & hibrida Timsort](03-typescript/bagian-2-sorting-dan-order-statistics/07-insertion-merge-dan-timsort/README.md)** · 3 jam · Belum ditulis
+- **[07 · Insertion sort, merge sort & hibrida Timsort](03-typescript/bagian-2-sorting-dan-order-statistics/07-insertion-merge-dan-timsort/README.md)** · 3 jam · Selesai
   - Loop invariant Insertion Sort · Merge Sort via Master Theorem · TimSort di V8 Array.prototype.sort
-- **[08 · Quicksort, Hoare/Lomuto partition & randomized analysis](03-typescript/bagian-2-sorting-dan-order-statistics/08-quicksort-dan-randomized-analysis/README.md)** · 4 jam · Belum ditulis
+- **[08 · Quicksort, Hoare/Lomuto partition & randomized analysis](03-typescript/bagian-2-sorting-dan-order-statistics/08-quicksort-dan-randomized-analysis/README.md)** · 4 jam · Selesai
   - Invariant partisi Lomuto & Hoare · Bukti ekspektasi O(n log n) via indicator RV · Mitigasi worst-case & stack depth
-- **[09 · Binary heap, d-ary heap, Fibonacci heap & heapsort](03-typescript/bagian-2-sorting-dan-order-statistics/09-heap-heapsort-dan-priority-queue/README.md)** · 4 jam · Belum ditulis
+- **[09 · Binary heap, d-ary heap, Fibonacci heap & heapsort](03-typescript/bagian-2-sorting-dan-order-statistics/09-heap-heapsort-dan-priority-queue/README.md)** · 4 jam · Selesai
   - Build-heap O(n) deret matematis · Heapsort & d-ary heap · Implementasi indexed priority queue
-- **[10 · Decision tree lower bound & linear-time sorting](03-typescript/bagian-2-sorting-dan-order-statistics/10-lower-bound-dan-linear-time-sorting/README.md)** · 3 jam · Belum ditulis
+- **[10 · Decision tree lower bound & linear-time sorting](03-typescript/bagian-2-sorting-dan-order-statistics/10-lower-bound-dan-linear-time-sorting/README.md)** · 3 jam · Selesai
   - Bukti Omega(n log n) decision tree · Counting Sort stabil · Radix Sort berbasis TypedArray
-- **[11 · Order statistics: Quickselect & Median-of-Medians](03-typescript/bagian-2-sorting-dan-order-statistics/11-order-statistics-dan-median-of-medians/README.md)** · 3 jam · Belum ditulis
+- **[11 · Order statistics: Quickselect & Median-of-Medians](03-typescript/bagian-2-sorting-dan-order-statistics/11-order-statistics-dan-median-of-medians/README.md)** · 3 jam · Selesai
   - Quickselect ekspektasi O(n) · BFPRT Median-of-Medians deterministik O(n) · Pembuktian rekurensi T(n/5)+T(7n/10)+cn
-- **[12 · External sorting, K-way merge & replacement selection](03-typescript/bagian-2-sorting-dan-order-statistics/12-external-sorting-dan-k-way-merge/README.md)** · 3 jam · Belum ditulis
+- **[12 · External sorting, K-way merge & replacement selection](03-typescript/bagian-2-sorting-dan-order-statistics/12-external-sorting-dan-k-way-merge/README.md)** · 3 jam · Selesai
   - Model I/O disk & multi-way merge · Min-heap K-way merge · Node.js stream chunk merging
 
 ### Bagian III · [Pohon seimbang & indexing](03-typescript/bagian-3-pohon-dan-indexing/README.md) · Fase 3 · ±23 jam

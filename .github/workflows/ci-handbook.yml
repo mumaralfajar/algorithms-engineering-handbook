@@ -167,6 +167,14 @@ jobs:
               03-typescript/bagian-1-memori-dan-struktur-linear/04-stack-queue-deque-dan-monotonic/kode
               03-typescript/bagian-1-memori-dan-struktur-linear/05-hash-table-dan-universal-hashing/kode
               03-typescript/bagian-1-memori-dan-struktur-linear/06-cache-locality-dan-constant-factor/kode
+          - batch: Bagian II (M07-M12)
+            targets: |
+              03-typescript/bagian-2-sorting-dan-order-statistics/07-insertion-merge-dan-timsort/kode
+              03-typescript/bagian-2-sorting-dan-order-statistics/08-quicksort-dan-randomized-analysis/kode
+              03-typescript/bagian-2-sorting-dan-order-statistics/09-heap-heapsort-dan-priority-queue/kode
+              03-typescript/bagian-2-sorting-dan-order-statistics/10-lower-bound-dan-linear-time-sorting/kode
+              03-typescript/bagian-2-sorting-dan-order-statistics/11-order-statistics-dan-median-of-medians/kode
+              03-typescript/bagian-2-sorting-dan-order-statistics/12-external-sorting-dan-k-way-merge/kode
           - batch: Capstone Full-Text Search Engine
             targets: |
               03-typescript/capstone-search-engine/kode
