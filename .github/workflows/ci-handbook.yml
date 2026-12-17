@@ -90,6 +90,14 @@ jobs:
               test:01-csharp/bagian-6-string-geometri-dan-probabilistik/34-probabilistic-data-structures/kode/ProbabilisticLab.slnx
               test:01-csharp/bagian-6-string-geometri-dan-probabilistik/35-consistent-hashing-dan-lsm-tree/kode/DistributedStructuresLab.slnx
               test:01-csharp/bagian-6-string-geometri-dan-probabilistik/36-persistent-data-structures/kode/PersistentStructuresLab.slnx
+          - batch: Bagian VII (M37-M42)
+            targets: |
+              test:01-csharp/bagian-7-kompleksitas-dan-topik-khusus/37-kelas-p-np-dan-verifikasi/kode/ComplexityVerifierLab.slnx
+              test:01-csharp/bagian-7-kompleksitas-dan-topik-khusus/38-np-completeness-dan-reduksi/kode/NpReductionLab.slnx
+              test:01-csharp/bagian-7-kompleksitas-dan-topik-khusus/39-approximation-algorithms/kode/ApproximationLab.slnx
+              test:01-csharp/bagian-7-kompleksitas-dan-topik-khusus/40-randomized-dan-online-algorithms/kode/RandomizedOnlineLab.slnx
+              test:01-csharp/bagian-7-kompleksitas-dan-topik-khusus/41-parallel-dan-lock-free-algorithms/kode/ParallelLockFreeLab.slnx
+              test:01-csharp/bagian-7-kompleksitas-dan-topik-khusus/42-optimasi-span-simd-dan-benchmarkdotnet/kode/DotNetPerfLab.slnx
           - batch: Capstone Mini Storage Engine
             targets: |
               test:01-csharp/capstone-storage-engine/kode/MiniStorage.slnx

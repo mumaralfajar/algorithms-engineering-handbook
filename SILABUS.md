@@ -8,12 +8,12 @@
 | Bagian | Unit | Selesai | Draft | Belum ditulis |
 |---|---|---|---|---|
 | 00 · Fondasi matematika & kompleksitas | 8 | 8 | 0 | 0 |
-| 01 · Track C# | 43 | 36 | 1 | 6 |
+| 01 · Track C# | 43 | 43 | 0 | 0 |
 | 02 · Track Java | 43 | 36 | 1 | 6 |
 | 03 · Track TypeScript | 43 | 36 | 1 | 6 |
 | 04 · Perbandingan | 8 | 0 | 0 | 8 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 152 | 116 | 4 | 32 |
+| **Total** | 152 | 123 | 3 | 26 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -151,20 +151,20 @@ Estimasi ini untuk pembuktian formal, implementasi kode, pengujian invariant, da
 
 ### Bagian VII · [Teori kompleksitas & optimasi runtime](01-csharp/bagian-7-kompleksitas-dan-topik-khusus/README.md) · Fase 7 · ±22 jam
 
-- **[37 · Kelas P, NP, co-NP & verifikasi waktu polinomial](01-csharp/bagian-7-kompleksitas-dan-topik-khusus/37-kelas-p-np-dan-verifikasi/README.md)** · 3 jam · Belum ditulis
+- **[37 · Kelas P, NP, co-NP & verifikasi waktu polinomial](01-csharp/bagian-7-kompleksitas-dan-topik-khusus/37-kelas-p-np-dan-verifikasi/README.md)** · 3 jam · Selesai
   - Decision problem vs optimization problem · Formalisme bahasa & polynomial verifier · Contoh sertifikat Hamiltonian Cycle & Subset Sum
-- **[38 · NP-Completeness & reduksi polinomial formal](01-csharp/bagian-7-kompleksitas-dan-topik-khusus/38-np-completeness-dan-reduksi/README.md)** · 4 jam · Belum ditulis
+- **[38 · NP-Completeness & reduksi polinomial formal](01-csharp/bagian-7-kompleksitas-dan-topik-khusus/38-np-completeness-dan-reduksi/README.md)** · 4 jam · Selesai
   - Teorema Cook-Levin (intuisi) · Rantai reduksi SAT -> 3-SAT -> Clique -> Vertex Cover -> Subset Sum · Menghindari arah reduksi terbalik
-- **[39 · Approximation algorithms, rasio aproksimasi & FPTAS](01-csharp/bagian-7-kompleksitas-dan-topik-khusus/39-approximation-algorithms/README.md)** · 4 jam · Belum ditulis
+- **[39 · Approximation algorithms, rasio aproksimasi & FPTAS](01-csharp/bagian-7-kompleksitas-dan-topik-khusus/39-approximation-algorithms/README.md)** · 4 jam · Selesai
   - 2-approximation Vertex Cover · Metric TSP 2-approx & Christofides 1.5-approx · PTAS & FPTAS untuk Knapsack
-- **[40 · Randomized (Las Vegas vs Monte Carlo) & online algorithms](01-csharp/bagian-7-kompleksitas-dan-topik-khusus/40-randomized-dan-online-algorithms/README.md)** · 3 jam · Belum ditulis
+- **[40 · Randomized (Las Vegas vs Monte Carlo) & online algorithms](01-csharp/bagian-7-kompleksitas-dan-topik-khusus/40-randomized-dan-online-algorithms/README.md)** · 3 jam · Selesai
   - Amplifikasi probabilitas sukses · Miller-Rabin primality test · Competitive analysis: Ski Rental & LRU Paging
-- **[41 · Algoritma paralel (Work-Span) & struktur data lock-free](01-csharp/bagian-7-kompleksitas-dan-topik-khusus/41-parallel-dan-lock-free-algorithms/README.md)** · 4 jam · Belum ditulis
+- **[41 · Algoritma paralel (Work-Span) & struktur data lock-free](01-csharp/bagian-7-kompleksitas-dan-topik-khusus/41-parallel-dan-lock-free-algorithms/README.md)** · 4 jam · Selesai
   - Model DAG Work-Span & Hukum Brent · Parallel Merge Sort · CAS & Treiber Lock-Free Stack (.NET Interlocked)
-- **[42 · Optimasi .NET: Span<T>, ArrayPool, SIMD Vector<T> & BenchmarkDotNet](01-csharp/bagian-7-kompleksitas-dan-topik-khusus/42-optimasi-span-simd-dan-benchmarkdotnet/README.md)** · 4 jam · Belum ditulis
+- **[42 · Optimasi .NET: Span<T>, ArrayPool, SIMD Vector<T> & BenchmarkDotNet](01-csharp/bagian-7-kompleksitas-dan-topik-khusus/42-optimasi-span-simd-dan-benchmarkdotnet/README.md)** · 4 jam · Selesai
   - Zero-allocation parsing dengan Span<T> · Vector128/256 SIMD dot product · Profiling alokasi dengan BenchmarkDotNet
 
-### Capstone · [Mini Embedded Storage Engine](01-csharp/capstone-storage-engine/README.md) · Draft
+### Capstone · [Mini Embedded Storage Engine](01-csharp/capstone-storage-engine/README.md) · Selesai
 
 | Milestone | Dikerjakan setelah | Fase | Estimasi | Isi |
 |---|---|---|---|---|

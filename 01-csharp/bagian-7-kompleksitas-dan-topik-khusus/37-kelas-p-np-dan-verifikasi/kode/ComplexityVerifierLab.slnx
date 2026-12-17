@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/ComplexityVerifierLab/ComplexityVerifierLab.csproj" />
+  <Project Path="tests/ComplexityVerifierLab.Tests/ComplexityVerifierLab.Tests.csproj" />
+</Solution>

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/ParallelLockFreeLab/ParallelLockFreeLab.csproj" />
+  <Project Path="tests/ParallelLockFreeLab.Tests/ParallelLockFreeLab.Tests.csproj" />
+</Solution>

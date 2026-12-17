@@ -1,4 +1,3 @@
-<!-- status:draft -->
 # Capstone · Mini Embedded Storage Engine
 
 > **Track:** C# 14 (.NET 10) · Dibangun bertahap dalam 5 milestone (`M1`–`M5`)
@@ -25,6 +24,7 @@ Proyek akhir Track C# adalah membangun **Mini Embedded Storage Engine** berbasis
 - **Milestone M2 (Selesai):** Menambahkan `SkipListMemTable` terurut (dengan tombstone & PRNG deterministik), `BPlusTreePageIndex` (split/borrow/merge + `RangeScan`), serta fasad `MiniStorageEngineM2` yang memadukan WAL, auto-flush MemTable ke B+Tree, LRU cache, dan `RangeScan` lintas MemTable + B+Tree.
 - **Milestone M3 (Selesai):** Menambahkan `SstPageBlock` (blok SSTable kontigu dengan Binary Search offset $O(\log N)$), `CompactionPlanner` (0/1 Knapsack DP vs Greedy Ratio beranggaran I/O), dan fasad `MiniStorageEngineM3` dengan bottommost tombstone purging.
 - **Milestone M4 (Selesai):** Menambahkan `CompactionDependencyGraph` (Kahn Topological Sort, Tarjan SCC untuk deteksi siklus referensi korup, dan BFS reachability untuk garbage collection) serta fasad `MiniStorageEngineM4` dengan snapshot pinning dan penolakan siklus antar-snapshot.
+- **Milestone M5 (Selesai):** Menambahkan `SstBloomFilter` (Bloom Filter 64-bit per blok SSTable untuk memotong negative lookup), `LockFreeMemTable` konkuren (`ConcurrentDictionary` + `Interlocked` sequence), serta fasad final `MiniStorageEngineM5` lengkap dengan `RunMicroBenchmark`.
 
 ```powershell
 Set-Location kode

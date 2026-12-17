@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/ApproximationLab/ApproximationLab.csproj" />
+  <Project Path="tests/ApproximationLab.Tests/ApproximationLab.Tests.csproj" />
+</Solution>
