@@ -11,9 +11,9 @@
 | 01 · Track C# | 43 | 43 | 0 | 0 |
 | 02 · Track Java | 43 | 43 | 0 | 0 |
 | 03 · Track TypeScript | 43 | 43 | 0 | 0 |
-| 04 · Perbandingan | 8 | 0 | 0 | 8 |
-| 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 152 | 137 | 1 | 14 |
+| 04 · Perbandingan | 8 | 8 | 0 | 0 |
+| 05 · Lampiran | 7 | 7 | 0 | 0 |
+| **Total** | 152 | 152 | 0 | 0 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -420,21 +420,21 @@ Estimasi ini untuk pembuktian formal, implementasi kode, pengujian invariant, da
 
 ## 04 · [Perbandingan](04-perbandingan/README.md) · Fase 8
 
-- **[P01 · Model memori, value type vs reference type & overhead boxing](04-perbandingan/P01-model-memori-dan-boxing/README.md)** · 2 jam · Belum ditulis
-- **[P02 · Rosetta Stone koleksi standar lintas C#, Java & TypeScript](04-perbandingan/P02-rosetta-koleksi-standar/README.md)** · 3 jam · Belum ditulis
-- **[P03 · Cache locality, array layout & dampak GC terhadap constant factor](04-perbandingan/P03-cache-locality-dan-gc/README.md)** · 3 jam · Belum ditulis
-- **[P04 · Implementasi custom vs standard library (Heap, BST, Hash Table)](04-perbandingan/P04-custom-ds-vs-stdlib/README.md)** · 2 jam · Belum ditulis
-- **[P05 · Benchmark empiris kompleksitas & verifikasi rasio pertumbuhan](04-perbandingan/P05-benchmark-empiris-lintas-runtime/README.md)** · 3 jam · Belum ditulis
-- **[P06 · Concurrency & paralelisme algoritma lintas runtime](04-perbandingan/P06-paralelisme-dan-sinkronisasi/README.md)** · 2 jam · Belum ditulis
-- **[P07 · Strategi memilih bahasa & struktur data untuk sistem berkinerja tinggi](04-perbandingan/P07-memilih-bahasa-dan-struktur-data/README.md)** · 2 jam · Belum ditulis
-- **[P08 · Peta pola interview & terjemahan cepat antar tiga bahasa](04-perbandingan/P08-peta-pola-interview/README.md)** · 2 jam · Belum ditulis
+- **[P01 · Model memori, value type vs reference type & overhead boxing](04-perbandingan/P01-model-memori-dan-boxing/README.md)** · 2 jam · Selesai
+- **[P02 · Rosetta Stone koleksi standar lintas C#, Java & TypeScript](04-perbandingan/P02-rosetta-koleksi-standar/README.md)** · 3 jam · Selesai
+- **[P03 · Cache locality, array layout & dampak GC terhadap constant factor](04-perbandingan/P03-cache-locality-dan-gc/README.md)** · 3 jam · Selesai
+- **[P04 · Implementasi custom vs standard library (Heap, BST, Hash Table)](04-perbandingan/P04-custom-ds-vs-stdlib/README.md)** · 2 jam · Selesai
+- **[P05 · Benchmark empiris kompleksitas & verifikasi rasio pertumbuhan](04-perbandingan/P05-benchmark-empiris-lintas-runtime/README.md)** · 3 jam · Selesai
+- **[P06 · Concurrency & paralelisme algoritma lintas runtime](04-perbandingan/P06-paralelisme-dan-sinkronisasi/README.md)** · 2 jam · Selesai
+- **[P07 · Strategi memilih bahasa & struktur data untuk sistem berkinerja tinggi](04-perbandingan/P07-memilih-bahasa-dan-struktur-data/README.md)** · 2 jam · Selesai
+- **[P08 · Peta pola interview & terjemahan cepat antar tiga bahasa](04-perbandingan/P08-peta-pola-interview/README.md)** · 2 jam · Selesai
 
 ## 05 · [Lampiran](05-lampiran/README.md)
 
-- **[Glosarium istilah & notasi formal](05-lampiran/glosarium.md)** · Fase 8 · Draft
-- **[Tabel kompleksitas master (struktur data & algoritma)](05-lampiran/tabel-kompleksitas-master.md)** · Fase 8 · Belum ditulis
-- **[Cheat sheet pembuktian, deret & Master Theorem](05-lampiran/cheat-sheet-pembuktian-dan-master-theorem.md)** · Fase 8 · Belum ditulis
-- **[Bank soal interview DSA: C# (.NET 10)](05-lampiran/soal-interview-csharp.md)** · Fase 8 · Belum ditulis
-- **[Bank soal interview DSA: Java 25](05-lampiran/soal-interview-java.md)** · Fase 8 · Belum ditulis
-- **[Bank soal interview DSA: TypeScript (Node.js 24)](05-lampiran/soal-interview-typescript.md)** · Fase 8 · Belum ditulis
-- **[Daftar referensi resmi & bacaan lanjutan (CLRS, TAOCP, MIT)](05-lampiran/referensi.md)** · Fase 8 · Belum ditulis
+- **[Glosarium istilah & notasi formal](05-lampiran/glosarium.md)** · Fase 8 · Selesai
+- **[Tabel kompleksitas master (struktur data & algoritma)](05-lampiran/tabel-kompleksitas-master.md)** · Fase 8 · Selesai
+- **[Cheat sheet pembuktian, deret & Master Theorem](05-lampiran/cheat-sheet-pembuktian-dan-master-theorem.md)** · Fase 8 · Selesai
+- **[Bank soal interview DSA: C# (.NET 10)](05-lampiran/soal-interview-csharp.md)** · Fase 8 · Selesai
+- **[Bank soal interview DSA: Java 25](05-lampiran/soal-interview-java.md)** · Fase 8 · Selesai
+- **[Bank soal interview DSA: TypeScript (Node.js 24)](05-lampiran/soal-interview-typescript.md)** · Fase 8 · Selesai
+- **[Daftar referensi resmi & bacaan lanjutan (CLRS, TAOCP, MIT)](05-lampiran/referensi.md)** · Fase 8 · Selesai

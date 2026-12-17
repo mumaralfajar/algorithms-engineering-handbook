@@ -7,13 +7,13 @@ Membandingkan perilaku memori, koleksi standar, constant factor, cache locality,
 
 | # | Modul | Estimasi | Status |
 |---|---|---|---|
-| P01 | [Model memori, value type vs reference type & overhead boxing](P01-model-memori-dan-boxing/README.md) | 2 jam | Belum ditulis |
-| P02 | [Rosetta Stone koleksi standar lintas C#, Java & TypeScript](P02-rosetta-koleksi-standar/README.md) | 3 jam | Belum ditulis |
-| P03 | [Cache locality, array layout & dampak GC terhadap constant factor](P03-cache-locality-dan-gc/README.md) | 3 jam | Belum ditulis |
-| P04 | [Implementasi custom vs standard library (Heap, BST, Hash Table)](P04-custom-ds-vs-stdlib/README.md) | 2 jam | Belum ditulis |
-| P05 | [Benchmark empiris kompleksitas & verifikasi rasio pertumbuhan](P05-benchmark-empiris-lintas-runtime/README.md) | 3 jam | Belum ditulis |
-| P06 | [Concurrency & paralelisme algoritma lintas runtime](P06-paralelisme-dan-sinkronisasi/README.md) | 2 jam | Belum ditulis |
-| P07 | [Strategi memilih bahasa & struktur data untuk sistem berkinerja tinggi](P07-memilih-bahasa-dan-struktur-data/README.md) | 2 jam | Belum ditulis |
-| P08 | [Peta pola interview & terjemahan cepat antar tiga bahasa](P08-peta-pola-interview/README.md) | 2 jam | Belum ditulis |
+| P01 | [Model memori, value type vs reference type & overhead boxing](P01-model-memori-dan-boxing/README.md) | 2 jam | Selesai |
+| P02 | [Rosetta Stone koleksi standar lintas C#, Java & TypeScript](P02-rosetta-koleksi-standar/README.md) | 3 jam | Selesai |
+| P03 | [Cache locality, array layout & dampak GC terhadap constant factor](P03-cache-locality-dan-gc/README.md) | 3 jam | Selesai |
+| P04 | [Implementasi custom vs standard library (Heap, BST, Hash Table)](P04-custom-ds-vs-stdlib/README.md) | 2 jam | Selesai |
+| P05 | [Benchmark empiris kompleksitas & verifikasi rasio pertumbuhan](P05-benchmark-empiris-lintas-runtime/README.md) | 3 jam | Selesai |
+| P06 | [Concurrency & paralelisme algoritma lintas runtime](P06-paralelisme-dan-sinkronisasi/README.md) | 2 jam | Selesai |
+| P07 | [Strategi memilih bahasa & struktur data untuk sistem berkinerja tinggi](P07-memilih-bahasa-dan-struktur-data/README.md) | 2 jam | Selesai |
+| P08 | [Peta pola interview & terjemahan cepat antar tiga bahasa](P08-peta-pola-interview/README.md) | 2 jam | Selesai |
 
 ← [Silabus](../SILABUS.md) · [README](../README.md)
