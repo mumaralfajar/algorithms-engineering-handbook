@@ -1,4 +1,3 @@
-<!-- status:draft -->
 # Capstone · Mini Network & Routing Engine
 
 > **Track:** Java 25 (Maven) · Dibangun bertahap dalam 5 milestone (`M1`–`M5`)
@@ -25,6 +24,7 @@ Proyek akhir Track Java adalah membangun **Mini Network & Routing Engine** untuk
 - **Milestone M2 (Selesai):** Menambahkan `KdTree2D` untuk GPS nearest-neighbor snapping & bounding box range query, `RoadSegmentTree` (Lazy Segment Tree untuk pemantauan kepadatan total dan puncak koridor jalan), serta fasad `RoutingEngineM2`.
 - **Milestone M3 (Selesai):** Menambahkan `MultiStopTimeWindowDp` (Bitmask DP rute berbatas jendela waktu $O(n^2 2^n)$ dengan rekonstruksi urutan), `BranchAndBoundRouter` (pemangkasan lower-bound tur multi-stop), serta fasad `RoutingEngineM3`.
 - **Milestone M4 (Selesai):** Menambahkan `ShortestPathRouter` (Dijkstra dan A* Euclidean di atas `CsrGraph` + `IndexedBinaryHeap`), `NetworkBackboneMst` (Kruskal + DSU), `CorridorDinicMaxFlow` (Dinic Max-Flow + ekstraksi Min-Cut), serta fasad `RoutingEngineM4`.
+- **Milestone M5 (Selesai):** Menambahkan `MetricTspApproximator` (2-Approx MST preorder + 2-Opt local search), `ParallelBatchRouter` (eksekusi batch Dijkstra paralel berbasis `ForkJoinPool`), serta fasad final `RoutingEngineM5` dengan runner micro-benchmark anti-DCE.
 
 ```powershell
 Set-Location kode
