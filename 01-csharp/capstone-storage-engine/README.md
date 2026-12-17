@@ -22,6 +22,7 @@ Proyek akhir Track C# adalah membangun **Mini Embedded Storage Engine** berbasis
 ## Status implementasi
 
 - **Milestone M1 (Selesai):** Implementasi tersedia di [kode/MiniStorage.slnx](kode/MiniStorage.slnx) mencakup `Crc32Checksum`, `LruBufferPool<TKey, TValue>` $O(1)$ dengan `AssertInvariants()`, `WriteAheadLog` biner (deteksi korupsi CRC32 & pemotongan aman torn write), serta `MiniStorageEngineM1`.
+- **Milestone M2 (Selesai):** Menambahkan `SkipListMemTable` terurut (dengan tombstone & PRNG deterministik), `BPlusTreePageIndex` (split/borrow/merge + `RangeScan`), serta fasad `MiniStorageEngineM2` yang memadukan WAL, auto-flush MemTable ke B+Tree, LRU cache, dan `RangeScan` lintas MemTable + B+Tree.
 
 ```powershell
 Set-Location kode

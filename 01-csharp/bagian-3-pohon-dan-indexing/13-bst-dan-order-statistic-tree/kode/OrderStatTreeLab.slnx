@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/OrderStatTreeLab/OrderStatTreeLab.csproj" />
+  <Project Path="tests/OrderStatTreeLab.Tests/OrderStatTreeLab.Tests.csproj" />
+</Solution>

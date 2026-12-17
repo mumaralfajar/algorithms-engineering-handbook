@@ -58,6 +58,14 @@ jobs:
               test:01-csharp/bagian-2-sorting-dan-order-statistics/10-lower-bound-dan-linear-time-sorting/kode/LinearSortLab.slnx
               test:01-csharp/bagian-2-sorting-dan-order-statistics/11-order-statistics-dan-median-of-medians/kode/OrderStatsLab.slnx
               test:01-csharp/bagian-2-sorting-dan-order-statistics/12-external-sorting-dan-k-way-merge/kode/ExternalSortLab.slnx
+          - batch: Bagian III (M13-M18)
+            targets: |
+              test:01-csharp/bagian-3-pohon-dan-indexing/13-bst-dan-order-statistic-tree/kode/OrderStatTreeLab.slnx
+              test:01-csharp/bagian-3-pohon-dan-indexing/14-avl-tree/kode/AvlTreeLab.slnx
+              test:01-csharp/bagian-3-pohon-dan-indexing/15-red-black-tree/kode/RedBlackTreeLab.slnx
+              test:01-csharp/bagian-3-pohon-dan-indexing/16-btree-dan-bplus-tree/kode/BTreeLab.slnx
+              test:01-csharp/bagian-3-pohon-dan-indexing/17-segment-tree-dan-fenwick-bit/kode/RangeQueryLab.slnx
+              test:01-csharp/bagian-3-pohon-dan-indexing/18-trie-dan-radix-tree/kode/TrieRadixLab.slnx
           - batch: Capstone Mini Storage Engine
             targets: |
               test:01-csharp/capstone-storage-engine/kode/MiniStorage.slnx

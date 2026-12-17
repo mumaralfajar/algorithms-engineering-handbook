@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/BTreeLab/BTreeLab.csproj" />
+  <Project Path="tests/BTreeLab.Tests/BTreeLab.Tests.csproj" />
+</Solution>

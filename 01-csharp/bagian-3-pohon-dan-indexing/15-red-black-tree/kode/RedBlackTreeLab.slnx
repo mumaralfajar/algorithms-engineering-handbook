@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/RedBlackTreeLab/RedBlackTreeLab.csproj" />
+  <Project Path="tests/RedBlackTreeLab.Tests/RedBlackTreeLab.Tests.csproj" />
+</Solution>

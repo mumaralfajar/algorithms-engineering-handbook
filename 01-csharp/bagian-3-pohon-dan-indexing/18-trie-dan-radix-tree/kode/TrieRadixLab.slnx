@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/TrieRadixLab/TrieRadixLab.csproj" />
+  <Project Path="tests/TrieRadixLab.Tests/TrieRadixLab.Tests.csproj" />
+</Solution>
