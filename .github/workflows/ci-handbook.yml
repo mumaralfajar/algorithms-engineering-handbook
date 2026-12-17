@@ -263,6 +263,14 @@ jobs:
               03-typescript/bagian-5-graf-dan-network-flow/28-single-source-shortest-paths/kode
               03-typescript/bagian-5-graf-dan-network-flow/29-all-pairs-shortest-paths/kode
               03-typescript/bagian-5-graf-dan-network-flow/30-maximum-flow-dan-min-cut/kode
+          - batch: Bagian VI (M31-M36)
+            targets: |
+              03-typescript/bagian-6-string-geometri-dan-probabilistik/31-string-matching-kmp-z-rabin-karp/kode
+              03-typescript/bagian-6-string-geometri-dan-probabilistik/32-aho-corasick-dan-suffix-array/kode
+              03-typescript/bagian-6-string-geometri-dan-probabilistik/33-computational-geometry/kode
+              03-typescript/bagian-6-string-geometri-dan-probabilistik/34-probabilistic-data-structures/kode
+              03-typescript/bagian-6-string-geometri-dan-probabilistik/35-consistent-hashing-dan-lsm-tree/kode
+              03-typescript/bagian-6-string-geometri-dan-probabilistik/36-persistent-data-structures/kode
           - batch: Capstone Full-Text Search Engine
             targets: |
               03-typescript/capstone-search-engine/kode

@@ -10,10 +10,10 @@
 | 00 · Fondasi matematika & kompleksitas | 8 | 8 | 0 | 0 |
 | 01 · Track C# | 43 | 36 | 1 | 6 |
 | 02 · Track Java | 43 | 36 | 1 | 6 |
-| 03 · Track TypeScript | 43 | 30 | 1 | 12 |
+| 03 · Track TypeScript | 43 | 36 | 1 | 6 |
 | 04 · Perbandingan | 8 | 0 | 0 | 8 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 152 | 110 | 4 | 38 |
+| **Total** | 152 | 116 | 4 | 32 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -378,17 +378,17 @@ Estimasi ini untuk pembuktian formal, implementasi kode, pengujian invariant, da
 
 ### Bagian VI · [String, geometri & struktur probabilistik](03-typescript/bagian-6-string-geometri-dan-probabilistik/README.md) · Fase 6 · ±23 jam
 
-- **[31 · String matching: Rabin-Karp, KMP & Z-Algorithm](03-typescript/bagian-6-string-geometri-dan-probabilistik/31-string-matching-kmp-z-rabin-karp/README.md)** · 4 jam · Belum ditulis
+- **[31 · String matching: Rabin-Karp, KMP & Z-Algorithm](03-typescript/bagian-6-string-geometri-dan-probabilistik/31-string-matching-kmp-z-rabin-karp/README.md)** · 4 jam · Selesai
   - Rolling hash & false-positive check Rabin-Karp · Prefix function pi & bukti O(n+m) KMP · Z-array & pencocokan linear
-- **[32 · Aho-Corasick automaton, Suffix Array & LCP](03-typescript/bagian-6-string-geometri-dan-probabilistik/32-aho-corasick-dan-suffix-array/README.md)** · 4 jam · Belum ditulis
+- **[32 · Aho-Corasick automaton, Suffix Array & LCP](03-typescript/bagian-6-string-geometri-dan-probabilistik/32-aho-corasick-dan-suffix-array/README.md)** · 4 jam · Selesai
   - Failure links multi-pattern Aho-Corasick · Konstruksi Suffix Array O(n log n) · Kasai LCP array
-- **[33 · Computational geometry: orientation, Convex Hull & Closest Pair](03-typescript/bagian-6-string-geometri-dan-probabilistik/33-computational-geometry/README.md)** · 4 jam · Belum ditulis
+- **[33 · Computational geometry: orientation, Convex Hull & Closest Pair](03-typescript/bagian-6-string-geometri-dan-probabilistik/33-computational-geometry/README.md)** · 4 jam · Selesai
   - Cross product orientation & segment intersection · Graham Scan / Andrew Monotone Chain O(n log n) · Divide-and-Conquer Closest Pair of Points
-- **[34 · Struktur data probabilistik: Bloom Filter, Count-Min Sketch & HyperLogLog](03-typescript/bagian-6-string-geometri-dan-probabilistik/34-probabilistic-data-structures/README.md)** · 4 jam · Belum ditulis
+- **[34 · Struktur data probabilistik: Bloom Filter, Count-Min Sketch & HyperLogLog](03-typescript/bagian-6-string-geometri-dan-probabilistik/34-probabilistic-data-structures/README.md)** · 4 jam · Selesai
   - Analisis false-positive rate optimal Bloom Filter · Error bound Count-Min Sketch · Estimasi kardinalitas HyperLogLog
-- **[35 · Consistent hashing & arsitektur LSM-Tree](03-typescript/bagian-6-string-geometri-dan-probabilistik/35-consistent-hashing-dan-lsm-tree/README.md)** · 4 jam · Belum ditulis
+- **[35 · Consistent hashing & arsitektur LSM-Tree](03-typescript/bagian-6-string-geometri-dan-probabilistik/35-consistent-hashing-dan-lsm-tree/README.md)** · 4 jam · Selesai
   - Virtual nodes & minimal key movement · MemTable, SSTable, Compaction & Write Amplification · Integrasi Bloom Filter di LSM-Tree
-- **[36 · Persistent & immutable data structures](03-typescript/bagian-6-string-geometri-dan-probabilistik/36-persistent-data-structures/README.md)** · 3 jam · Belum ditulis
+- **[36 · Persistent & immutable data structures](03-typescript/bagian-6-string-geometri-dan-probabilistik/36-persistent-data-structures/README.md)** · 3 jam · Selesai
   - Path copying pada Persistent Array/Segment Tree · Structural sharing · Aplikasi undo/redo & snapshot
 
 ### Bagian VII · [Teori kompleksitas & optimasi runtime](03-typescript/bagian-7-kompleksitas-dan-topik-khusus/README.md) · Fase 7 · ±22 jam
