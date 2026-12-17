@@ -191,6 +191,14 @@ jobs:
               03-typescript/bagian-2-sorting-dan-order-statistics/10-lower-bound-dan-linear-time-sorting/kode
               03-typescript/bagian-2-sorting-dan-order-statistics/11-order-statistics-dan-median-of-medians/kode
               03-typescript/bagian-2-sorting-dan-order-statistics/12-external-sorting-dan-k-way-merge/kode
+          - batch: Bagian III (M13-M18)
+            targets: |
+              03-typescript/bagian-3-pohon-dan-indexing/13-bst-dan-order-statistic-tree/kode
+              03-typescript/bagian-3-pohon-dan-indexing/14-avl-tree/kode
+              03-typescript/bagian-3-pohon-dan-indexing/15-red-black-tree/kode
+              03-typescript/bagian-3-pohon-dan-indexing/16-btree-dan-bplus-tree/kode
+              03-typescript/bagian-3-pohon-dan-indexing/17-segment-tree-dan-fenwick-bit/kode
+              03-typescript/bagian-3-pohon-dan-indexing/18-trie-dan-radix-tree/kode
           - batch: Capstone Full-Text Search Engine
             targets: |
               03-typescript/capstone-search-engine/kode

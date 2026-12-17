@@ -22,6 +22,7 @@ Proyek akhir Track TypeScript adalah membangun **Mini Full-Text Search Engine** 
 ## Status implementasi
 
 - **Milestone M1 (Selesai):** Implementasi tersedia di [kode/package.json](kode/package.json) mencakup `tokenize` (normalisasi NFKC + lowercase + filter stop-word), `InvertedIndex` berbasis `Uint32Array` postings list terurut ketat beserta irisan/gabungan $O(m + n)$ dan `assertInvariants()`, serta fasad `SearchEngineM1`.
+- **Milestone M2 (Selesai):** Menambahkan `RadixAutocomplete` (Compressed Radix Tree berbobot untuk autocomplete prefix instan), `PopularityFenwick` berbasis `Int32Array` untuk skor klik & query rentang $O(\log N)$, serta fasad `SearchEngineM2`.
 
 ```powershell
 Set-Location kode

@@ -1,15 +1,57 @@
-<!-- kerangka:stub -->
 # Modul 18 · Trie, compressed radix tree & Patricia trie
 
-> **Track:** TypeScript (TypeScript 7 / Node.js 24) · **Bagian III:** Pohon seimbang & indexing · **Estimasi:** ±3 jam · **Status:** Belum ditulis (Fase 3)
+> **Track:** TypeScript (TypeScript 7 / Node.js 24) · **Bagian III:** Pohon seimbang & indexing · **Estimasi:** ±3 jam
 
-Halaman ini masih kerangka. Isi lengkapnya ditulis pada Fase 3 mengikuti [template modul](../../../_template/README-modul.md) dan [panduan penulisan](../../../PANDUAN-PENULISAN.md).
+**Trie** mengindeks string karakter demi karakter sehingga lookup dan pencarian prefix berjalan dalam $O(L)$ terhadap panjang kunci $L$. **Compressed Radix Tree (Patricia Trie)** memampatkan rantai node non-terminal beranak tunggal menjadi satu edge string utuh—menjadi struktur dasar fitur autocomplete pada Capstone Search Engine Track TypeScript.
 
-## Cakupan yang direncanakan
+---
 
-- Prefix lookup O(L)
-- Kompresi edge pada Radix Tree
-- Basis autocomplete search engine
+## Tujuan pembelajaran
+
+Setelah menyelesaikan modul ini, Anda mampu:
+1. Mengimplementasikan `StandardTrie` untuk lookup dan prefix scan $O(L)$.
+2. Menerapkan kompresi edge pada `RadixTree` beserta edge splitting saat `put` dan edge merging saat `remove`.
+3. Memverifikasi invariant Radix Tree terhadap `Map<string, number>` lewat fuzz differential oracle.
+
+---
+
+## 1. Kompresi edge pada Radix Tree
+
+```mermaid
+flowchart LR
+    P["Cari common prefix sepanjang edge"] --> SPL{"common < edge.length?"}
+    SPL -- "Ya" --> BRK["Pecah edge pada posisi common, buat node cabang baru"]
+    SPL -- "Tidak" --> NXT["Lanjut turun ke child dengan sisa offset"]
+```
+
+---
+
+## Implementasi & verifikasi
+
+Implementasi tersedia pada project mandiri [kode/package.json](kode/package.json):
+- [kode/src/standardTrie.ts](kode/src/standardTrie.ts)
+- [kode/src/radixTree.ts](kode/src/radixTree.ts)
+- [kode/tests/trieRadix.test.ts](kode/tests/trieRadix.test.ts)
+
+```powershell
+Set-Location kode
+pnpm install --frozen-lockfile
+pnpm run typecheck
+pnpm test
+```
+
+> [!IMPORTANT]
+> **Di dunia nyata:** Fitur autocomplete kotak pencarian, router HTTP Node.js (`find-my-way` di Fastify), dan pengindeksan kamus istilah menggunakan Radix Tree karena pencarian prefix tidak bergantung pada jumlah total entri $n$.
+
+> [!WARNING]
+> **Jebakan:** Jika `remove` meninggalkan node non-terminal beranak tunggal tanpa penggabungan edge, kompresi pohon perlahan memburuk kembali menjadi Trie standar. Selalu gabungkan `child.edge + onlyChild.edge` saat naik dari rekursi.
+
+---
+
+## Latihan
+
+1. Hitung penghematan jumlah node antara `StandardTrie` dan `RadixTree` pada 1.000 URL atau istilah dengan prefix panjang yang sama.
+2. Tambahkan pembobotan frekuensi pada `RadixTree` untuk mengembalikan Top-$K$ saran autocomplete terpopuler.
 
 ---
 
