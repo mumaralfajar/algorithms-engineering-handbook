@@ -50,6 +50,14 @@ jobs:
               test:01-csharp/bagian-1-memori-dan-struktur-linear/04-stack-queue-deque-dan-monotonic/kode/LinearDequeLab.slnx
               test:01-csharp/bagian-1-memori-dan-struktur-linear/05-hash-table-dan-universal-hashing/kode/HashTableLab.slnx
               test:01-csharp/bagian-1-memori-dan-struktur-linear/06-cache-locality-dan-constant-factor/kode/CacheLocalityLab.slnx
+          - batch: Bagian II (M07-M12)
+            targets: |
+              test:01-csharp/bagian-2-sorting-dan-order-statistics/07-insertion-merge-dan-timsort/kode/MergeTimSortLab.slnx
+              test:01-csharp/bagian-2-sorting-dan-order-statistics/08-quicksort-dan-randomized-analysis/kode/QuickIntroSortLab.slnx
+              test:01-csharp/bagian-2-sorting-dan-order-statistics/09-heap-heapsort-dan-priority-queue/kode/HeapPriorityLab.slnx
+              test:01-csharp/bagian-2-sorting-dan-order-statistics/10-lower-bound-dan-linear-time-sorting/kode/LinearSortLab.slnx
+              test:01-csharp/bagian-2-sorting-dan-order-statistics/11-order-statistics-dan-median-of-medians/kode/OrderStatsLab.slnx
+              test:01-csharp/bagian-2-sorting-dan-order-statistics/12-external-sorting-dan-k-way-merge/kode/ExternalSortLab.slnx
           - batch: Capstone Mini Storage Engine
             targets: |
               test:01-csharp/capstone-storage-engine/kode/MiniStorage.slnx

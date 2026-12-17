@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/ExternalSortLab/ExternalSortLab.csproj" />
+  <Project Path="tests/ExternalSortLab.Tests/ExternalSortLab.Tests.csproj" />
+</Solution>

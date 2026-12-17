@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/QuickIntroSortLab/QuickIntroSortLab.csproj" />
+  <Project Path="tests/QuickIntroSortLab.Tests/QuickIntroSortLab.Tests.csproj" />
+</Solution>

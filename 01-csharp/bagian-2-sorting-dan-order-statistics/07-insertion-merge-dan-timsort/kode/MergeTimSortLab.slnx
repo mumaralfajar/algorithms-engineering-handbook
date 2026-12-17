@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/MergeTimSortLab/MergeTimSortLab.csproj" />
+  <Project Path="tests/MergeTimSortLab.Tests/MergeTimSortLab.Tests.csproj" />
+</Solution>
