@@ -1,0 +1,29 @@
+<!-- status:draft -->
+# Capstone · Mini Network & Routing Engine
+
+> **Track:** Java 25 (Maven) · Dibangun bertahap dalam 5 milestone (`M1`–`M5`)
+
+Proyek akhir Track Java adalah membangun **Mini Network & Routing Engine** untuk menghitung rute tercepat, kapasitas aliran jaringan maksimum, dan tur pengiriman logistik berbasis algoritma graf klasik hingga aproksimasi NP-Hard.
+
+---
+
+## Peta milestone (`M1`–`M5`)
+
+| Milestone | Dikerjakan setelah | Fase | Komponen & Algoritma yang Dibangun |
+|---|---|---|---|
+| **M1** | Bagian I | 2 | Representasi graf CSR (Compressed Sparse Row) + Indexed Binary Heap $O(\log V)$ |
+| **M2** | Bagian III | 3 | Spatial Indexing & Segment Tree untuk query kepadatan segmen jalan dinamis |
+| **M3** | Bagian IV | 4 | Dynamic Programming rute multi-stop berbatas waktu & Branch-and-Bound |
+| **M4** | Bagian V | 5 | Dijkstra, A* dengan Landmark/Euclidean heuristic, Kruskal/Prim MST, & Dinic Max-Flow |
+| **M5** | Bagian VII | 7 | Aproksimasi Metric TSP (2-Approx + 2-Opt), Parallel Batch Routing (`ForkJoinPool`), & benchmark JMH |
+
+```mermaid
+flowchart LR
+    G["Road / Network Graph (CSR)"] --> SP["Dijkstra / A* Shortest Path"]
+    G --> MF["Dinic Max-Flow & Bottleneck"]
+    G --> TSP["2-Approx TSP + 2-Opt Local Search"]
+```
+
+---
+
+← [Track Java](../README.md) · [Silabus](../../SILABUS.md)

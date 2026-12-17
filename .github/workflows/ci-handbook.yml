@@ -1,0 +1,41 @@
+name: Handbook Integrity CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  verify-kerangka-markdown:
+    name: Verify Kerangka & Markdown Integrity
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+
+      - name: Verify syllabus & stub structure
+        run: node scripts/generate-kerangka.mjs --check
+
+      - name: Run Markdown integrity verification
+        run: node .github/scripts/verify-markdown.mjs
+
+  # Batch code verification jobs per Bagian (verify-csharp-code, verify-java-code,
+  # verify-typescript-code) akan ditambahkan bertahap mulai Fase 2:
+  # - dikonsolidasikan per Bagian (Bagian I-VII + Capstone) dengan timeout-minutes: 25
+  # - cache lokal (~/.nuget, ~/.m2/repository, pnpm store) per batch
+  # - retry loop 3x (backoff 10s, 20s) untuk ./mvnw agar tahan terhadap transient Maven Central HTTP 429

@@ -1,0 +1,30 @@
+<!-- status:draft -->
+# Capstone · Mini Full-Text Search Engine
+
+> **Track:** TypeScript 7 (Node.js 24) · Dibangun bertahap dalam 5 milestone (`M1`–`M5`)
+
+Proyek akhir Track TypeScript adalah membangun **Mini Full-Text Search Engine** yang mendukung autocomplete instan, pencarian multi-frasa, pemeringkatan BM25, dan koreksi typo berbasis edit distance.
+
+---
+
+## Peta milestone (`M1`–`M5`)
+
+| Milestone | Dikerjakan setelah | Fase | Komponen & Algoritma yang Dibangun |
+|---|---|---|---|
+| **M1** | Bagian I | 2 | Tokenizer + Inverted Index (Hash Map + `Uint32Array` postings list) |
+| **M2** | Bagian III | 3 | Radix Tree untuk prefix autocomplete & Fenwick Tree untuk skor popularitas dinamis |
+| **M3** | Bagian IV | 4 | Fuzzy matching via Levenshtein Edit Distance DP & Min-Heap Top-$K$ hasil pencarian |
+| **M4** | Bagian V | 5 | PageRank / Graph ranking keterkaitan dokumen menggunakan Power Iteration |
+| **M5** | Bagian VII | 7 | KMP, Aho-Corasick multi-phrase scanner, Suffix Array + LCP, BM25 scoring, & suite benchmark |
+
+```mermaid
+flowchart LR
+    Q["Query Pengguna"] --> AC["Radix Tree Autocomplete"]
+    Q --> FZ["Levenshtein Fuzzy DP"]
+    Q --> IDX["Inverted Index + Aho-Corasick"]
+    IDX --> TOPK["BM25 + Min-Heap Top-K"]
+```
+
+---
+
+← [Track TypeScript](../README.md) · [Silabus](../../SILABUS.md)

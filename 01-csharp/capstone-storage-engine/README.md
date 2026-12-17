@@ -1,0 +1,31 @@
+<!-- status:draft -->
+# Capstone · Mini Embedded Storage Engine
+
+> **Track:** C# 14 (.NET 10) · Dibangun bertahap dalam 5 milestone (`M1`–`M5`)
+
+Proyek akhir Track C# adalah membangun **Mini Embedded Storage Engine** berbasis disk/page dan LSM-Tree dari nol—menggabungkan struktur data linear, pohon indexing, struktur probabilistik, dan optimasi memori `Span<T>`.
+
+---
+
+## Peta milestone (`M1`–`M5`)
+
+| Milestone | Dikerjakan setelah | Fase | Komponen & Algoritma yang Dibangun |
+|---|---|---|---|
+| **M1** | Bagian I | 2 | Buffer Pool (`LRU` via Hash Table + Doubly Linked List $O(1)$) & Write-Ahead Log (`WAL`) CRC32 |
+| **M2** | Bagian III | 3 | B+Tree Page Index (split/merge & range scan) + MemTable berbasis SkipList |
+| **M3** | Bagian IV | 4 | Optimasi Compaction Window (Greedy / DP pemilih SSTable) & Binary Search page offset |
+| **M4** | Bagian V | 5 | Dependency Graph compaction & deteksi siklus referensi snapshot |
+| **M5** | Bagian VII | 7 | Bloom Filter per SSTable, Concurrent Lock-Free MemTable, & suite benchmark `BenchmarkDotNet` |
+
+```mermaid
+flowchart LR
+    W["Write Request"] --> WAL["WAL Append"]
+    WAL --> MEM["SkipList MemTable"]
+    MEM --> SST["SSTable + Bloom Filter"]
+    R["Read / Range Scan"] --> LRU["LRU Page Cache"]
+    LRU --> BT["B+Tree / SSTable Index"]
+```
+
+---
+
+← [Track C#](../README.md) · [Silabus](../../SILABUS.md)
