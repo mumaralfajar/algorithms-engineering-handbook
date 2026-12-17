@@ -167,6 +167,14 @@ jobs:
               test:02-java/bagian-5-graf-dan-network-flow/28-single-source-shortest-paths/kode
               test:02-java/bagian-5-graf-dan-network-flow/29-all-pairs-shortest-paths/kode
               test:02-java/bagian-5-graf-dan-network-flow/30-maximum-flow-dan-min-cut/kode
+          - batch: Bagian VI (M31-M36)
+            targets: |
+              test:02-java/bagian-6-string-geometri-dan-probabilistik/31-string-matching-kmp-z-rabin-karp/kode
+              test:02-java/bagian-6-string-geometri-dan-probabilistik/32-aho-corasick-dan-suffix-array/kode
+              test:02-java/bagian-6-string-geometri-dan-probabilistik/33-computational-geometry/kode
+              test:02-java/bagian-6-string-geometri-dan-probabilistik/34-probabilistic-data-structures/kode
+              test:02-java/bagian-6-string-geometri-dan-probabilistik/35-consistent-hashing-dan-lsm-tree/kode
+              test:02-java/bagian-6-string-geometri-dan-probabilistik/36-persistent-data-structures/kode
           - batch: Capstone Network & Routing Engine
             targets: |
               test:02-java/capstone-routing-engine/kode

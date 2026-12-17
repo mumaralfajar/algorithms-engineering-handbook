@@ -62,6 +62,6 @@ Lihat daftar lengkap seluruh materi di [SILABUS.md](SILABUS.md).
 | 3 | Bagian III × 3 track (`M13`–`M18`) + Capstone M2 | 18 modul + 3 Capstone M2 | Selesai (18/18 modul + 3/3 Capstone M2) |
 | 4 | Bagian IV × 3 track (`M19`–`M24`) + Capstone M3 | 18 modul + 3 Capstone M3 | Selesai (18/18 modul + 3/3 Capstone M3) |
 | 5 | Bagian V × 3 track (`M25`–`M30`) + Capstone M4 | 18 modul + 3 Capstone M4 | Selesai (18/18 modul + 3/3 Capstone M4) |
-| 6 | Bagian VI × 3 track (`M31`–`M36`) | 18 modul | Sedang berjalan (C# Bagian VI selesai) |
+| 6 | Bagian VI × 3 track (`M31`–`M36`) | 18 modul | Sedang berjalan (C# & Java Bagian VI selesai) |
 | 7 | Bagian VII × 3 track (`M37`–`M42`) + Capstone M5 (final) | 18 modul + 3 Capstone M5 | Belum dimulai |
 | 8 | `04-perbandingan`, `05-lampiran`, audit konsistensi menyeluruh | 8 modul + lampiran | Belum dimulai |
