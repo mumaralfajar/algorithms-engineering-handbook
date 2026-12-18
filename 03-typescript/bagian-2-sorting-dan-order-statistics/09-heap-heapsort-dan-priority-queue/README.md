@@ -68,9 +68,17 @@ pnpm test
 
 ## Latihan
 
+> Pembahasan lengkap: [solusi latihan](solusi/README.md).
+
 1. Hitung nilai $d$ optimal untuk $d$-ary heap ketika sebuah algoritma melakukan $m$ kali `decreaseKey` dan $n$ kali `pop` pada graf padat ($m = \Theta(n^2)$).
 2. Tambahkan metode `remove(id)` dalam $O(\log n)$ pada `IndexedMinHeap` (dengan menggeser elemen terakhir heap lalu memanggil `siftUp` atau `siftDown`).
 
 ---
+
+## Ringkasan
+
+- Bottom-up `buildHeap` berbiaya $\Theta(n)$ karena sebagian besar node berada dekat daun dan membutuhkan sedikit sift.
+- D-ary heap menukar kedalaman dengan banyaknya anak yang diperiksa saat `pop`; pilih aritas berdasarkan rasio jenis operasi.
+- Indexed priority queue menjaga peta `id` ke indeks agar perubahan prioritas dan penghapusan tetap $O(\log n)$.
 
 ← [08 · Quicksort, Hoare/Lomuto partition & randomized analysis](../08-quicksort-dan-randomized-analysis/README.md) · [Bagian II](../README.md) · [Silabus](../../../SILABUS.md) · [10 · Decision tree lower bound & linear-time sorting](../10-lower-bound-dan-linear-time-sorting/README.md) →

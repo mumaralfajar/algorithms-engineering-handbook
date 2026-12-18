@@ -1,8 +1,15 @@
 # P03 · Cache locality, array layout & dampak GC terhadap constant factor
 
-> **Bagian:** 04 · Perbandingan · **Estimasi:** ±3 jam
+> **Bagian:** 04 · Perbandingan · **Estimasi:** ±3 jam · **Prasyarat:** F07 tentang cache line, array, dan model memori eksternal.
 
 CPU modern mengeksekusi instruksi aritmetika dalam $< 1\text{ ns}$, tetapi satu **L3 / RAM cache miss** memakan waktu $40$–$100\text{ ns}$. Karena itu, tata letak data di memori (**cache line 64 byte**) dan tekanan terhadap **Garbage Collector (GC)** sering lebih menentukan performa nyata daripada perbedaan faktor $\log n$.
+
+## Tujuan pembelajaran
+
+Setelah menyelesaikan modul ini, Anda mampu:
+1. Menghitung perkiraan elemen per cache line untuk layout data yang diberikan.
+2. Membandingkan Array-of-Structs, Array-of-Objects, dan Structure-of-Arrays untuk pola scan tertentu.
+3. Menghubungkan alokasi temporer dengan tekanan GC dan memilih eksperimen untuk menguji dampaknya.
 
 ---
 
@@ -23,6 +30,29 @@ CPU modern mengeksekusi instruksi aritmetika dalam $< 1\text{ ns}$, tetapi satu 
 | **Objek besar** | LOH ($\ge 85\text{ KB}$) / POH | Humongous regions (G1) | Large Object Space |
 | **Strategi pengurangan GC** | `Span<T>`, `stackalloc`, `ArrayPool<T>.Shared` | Array primitif, Escape Analysis, buffer reuse | `TypedArray` pool, parser `charCodeAt` zero-alloc |
 
+## Analisis dan pembuktian
+
+Jika cache line berukuran $L$ byte dan tiap elemen kontigu memakai $s$ byte, satu line memuat $\lfloor L/s\rfloor$ elemen. Scan $n$ elemen memerlukan sekitar $\lceil ns/L\rceil$ line fetch, sedangkan pointer chasing dapat menyentuh hingga $\Theta(n)$ line bila node tersebar. Kedua representasi sama-sama $O(n)$ waktu aritmetika, tetapi jumlah transfer memori berbeda. SoA unggul saat hanya sebagian field dibaca; AoS bisa lebih baik bila setiap operasi selalu memakai seluruh field.
+
+## Implementasi: scan primitif kontigu
+
+```csharp
+long sum = 0;
+foreach (int value in values) sum += value;
+```
+
+```java
+long sum = 0;
+for (int value : values) sum += value;
+```
+
+```typescript
+let sum = 0;
+for (let i = 0; i < values.length; i++) sum += values[i];
+```
+
+Gunakan array primitif (`int[]` atau `Int32Array`) untuk eksperimen scan yang sama; jangan mengukur konstruksi array di dalam loop timer. Bandingkan dengan node objek berantai dengan data dan jumlah operasi identik, lalu catat cache miss/throughput melalui profiler yang tersedia. Hasilnya bergantung CPU, GC, JIT, dan ukuran working set.
+
 ```mermaid
 flowchart TD
     Q1{"Apakah hot loop mengalokasikan objek sementara?"} -->|Tidak| R1["Tekanan GC minimal"]
@@ -36,6 +66,19 @@ flowchart TD
 
 > [!WARNING]
 > **Jebakan:** Di .NET, mengalokasikan array $\ge 85.000$ byte secara berulang tanpa `ArrayPool<T>` langsung masuk ke **Large Object Heap (LOH)** yang mahal untuk dikompaksi dan cepat memicu GC penuh Gen 2.
+
+## Latihan
+
+1. Dengan cache line 64 byte, hitung transfer minimum untuk scan 1.000.000 integer 4-byte kontigu.
+2. Sebuah loop membaca hanya koordinat `x` dari jutaan titik `(x,y,z)`. Bandingkan AoS dan SoA untuk pola tersebut serta sebutkan kompleksitas asimtotik keduanya.
+
+Solusi hitung dan alasan layout: [solusi P03](solusi/solusi.md).
+
+## Ringkasan
+
+- Jumlah cache line yang disentuh menjelaskan perbedaan constant factor meski kompleksitas tetap linear.
+- SoA cocok saat loop hanya mengakses subset field; layout yang tepat mengikuti pola akses.
+- Kurangi alokasi pada hot path, lalu verifikasi efeknya dengan profiler dan benchmark berulang.
 
 ---
 

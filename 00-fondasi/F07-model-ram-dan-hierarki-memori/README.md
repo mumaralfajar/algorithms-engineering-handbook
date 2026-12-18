@@ -51,6 +51,10 @@ Algoritma cache-aware mengatur ukuran blok secara eksplisit (misalnya loop tilin
 
 Contoh klasiknya adalah **Recursive Blocked Matrix Transpose**: membagi matriks $n \times n$ menjadi empat submatriks $(n/2) \times (n/2)$ secara rekursif hingga ukuran submatriks otomatis muat di dalam cache L1/L2, mencapai biaya $\Theta(n^2 / B)$ cache misses tanpa konstanta tuning perangkat keras.
 
+## Implementasi: menghitung transfer blok
+
+Pada model DAM, scan array $N$ elemen memakai $\Theta(N/B)$ transfer setelah blok pertama dibaca. Pencarian biner biasa memerlukan $O(\log N)$ akses yang masing-masing dapat menyentuh blok berbeda; B+Tree ber-fanout $\Theta(B)$ menurunkan tinggi menjadi $\Theta(\log_B N)$. Dengan $N=10^9$ dan fanout 256, tinggi adalah sekitar empat tingkat karena $256^4=2^{32}>10^9$ (jumlah page yang dikunjungi bergantung apakah root dihitung). Contoh ini menegaskan bahwa biaya I/O berbeda dari jumlah operasi RAM.
+
 > [!IMPORTANT]
 > **Di dunia nyata:** Constant factor yang berasal dari cache miss sering jauh lebih dominan daripada perbedaan kelas logaritmik kecil. Array datar (Compressed Sparse Row untuk graf, d-ary heap ber-cabang 4, atau open-addressing hash table linear probing) hampir selalu mengungguli struktur berbasis pointer di CPU modern.
 
@@ -64,6 +68,8 @@ Contoh klasiknya adalah **Recursive Blocked Matrix Transpose**: membagi matriks 
 1. Hitung berapa banyak cache line (64 byte) yang dibutuhkan untuk menyimpan array berisi 1.000 `int` (4 byte) berurutan dibandingkan 1.000 node Linked List (masing-masing 8 byte data + 8 byte pointer + 16 byte object header yang tersebar di heap).
 2. Jelaskan mengapa Binary Search pada array terurut berukuran gigabyte memiliki spatial locality yang buruk pada langkah awal, dan bagaimana Eytzinger layout (BFS order di array) memperbaikinya.
 3. Hitung jumlah page read maksimum pada B+Tree dengan $N = 10^9$ kunci dan fanout efektif $B = 256$.
+
+Rincian perhitungan memori dan page: [solusi F07](solusi/solusi.md).
 
 ---
 

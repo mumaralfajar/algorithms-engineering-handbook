@@ -72,6 +72,8 @@ Project Maven mandiri tersedia di [kode/pom.xml](kode/pom.xml):
 
 ## Ringkasan
 
+**Solusi latihan:** [Lihat pembahasan](solusi/README.md).
+
 - Sentinel `head`/`tail` menyederhanakan Doubly Linked List dan dipakai pada LRU cache $O(1)$.
 - Skip List mencapai $O(\log n)$ ekspektasi dengan logika lebih sederhana untuk konkurensi daripada Red-Black Tree.
 - Floyd Cycle Detection menemukan awal siklus dalam $O(n)$ waktu dan $O(1)$ memori.

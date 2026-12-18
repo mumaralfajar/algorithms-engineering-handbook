@@ -1,6 +1,6 @@
 # Modul 23 · Two pointers, sliding window & binary search on answer
 
-> **Track:** Java (Java 25 / Maven) · **Bagian IV:** Paradigma perancangan algoritma · **Estimasi:** ±3 jam
+> **Track:** Java (Java 25 / Maven) · **Bagian IV:** Paradigma perancangan algoritma · **Estimasi:** ±3 jam · **Prasyarat:** M04 · Deque; M10 · Pencarian biner.
 
 Ketika fungsi predikat bersifat monoton, **Sliding Window** ($O(n)$) dan **Binary Search on Answer** ($O(n \log V)$) memangkas solusi kuadratik menjadi waktu linear atau kuasi-linear.
 
@@ -49,6 +49,14 @@ Set-Location kode
 
 1. Berikan counterexample array dengan angka negatif di mana `longestSubarraySumAtMost` gagal.
 2. Terapkan Binary Search on Answer untuk mempartisi array menjadi $K$ blok dengan jumlah maksimum terkecil.
+
+## Ringkasan
+
+- Sliding window linear mengandalkan sifat monoton saat batas jendela bergerak.
+- Batas half-open `[lo, hi)` memberi invariant yang jelas untuk `lowerBound` dan pencarian predikat.
+- Binary search on answer berlaku bila ruang kandidat terurut dan predikat feasible monoton.
+
+**Solusi latihan:** [Lihat pembahasan](solusi/README.md).
 
 ---
 

@@ -64,8 +64,17 @@ dotnet test -c Release
 
 ## Latihan
 
+[Pembahasan dan solusi bekerja](solusi/README.md).
+
 1. Buktikan bahwa himpunan subset pekerjaan yang dapat dijadwalkan sebelum tenggatnya membentuk sebuah Matroid.
 2. Berikan counterexample 3 item di mana Greedy rasio `value/weight` gagal pada 0/1 Knapsack.
+
+## Ringkasan
+
+- Greedy tepat bila pilihan lokal dapat diperluas menjadi solusi optimal; exchange argument menunjukkan cara mengganti pilihan solusi optimum.
+- Matroid menggabungkan heredity dan augmentation, yang menjamin algoritma greedy berdasarkan bobot menghasilkan basis/independent set maksimum.
+- Jadwal pekerjaan unit-waktu dengan deadline membentuk matroid karena himpunan feasible memenuhi batas kapasitas pada setiap prefix deadline.
+- Rasio nilai/berat untuk fractional knapsack tidak otomatis benar untuk 0/1 knapsack karena item tidak dapat dibagi.
 
 ---
 

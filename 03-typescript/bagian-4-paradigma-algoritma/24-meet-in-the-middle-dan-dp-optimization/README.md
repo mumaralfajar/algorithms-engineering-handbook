@@ -73,4 +73,11 @@ pnpm test
 
 ---
 
+## Latihan
+
+> Pembahasan lengkap: [solusi latihan](solusi/README.md).
+
+1. Untuk subset sum `{3, 7, 11, 14}` dengan target 18, pecah menjadi dua bagian, enumerasikan subset sum, dan tunjukkan bagaimana pencarian pasangan menemukan solusi tanpa menguji seluruh $2^n$ subset.
+2. Bandingkan batas kerja DP standar $O(kn^2)$ dan Divide-and-Conquer DP $O(kn\log n)$ untuk `n = 1024`. Nyatakan invariant monotonisitas titik belah yang harus dibuktikan sebelum optimasi digunakan.
+
 ← [23 · Two pointers, sliding window & binary search on answer](../23-two-pointers-sliding-window-dan-binary-search/README.md) · [Bagian IV](../README.md) · [Silabus](../../../SILABUS.md) · [25 · Representasi graf, BFS, DFS & klasifikasi edge](../../bagian-5-graf-dan-network-flow/25-representasi-graf-bfs-dan-dfs/README.md) →

@@ -60,6 +60,10 @@ Mengukur waktu sekali dengan `Stopwatch.StartNew()` / `System.nanoTime()` / `per
    - Di **TypeScript/Node.js:** Akumulasikan checksum hasil dan cetak/assert setelah benchmark selesai.
 3. **GC & Alokasi Heap:** Pisahkan setup input acak dari region yang diukur waktunya, dan catat jumlah alokasi byte (`MemoryDiagnoser` di .NET, GC logs di JVM, `process.memoryUsage()` di Node.js).
 
+## Implementasi: differential test dengan seed tetap
+
+Untuk setiap kasus acak, bangun input dari seed tetap, jalankan implementasi kandidat dan oracle sederhana, lalu bandingkan hasil serta invariant pasca-operasi. Pada KMP, bandingkan indeks pertama hasil dengan `indexOf`; tambahkan kasus kosong, pola lebih panjang dari teks, karakter berulang, dan kecocokan di ujung. Untuk benchmark, ukur operasi yang sama pada ukuran $n,2n,4n$, lakukan warm-up dan pengulangan, catat median serta hasil mentah; checksum harus dikonsumsi agar kerja tidak dihapus optimizer.
+
 > [!IMPORTANT]
 > **Di dunia nyata:** Invariant assertions yang dijalankan hanya di build debug/test (`#if DEBUG` atau `assert` JVM) adalah pengaman paling murah untuk menangkap korupsi struktur data sedini mungkin sebelum masuk production.
 
@@ -73,6 +77,8 @@ Mengukur waktu sekali dengan `Stopwatch.StartNew()` / `System.nanoTime()` / `per
 1. Rancang daftar invariant lengkap (`assertInvariants()`) untuk sebuah **Min-Heap berbasis array** dan sebuah **Circular Ring Buffer**.
 2. Jelaskan mengapa mengukur `T(2n)/T(n)` pada $n = 10$ dan $n = 20$ tidak valid untuk menyimpulkan kelas Big-O.
 3. Buat sketsa tes Differential Oracle untuk memverifikasi algoritma `KMP` string matching terhadap `String.indexOf` bawaan bahasa pada 1.000 string acak dengan pola berulang (`"ababa..."`).
+
+Rancangan invariant, rasio, dan tes oracle: [solusi F08](solusi/solusi.md).
 
 ---
 

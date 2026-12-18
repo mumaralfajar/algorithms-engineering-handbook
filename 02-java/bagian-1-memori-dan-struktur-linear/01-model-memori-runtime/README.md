@@ -80,6 +80,8 @@ Jalankan dari folder `kode/`:
 
 ## Ringkasan
 
+**Solusi latihan:** [Lihat pembahasan](solusi/README.md).
+
 - JVM Compressed OOPs memberi 12-byte object header + 4-byte reference + 8-byte alignment.
 - Boxing (`Integer`, `Double`) melipatgandakan konsumsi RAM ~5× dan menambah pointer chasing.
 - Flat primitive array (`int[]`, `double[]`) adalah fondasi utama struktur data Java berkinerja tinggi.

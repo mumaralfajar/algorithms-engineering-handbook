@@ -75,6 +75,22 @@ return -1
   - Jika $A[mid] > target$, simetris `target` hanya mungkin berada di $A[lo \dots mid - 1]$. Mengubah $hi = mid - 1$ mempertahankan invariant.
 - **Termination & Variant Function:** Definisikan fungsi varian panjang interval $V = hi - lo + 1$. Pada setiap iterasi yang tidak langsung `return mid`, salah satu ujung bergerak melewati `mid`: $V$ berkurang setidaknya $1$ (bahkan minimal setengahnya). Karena $V \in \mathbb{Z}$ dan loop berhenti saat $lo > hi$ ($V \le 0$), loop **pasti berhenti**. Jika keluar dari loop tanpa return, interval $A[lo \dots hi]$ kosong sehingga menurut invariant, `target` tidak ada di $A$.
 
+## Implementasi: `lower_bound` dan verifikasi batas
+
+Pseudocode interval setengah terbuka menjaga dua kasus batas tanpa sentinel:
+
+```text
+lower_bound(A, x):
+    lo = 0; hi = length(A)
+    while lo < hi:
+        mid = lo + floor((hi - lo) / 2)
+        if A[mid] < x: lo = mid + 1
+        else: hi = mid
+    return lo
+```
+
+Invariant: semua indeks $i < lo$ memiliki $A[i] < x$, dan semua indeks $i \ge hi$ memiliki $A[i] \ge x$. Setiap iterasi mempertahankan dua klaim dan memperkecil varian $hi-lo$; saat nol, `lo` adalah indeks pertama yang memenuhi batas atau `length(A)`. Uji tabel minimal mencakup array kosong, nilai di bawah/di atas rentang, duplikat, dan nilai yang tepat ada di array.
+
 > [!IMPORTANT]
 > **Di dunia nyata:** Ketika menulis binary search untuk batas bawah (`lower_bound`) atau binary search on answer, menuliskan Loop Invariant di komentar kode (misalnya "kandidat valid selalu di $[lo, hi]$, atau $hi$ selalu valid dan $lo$ selalu tidak valid") langsung menghilangkan 99% bug off-by-one.
 
@@ -88,6 +104,8 @@ return -1
 1. Rumuskan Loop Invariant untuk algoritma **Selection Sort** dan buktikan ketiga tahapnya (Initialization, Maintenance, Termination).
 2. Tulis versi `lower_bound` Binary Search (mencari indeks terkecil $i$ dengan $A[i] \ge target$) menggunakan interval setengah terbuka $[lo, hi)$, lalu buktikan terminasinya memakai Variant Function.
 3. Rumuskan Loop Invariant untuk membalik (reverse) array in-place dengan dua pointer `left` dan `right`.
+
+Solusi lengkap dengan bukti tiga tahap: [solusi F02](solusi/solusi.md).
 
 ---
 

@@ -68,6 +68,10 @@ Perhatikan bahwa $\Phi(T_0) = 0$, $\Phi(T_i) \ge 0$ selalu terpenuhi, dan pada s
   $\hat{c}_i = (m + 1) + 2 - m = 3 = O(1)$!
 - Tepat sebelum penyusutan ($\alpha_{i-1} = 1/4$, $num_{i-1} = m/4$, $size_{i-1} = m$), $\Phi(T_{i-1}) = m/2 - m/4 = m/4$. Setelah delete dan shrink ke $m/2$, $num_i = m/4 - 1$, $size_i = m/2$, sehingga $\Phi(T_i) = m/4 - (m/4 - 1) = 1$. Biaya aktual $c_i = m/4 + 1$ (bisa disederhanakan ke $O(1)$ konstan): seluruh biaya penyalinan terbayar oleh penurunan potensial!
 
+## Implementasi: pencatatan kredit pada dynamic array
+
+Saat `push` biasa, biaya aktual satu penulisan; saat kapasitas penuh, salin $m$ elemen dan tulis elemen baru. Dengan kapasitas berlipat dua, jumlah elemen yang pernah disalin dalam $n$ push paling banyak $1+2+4+\cdots+2^k < 2n$, sehingga total kerja kurang dari $3n$ dan biaya amortized kurang dari $3$ per push. Verifikasi implementasi dengan menghitung jumlah salinan, bukan hanya waktu: pada ukuran berlipat dua, rasio total kerja terhadap jumlah push tetap terbatas.
+
 > [!IMPORTANT]
 > **Di dunia nyata:** Meskipun `List<T>`, `ArrayList`, dan `Vec` memberikan `Add`/`push` sebesar $O(1)$ amortized, pada sistem real-time berlatency sangat ketat (audio engine, HFT, game loop), satu jeda resize $\Theta(n)$ tetap terasa sebagai latency spike—karena itu pre-alokasi kapasitas awal (`new List<T>(capacity)`) tetap wajib bila ukuran mendekati diketahui.
 
@@ -81,6 +85,8 @@ Perhatikan bahwa $\Phi(T_0) = 0$, $\Phi(T_i) \ge 0$ selalu terpenuhi, dan pada s
 1. Buktikan dengan Accounting Method bahwa urutan $n$ operasi `PUSH`, `POP`, dan `MULTIPOP(k)` pada sebuah stack memakan biaya amortized $O(1)$ per operasi.
 2. Apa yang terjadi pada biaya amortized `push` jika kita menggunakan faktor ekspansi aditif konstan (menambah $+100$ slot setiap penuh) alih-alih faktor multiplikatif $2\times$? Buktikan!
 3. Verifikasi langkah transisi $\alpha_i < 1/2$ tanpa resize untuk operasi `INSERT` dan `DELETE` pada bukti Dynamic Table di atas.
+
+Solusi dengan pembukuan kredit dan analisis resize: [solusi F06](solusi/solusi.md).
 
 ---
 

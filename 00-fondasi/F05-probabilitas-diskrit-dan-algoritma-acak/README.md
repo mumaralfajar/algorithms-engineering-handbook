@@ -75,6 +75,10 @@ $$
 
 Chernoff Bound dapat memberi probabilitas kegagalan eksponensial kecil bila variabel yang dijumlahkan memenuhi asumsi independensi. Analisis tinggi Skip List dan panjang rantai pada Universal Hashing memerlukan model randomisasi serta asumsi spesifiknya; hasil tersebut bukan jaminan universal untuk setiap implementasi.
 
+## Implementasi: menghitung inversi secara ekspektasi
+
+Definisikan indikator $X_{ij}=1$ jika $i<j$ tetapi elemen bernilai lebih besar muncul lebih dulu. Untuk permutasi acak seragam, $\Pr(X_{ij}=1)=1/2$. Maka jumlah inversi $X=\sum_{i<j}X_{ij}$ memiliki $E[X]=\sum_{i<j}E[X_{ij}]=\binom n2/2=n(n-1)/4$. Pseudocode uji sederhana dapat mengacak permutasi, menghitung inversi langsung dalam $O(n^2)$, lalu membandingkan rata-rata banyak percobaan dengan nilai teori; hasil simulasi memeriksa model, bukan menggantikan buktinya.
+
 > [!IMPORTANT]
 > **Di dunia nyata:** Untuk layanan yang menerima kunci dari sumber tak tepercaya, periksa mitigasi collision-DoS pada implementasi hash table yang dipakai. Keyed hashing atau seed acak dapat membantu terhadap input yang ditetapkan sebelum seed diketahui, tetapi bukan pengganti batas sumber daya dan bukan jaminan terhadap setiap model adversary.
 
@@ -88,6 +92,8 @@ Chernoff Bound dapat memberi probabilitas kegagalan eksponensial kecil bila vari
 1. Buktikan dengan Indicator Random Variables bahwa ekspektasi jumlah **inversi** pada permutasi acak seragam berukuran $n$ adalah $\frac{n(n-1)}{4}$.
 2. Pada pelemparan koin adil sebanyak $n$ kali, berapa probabilitas maksimal munculnya kepala lebih dari $\frac{3}{4}n$ menurut Markov Inequality? Bandingkan ketajamannya dengan Chernoff Bound untuk $n = 100$.
 3. Jelaskan mengapa Randomized Quicksort (pivot acak) termasuk algoritma Las Vegas, bukan Monte Carlo.
+
+Penurunan ekspektasi dan batas peluang lengkap: [solusi F05](solusi/solusi.md).
 
 ---
 

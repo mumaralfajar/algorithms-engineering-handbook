@@ -79,6 +79,19 @@ $$
    - **Base Case:** Pohon dengan 1 node adalah 1 leaf ($L = 1$) dan $I = 0 = 1 - 1$. Benar.
    - **Inductive Step:** Pohon $T$ dengan root yang punya dua subpohon penuh $T_1$ (dengan $L_1$ leaf) dan $T_2$ (dengan $L_2$ leaf). Menurut hipotesis induksi, $I_1 = L_1 - 1$ dan $I_2 = L_2 - 1$. Total leaf $L = L_1 + L_2$, sedangkan total internal node adalah $I = 1 + I_1 + I_2 = 1 + (L_1 - 1) + (L_2 - 1) = (L_1 + L_2) - 1 = L - 1$. Terbukti. $\blacksquare$
 
+## Implementasi: pembuktian sebagai checklist
+
+Untuk algoritma rekursif, tulis kontrak sebelum kode: input nonnegatif, basis `n = 0`, dan setiap panggilan rekursif memakai nilai yang lebih kecil. Contoh faktorial:
+
+```text
+factorial(n):
+    require n >= 0
+    if n == 0: return 1
+    return n * factorial(n - 1)
+```
+
+Kebenaran mengikuti induksi kuat pada $n$: basis menghasilkan $0! = 1$; untuk $n > 0$, asumsi bahwa `factorial(n-1) = (n-1)!` membuat hasil $n(n-1)! = n!$. Ukuran `n` turun ketat sampai nol, jadi rekursi berhenti. Verifikasi kasus batas `n = 0`, `n = 1`, dan nilai negatif yang harus ditolak menguji basis dan prasyarat secara langsung.
+
 > [!IMPORTANT]
 > **Di dunia nyata:** Teknik Proof by Contradiction dan Strong Induction menjadi dasar pembuktian algoritma greedy (exchange argument di Kruskal/Dijkstra) dan batas tinggi pohon seimbang (AVL dan Red-Black Tree).
 
@@ -92,6 +105,8 @@ $$
 1. Buktikan dengan induksi matematis bahwa $\sum_{i=1}^{n} i^2 = \frac{n(n+1)(2n+1)}{6}$ untuk setiap $n \ge 1$.
 2. Gunakan Strong Induction untuk membuktikan bahwa setiap bilangan bulat $n \ge 2$ dapat ditulis sebagai hasil kali satu atau lebih bilangan prima.
 3. Buktikan dengan Structural Induction bahwa tinggi pohon biner dengan $n$ node minimal $\lfloor \log_2 n \rfloor$.
+
+Solusi beralasan dan analisis kompleksitas: [solusi F01](solusi/solusi.md).
 
 ---
 

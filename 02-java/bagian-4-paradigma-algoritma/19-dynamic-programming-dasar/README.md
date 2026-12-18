@@ -1,6 +1,6 @@
 # Modul 19 · Dynamic Programming: optimal substructure & memoization vs tabulation
 
-> **Track:** Java (Java 25 / Maven) · **Bagian IV:** Paradigma perancangan algoritma · **Estimasi:** ±4 jam
+> **Track:** Java (Java 25 / Maven) · **Bagian IV:** Paradigma perancangan algoritma · **Estimasi:** ±4 jam · **Prasyarat:** M07 · Rekurensi dan analisis; M10 · Array dan indeks.
 
 **Dynamic Programming (DP)** memecah persoalan optimasi menjadi graf ketergantungan asiklik berarah (**Subproblem DAG**), menyimpan hasil setiap state tepat satu kali, lalu merekonstruksi solusi optimalnya tanpa enumerasi ulang eksponensial.
 
@@ -55,6 +55,14 @@ Set-Location kode
 
 1. Buktikan optimal substructure Edit Distance dengan argumen cut-and-paste.
 2. Padatkan `knapsack01WithItems` menjadi array 1D untuk menghitung nilai maksimum saja.
+
+## Ringkasan
+
+- DP menyimpan setiap submasalah pada DAG agar tidak menghitungnya berulang.
+- Memoization menghitung state yang terjangkau; tabulation mengisi state dalam urutan topologis.
+- Knapsack 0/1 harus membaca kapasitas menurun saat tabel dipadatkan agar satu item tidak dipakai berulang.
+
+**Solusi latihan:** [Lihat pembahasan](solusi/README.md).
 
 ---
 

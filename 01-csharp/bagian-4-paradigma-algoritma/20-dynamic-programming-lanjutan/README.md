@@ -59,8 +59,17 @@ dotnet test -c Release
 
 ## Latihan
 
+[Pembahasan dan solusi bekerja](solusi/README.md).
+
 1. Hitung pengurangan memori dan waktu pada $n = 15$ antara permutasi $15!$ dibanding Held-Karp $15^2 \cdot 2^{15}$.
 2. Modifikasi `MatrixChainOrder` agar mengembalikan string tanda kurung optimal, misalnya `((A1(A2A3))((A4A5)A6))`.
+
+## Ringkasan
+
+- Interval DP mengisi submasalah dari interval pendek ke panjang; keputusan split menyimpan biaya minimum dan titik pemisah.
+- Tree DP menggabungkan nilai subtree, sedangkan rerooting menghitung jawaban semua akar dengan meneruskan kontribusi luar subtree.
+- Held–Karp TSP memakai state `(mask, endpoint)` dan transisi ke subset yang lebih kecil, berbiaya $O(n^2 2^n)$ waktu dan $O(n2^n)$ ruang.
+- Pilih representasi state yang hanya menyimpan informasi yang diperlukan untuk transisi dan rekonstruksi.
 
 ---
 

@@ -63,6 +63,8 @@ Project Maven mandiri tersedia di [kode/pom.xml](kode/pom.xml):
 
 ## Ringkasan
 
+**Solusi latihan:** [Lihat pembahasan](solusi/README.md).
+
 - `buildHeap` bottom-up berjalan dalam $\Theta(n)$ waktu.
 - $d$-ary Heap ($d=4$) menukar sedikit lebih banyak perbandingan saat `popMin` demi tinggi pohon separuhnya dan cache locality lebih baik.
 - `PriorityQueue` Java tidak memiliki `decreaseKey` $O(\log n)$ bawaan dan iterator-nya tidak terurut.

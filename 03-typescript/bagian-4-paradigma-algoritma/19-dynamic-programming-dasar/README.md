@@ -83,4 +83,11 @@ pnpm test
 
 ---
 
+## Latihan
+
+> Pembahasan lengkap: [solusi latihan](solusi/README.md).
+
+1. Isi tabel LCS untuk `A = "ABC"` dan `B = "AC"`, tulis satu subsekuens terpanjang, lalu jelaskan mengapa panjangnya 2.
+2. Untuk 0/1 Knapsack dengan bobot `[2, 3, 4]`, nilai `[4, 5, 7]`, dan kapasitas `5`, hitung nilai optimal dan item yang dipilih. Jelaskan mengapa loop kapasitas pada implementasi satu dimensi harus menurun.
+
 ← [18 · Trie, compressed radix tree & Patricia trie](../../bagian-3-pohon-dan-indexing/18-trie-dan-radix-tree/README.md) · [Bagian IV](../README.md) · [Silabus](../../../SILABUS.md) · [20 · DP lanjutan: interval, tree, bitmask & digit DP](../20-dynamic-programming-lanjutan/README.md) →

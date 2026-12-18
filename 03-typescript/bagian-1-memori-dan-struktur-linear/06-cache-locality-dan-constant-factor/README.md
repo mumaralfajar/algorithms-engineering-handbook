@@ -62,9 +62,17 @@ pnpm test
 
 ## Latihan
 
+> Pembahasan lengkap: [solusi latihan](solusi/README.md).
+
 1. Hitung ukuran blok $B$ maksimal untuk `blockedTranspose` pada `Float64Array` jika dua blok $B \times B$ (sumber dan tujuan) harus muat bersama di L1 data cache berukuran 32 KB.
 2. Ubah `prefixSumInto` agar menangani `Float64Array` secara aman meski `input` dan `out` merujuk ke buffer yang sama (in-place prefix sum).
 
 ---
+
+## Ringkasan
+
+- Traversal berurutan pada data kontigu memanfaatkan cache line; layout AoS atau SoA dipilih menurut field yang benar-benar diakses.
+- Blocking membatasi working set transpose agar sumber dan tujuan tetap berada di cache tingkat dekat.
+- Analisis $O(n)$ tidak menangkap biaya cache miss, alokasi, dan bandwidth; benchmark harus mengukur workload yang representatif.
 
 ← [05 · Hash table: chaining, open addressing & universal hashing](../05-hash-table-dan-universal-hashing/README.md) · [Bagian I](../README.md) · [Silabus](../../../SILABUS.md) · [07 · Insertion sort, merge sort & hibrida Timsort](../../bagian-2-sorting-dan-order-statistics/07-insertion-merge-dan-timsort/README.md) →

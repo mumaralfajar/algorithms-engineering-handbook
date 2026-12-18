@@ -53,8 +53,17 @@ dotnet test -c Release
 
 ## Latihan
 
+[Pembahasan dan solusi bekerja](solusi/README.md).
+
 1. Hitung penghematan jumlah node antara `StandardTrie` dan `RadixTree` saat menyisipkan $1.000$ URL panjang yang berbagi prefix `/api/v1/organizations/{id}/...`.
 2. Tambahkan dukungan `LongestCommonPrefix(string query)` pada `RadixTree<TValue>` untuk mencocokkan rute HTTP atau prefix IP terpanjang.
+
+## Ringkasan
+
+- Trie mencari prefix dengan biaya $O(L)$ terhadap panjang query, bukan jumlah keseluruhan key.
+- Radix tree memadatkan jalur satu-anak menjadi label edge, mengurangi overhead node tanpa mengubah semantik prefix.
+- Penyisipan dan penghapusan harus memecah atau menggabungkan label pada batas prefix yang tepat.
+- Penyimpanan alfabet dan label perlu disesuaikan dengan domain key: karakter, byte, atau segmen rute.
 
 ---
 

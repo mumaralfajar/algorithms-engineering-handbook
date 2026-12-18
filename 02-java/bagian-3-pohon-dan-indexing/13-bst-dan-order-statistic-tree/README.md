@@ -1,6 +1,6 @@
 # Modul 13 · Binary Search Tree & Order-Statistic Tree
 
-> **Track:** Java (Java 25 / Maven) · **Bagian III:** Pohon seimbang & indexing · **Estimasi:** ±3 jam
+> **Track:** Java (Java 25 / Maven) · **Bagian III:** Pohon seimbang & indexing · **Estimasi:** ±3 jam · **Prasyarat:** M12 · Sorting dan order statistics.
 
 Binary Search Tree (BST) menjaga urutan kunci secara terstruktur sehingga pencarian, penyisipan, penghapusan, serta pencarian tetangga terdekat (`successor` dan `predecessor`) berjalan dalam waktu $O(h)$, dengan $h$ adalah tinggi pohon. Dengan mengaugmentasi setiap simpul memakai ukuran subpohon (`size`), BST menjadi **Order-Statistic Tree** yang mampu menjawab query peringkat (`select(k)` dan `rank(key)`) dalam $O(h)$.
 
@@ -59,6 +59,14 @@ Set-Location kode
 
 1. Buktikan bahwa `rank(key)` selalu mengembalikan jumlah kunci yang bernilai strictly lebih kecil dari `key`, bahkan ketika `key` tidak terdapat di dalam pohon.
 2. Tambahkan metode `rangeCount(K low, K high)` berbasis `rank` dalam $O(h)$.
+
+## Ringkasan
+
+- Invariant BST membuat pencarian dan operasi tetangga berjalan dalam $O(h)$.
+- Atribut `size` subpohon mendukung `select` dan `rank` dalam satu lintasan dari akar.
+- Tanpa balancing, tinggi BST dapat menjadi $\Theta(n)$; AVL dan Red-Black Tree memberi batas logaritmik.
+
+**Solusi latihan:** [Lihat pembahasan](solusi/README.md).
 
 ---
 

@@ -80,8 +80,17 @@ dotnet test -c Release
 
 ## Latihan
 
+[Pembahasan dan solusi bekerja](solusi/README.md).
+
 1. Buktikan dengan induksi matematis bahwa jumlah node internal di subpohon berakar $x$ pada Red-Black Tree selalu $\ge 2^{\text{bh}(x)} - 1$.
 2. Tambahkan operasi `Split` atau `Join` atau verifikasi kasus khusus `Delete` root beranak tunggal pada `RedBlackTree`.
+
+## Ringkasan
+
+- Properti warna dan black-height membatasi tinggi Red-Black Tree menjadi paling banyak $2\log_2(n+1)$.
+- Insert dan delete memulihkan invariant melalui recoloring dan rotasi terbatas, sehingga pencarian serta mutasi berbiaya $O(\log n)$.
+- Kasus delete harus memperhitungkan node pengganti, warna node yang dihapus, serta perbaikan black-height pada ancestor.
+- Verifikasi invariant setelah setiap mutasi membantu menangkap pelanggaran warna merah dan black-height.
 
 ---
 

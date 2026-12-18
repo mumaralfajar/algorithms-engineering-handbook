@@ -53,8 +53,21 @@ dotnet test -c Release
 
 ## Latihan
 
+[Pembahasan dan solusi bekerja](solusi/README.md).
+
 1. Bandingkan jumlah `VisitedNodes` pada `BranchAndBoundKnapsack` untuk $n = 22$ dengan dan tanpa pemangkasan `UpperBound`.
 2. Ubah `SolveSudoku` menjadi penghitung semua solusi yang valid untuk memverifikasi keunikan sebuah papan Sudoku.
+
+## Analisis kompleksitas dan kebenaran
+
+Jika faktor percabangan maksimum adalah $b$ dan kedalaman keputusan $d$, pencarian tanpa pruning memiliki batas terburuk $O(b^d)$ waktu dan $O(d)$ ruang rekursif (di luar state). Pruning hanya aman jika syarat yang dilanggar memang mustahil diperbaiki, atau bound optimistis tidak dapat mengalahkan solusi terbaik yang telah ditemukan. Karena itu pruning mempertahankan kelengkapan pencarian optimum; jumlah node aktual bergantung pada data dan urutan cabang.
+
+## Ringkasan
+
+- Backtracking membangun kandidat secara inkremental dan memutus cabang segera saat constraint tidak mungkin dipenuhi.
+- Branch-and-bound memakai bound optimistis untuk menolak subpohon yang tidak dapat memperbaiki incumbent, sambil tetap menjamin optimum.
+- Batas terburuk tetap eksponensial; kualitas pruning memengaruhi praktik tetapi tidak menghapus kasus terburuk.
+- Untuk menghitung semua solusi (misalnya Sudoku), jangan berhenti pada solusi pertama dan gunakan penghitung dengan state yang dipulihkan saat backtrack.
 
 ---
 

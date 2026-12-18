@@ -64,8 +64,17 @@ dotnet test -c Release
 
 ## Latihan
 
+[Pembahasan dan solusi bekerja](solusi/README.md).
+
 1. Buktikan bahwa pada setiap level Segment Tree, paling banyak $4$ simpul yang dikunjungi sebagian (*partial overlap*) untuk satu rentang query $[l, r]$.
 2. Modifikasi `LazySegmentTree` agar mendukung operasi `RangeAssign(l, r, val)` selain `RangeAdd`.
+
+## Ringkasan
+
+- Segment Tree menguraikan rentang menjadi $O(\log n)$ node kanonis; lazy propagation menunda pembaruan rentang penuh ke anak.
+- Untuk operasi penjumlahan, assignment baru harus menggantikan tag assignment lama dan menghapus efek add yang lebih lama pada node itu.
+- Fenwick Tree memakai bit terendah `i & -i` untuk menjelajah blok prefix dan mendukung query/update dalam $O(\log n)$.
+- Pilih struktur berdasarkan operasi: Segment Tree mendukung agregasi dan pembaruan rentang lebih umum, sementara Fenwick Tree lebih ringkas untuk prefix-sum.
 
 ---
 

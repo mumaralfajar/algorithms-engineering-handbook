@@ -64,6 +64,8 @@ Project mandiri tersedia di [kode/HeapPriorityLab.slnx](kode/HeapPriorityLab.sln
 
 ## Latihan
 
+[Pembahasan dan solusi bekerja](solusi/README.md).
+
 1. **Teori:** Turunkan kompleksitas `Push` dan `PopMin` pada $d$-ary Heap sebagai fungsi dari $d$ dan $n$. Nilai $d$ berapa yang optimal bila rasio `DecreaseKey` jauh lebih sering daripada `PopMin` (seperti di Dijkstra graf padat $E \approx V^2$)?
 2. **Implementasi:** Tambahkan metode `EnqueueDequeue(T item)` pada `DaryMinHeap<T>` yang menukar root dan memanggil `SiftDown(0)` sekali jalan (lebih cepat daripada `Push` + `PopMin`).
 3. **Verifikasi:** Jalankan `dotnet test -c Release` di folder `kode/`.

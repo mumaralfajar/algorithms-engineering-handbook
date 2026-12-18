@@ -62,6 +62,8 @@ Project Maven mandiri tersedia di [kode/pom.xml](kode/pom.xml):
 
 ## Ringkasan
 
+**Solusi latihan:** [Lihat pembahasan](solusi/README.md).
+
 - Untuk setiap input tetap, Randomized Quicksort memiliki ekspektasi $O(n \log n)$ atas pilihan pivot; batas ini tidak mengasumsikan adaptive adversary yang melihat random bits.
 - 3-Way Quicksort menyelesaikan input banyak duplikat dalam $\Theta(n)$.
 - Dual-Pivot Quicksort adalah mesin di balik `Arrays.sort(int[])` pada JDK 25 karena efisiensi cache line.

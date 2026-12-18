@@ -72,8 +72,17 @@ dotnet test -c Release
 
 ## Latihan
 
+[Pembahasan dan solusi bekerja](solusi/README.md).
+
 1. Berikan urutan penyisipan 6 kunci yang memaksa terjadinya rotasi ganda saat `Remove` (bukan saat `Insert`).
 2. Tambahkan penghitung `RotationCount` pada `AvlTree` dan bandingkan jumlah rotasi antara $5.000$ penyisipan acak vs $5.000$ penyisipan terurut.
+
+## Ringkasan
+
+- AVL menjaga selisih tinggi kedua subtree tiap node paling besar satu; recurrence jumlah node minimum memberi tinggi $O(\log n)$.
+- Setelah perubahan tinggi, perbaiki keseimbangan dari bawah ke atas dengan rotasi LL, RR, LR, atau RL.
+- Penyisipan memerlukan paling banyak satu rebalance lokal (satu atau dua rotasi); penghapusan dapat memicu rebalance pada beberapa ancestor.
+- Semua operasi pencarian dan mutasi berjalan dalam $O(\log n)$, dengan biaya rotasi konstan per node yang diperiksa.
 
 ---
 

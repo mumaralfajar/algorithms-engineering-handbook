@@ -75,9 +75,17 @@ pnpm test
 
 ## Latihan
 
+> Pembahasan lengkap: [solusi latihan](solusi/README.md).
+
 1. Mengapa pada TimSort hanya **strictly decreasing** run (`a[i] < a[i-1]`) yang boleh dibalik, bukan non-increasing run (`a[i] <= a[i-1]`)?
 2. Buktikan bahwa pada `mergeSort`, memotong ukuran rekursi pada sub-array $\le 16$ tidak mengubah kompleksitas asimtotik $\Theta(n \log n)$, namun menurunkan jumlah total pemanggilan fungsi rekursif.
 
 ---
+
+## Ringkasan
+
+- Insertion sort efisien untuk run kecil dan adaptif terhadap data yang hampir terurut; invariant-nya menjaga prefix tetap terurut.
+- Merge sort stabil dengan waktu $\Theta(n\log n)$; cutoff kecil mempertahankan batas asimtotik sambil mengurangi overhead rekursi.
+- TimSort memanfaatkan run alami, dan hanya membalik run menurun ketat agar stabilitas elemen berkunci sama tidak rusak.
 
 ← [06 · Cache locality, memory pooling & constant factor](../../bagian-1-memori-dan-struktur-linear/06-cache-locality-dan-constant-factor/README.md) · [Bagian II](../README.md) · [Silabus](../../../SILABUS.md) · [08 · Quicksort, Hoare/Lomuto partition & randomized analysis](../08-quicksort-dan-randomized-analysis/README.md) →

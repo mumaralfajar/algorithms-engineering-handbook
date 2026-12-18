@@ -1,6 +1,6 @@
 # Modul 22 · Backtracking, pruning & branch-and-bound
 
-> **Track:** Java (Java 25 / Maven) · **Bagian IV:** Paradigma perancangan algoritma · **Estimasi:** ±3 jam
+> **Track:** Java (Java 25 / Maven) · **Bagian IV:** Paradigma perancangan algoritma · **Estimasi:** ±3 jam · **Prasyarat:** M19 · DP; M21 · Greedy dan batas kelayakan.
 
 **Backtracking** menelusuri ruang solusi dan memangkas cabang segera saat kendala dilanggar, sedangkan **Branch-and-Bound** menambahkan batas atas relaksasi untuk memangkas cabang yang mustahil melampaui solusi terbaik saat ini.
 
@@ -51,6 +51,18 @@ Set-Location kode
 
 1. Hitung rasio simpul yang dipangkas `branchAndBoundKnapsack` pada $n = 22$ dibanding $2^{22}$.
 2. Terapkan Sudoku solver untuk menghitung semua solusi yang mungkin pada papan hampir kosong.
+
+## Analisis kebenaran Branch-and-Bound
+
+Untuk knapsack, fractional relaxation membolehkan fraksi item terakhir sehingga nilainya merupakan **upper bound** bagi setiap solusi integer yang berasal dari node pencarian. Karena itu node dengan bound $\le$ nilai solusi layak terbaik tidak mungkin memperbaiki jawaban dan aman dipangkas. Pencarian tetap benar bila setiap node layak yang tidak dipangkas dieksplorasi; batas ini tidak mengubah worst-case eksponensial $O(2^n)$, tetapi dapat memangkas banyak node pada data praktis.
+
+## Ringkasan
+
+- Backtracking membatalkan pilihan ketika prefix tidak lagi memenuhi kendala.
+- Branch-and-Bound memangkas node hanya jika bound yang admissible tidak dapat mengalahkan solusi incumbent.
+- Urutan kandidat memengaruhi jumlah node yang dikunjungi, bukan kebenaran hasil selama bound tetap valid.
+
+**Solusi latihan:** [Lihat pembahasan](solusi/README.md).
 
 ---
 

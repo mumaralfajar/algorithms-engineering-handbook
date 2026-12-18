@@ -87,9 +87,17 @@ pnpm test
 
 ## Latihan
 
+> Pembahasan lengkap: [solusi latihan](solusi/README.md).
+
 1. Buktikan dengan Accounting Method bahwa membebankan 3 kredit pada setiap `push` (1 untuk penulisan elemen baru, 2 untuk tabungan penyalinan diri sendiri dan satu elemen lama) selalu menjaga saldo kredit non-negatif.
 2. Jelaskan mengapa menginisialisasi `const a = [];` lalu mengisi secara berurutan `a.push(x)` menghasilkan representasi V8 yang lebih cepat dibanding `const a = new Array(n);` yang diisi dari indeks acak.
 
 ---
+
+## Ringkasan
+
+- Doubling membuat total penyalinan selama $n$ `push` menjadi deret geometri, sehingga biaya amortisasi per operasi tetap $O(1)$.
+- Shrinking dengan ambang terpisah dari ambang pertumbuhan mencegah kapasitas berosilasi pada setiap operasi.
+- Urutan append yang konsisten memberi runtime kesempatan mempertahankan elements kind yang padat, tetapi detail representasi V8 bukan jaminan API.
 
 ← [01 · Model memori runtime & representasi data](../01-model-memori-runtime/README.md) · [Bagian I](../README.md) · [Silabus](../../../SILABUS.md) · [03 · Linked list & probabilistic skip list](../03-linked-list-dan-skip-list/README.md) →

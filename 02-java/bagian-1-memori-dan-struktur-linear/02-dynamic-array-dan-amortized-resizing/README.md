@@ -67,6 +67,8 @@ Project Maven mandiri tersedia di [kode/pom.xml](kode/pom.xml):
 
 ## Ringkasan
 
+**Solusi latihan:** [Lihat pembahasan](solusi/README.md).
+
 - Pertumbuhan geometris ($2\times$ atau $1{,}5\times$) menjamin `pushBack` berjalan dalam $O(1)$ amortized.
 - Quarter-shrinking di $25\%$ menjaga struktur bebas thrashing saat osilasi di sekitar $50\%$.
 - Membersihkan slot array ke `null` saat menghapus adalah wajib di runtime berbasis GC.

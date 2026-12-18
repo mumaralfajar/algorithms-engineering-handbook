@@ -1,6 +1,6 @@
 # Modul 14 · AVL Tree & rotasi seimbang
 
-> **Track:** Java (Java 25 / Maven) · **Bagian III:** Pohon seimbang & indexing · **Estimasi:** ±4 jam
+> **Track:** Java (Java 25 / Maven) · **Bagian III:** Pohon seimbang & indexing · **Estimasi:** ±4 jam · **Prasyarat:** M13 · BST dan invariant urutan.
 
 Adelson-Velsky dan Landis (1962) memperkenalkan **AVL Tree** untuk menjaga selisih tinggi subpohon kiri dan kanan setiap simpul paling banyak $1$. Dengan invariant ketat tersebut, operasi lookup, penyisipan, dan penghapusan dijamin berjalan dalam $O(\log n)$ terburuk.
 
@@ -64,6 +64,14 @@ Set-Location kode
 
 1. Berikan urutan 6 kunci yang memicu rotasi ganda saat `remove`.
 2. Bandingkan jumlah rotasi rata-rata `AvlTree` dengan `RedBlackTree` pada $5.000$ operasi acak.
+
+## Ringkasan
+
+- Invariant selisih tinggi AVL paling banyak satu menjamin tinggi $O(\log n)$.
+- Empat pola rotasi memulihkan keseimbangan setelah penyisipan maupun penghapusan.
+- Penghapusan dapat memicu rebalance berulang sampai akar, tidak seperti beberapa kasus penyisipan.
+
+**Solusi latihan:** [Lihat pembahasan](solusi/README.md).
 
 ---
 

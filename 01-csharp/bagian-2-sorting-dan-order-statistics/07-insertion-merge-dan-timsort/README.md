@@ -58,6 +58,8 @@ Project mandiri tersedia di [kode/MergeTimSortLab.slnx](kode/MergeTimSortLab.sln
 
 ## Latihan
 
+[Pembahasan dan solusi bekerja](solusi/README.md).
+
 1. **Teori:** Berapa jumlah maksimum inversi pada array berukuran $n$ dan pola input apa yang mencapainya?
 2. **Implementasi:** Tambahkan optimasi **galloping mode** (binary search batas penyisipan run) saat satu run memenangkan perbandingan beruntun $\ge 7$ kali pada `MergeRuns`.
 3. **Verifikasi:** Jalankan `dotnet test -c Release` di folder `kode/`.

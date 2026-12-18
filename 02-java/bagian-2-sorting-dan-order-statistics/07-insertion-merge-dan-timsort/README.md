@@ -58,6 +58,8 @@ Project Maven mandiri tersedia di [kode/pom.xml](kode/pom.xml):
 
 ## Ringkasan
 
+**Solusi latihan:** [Lihat pembahasan](solusi/README.md).
+
 - Insertion Sort optimal untuk $n \le 16$ dan run pendek.
 - Merge Sort stabil menjamin $\Theta(n \log n)$ dengan scratch buffer tunggal $O(n)$.
 - TimSort memanfaatkan natural runs yang ada di data nyata dan merupakan tulang punggung `Arrays.sort(Object[])` di Java 25.

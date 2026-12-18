@@ -60,9 +60,17 @@ pnpm test
 
 ## Latihan
 
+> Pembahasan lengkap: [solusi latihan](solusi/README.md).
+
 1. Buktikan bahwa `rank(key)` mengembalikan jumlah kunci yang bernilai strictly lebih kecil dari `key` untuk setiap node di pohon.
 2. Tambahkan metode `rangeCount(low, high)` berbasis `rank` dalam $O(h)$.
 
 ---
+
+## Ringkasan
+
+- BST mempertahankan urutan inorder, tetapi tinggi dapat memburuk menjadi $n$ tanpa penyeimbangan.
+- Augmentasi `size` pada setiap subtree mendukung `select` dan `rank` dengan menelusuri paling banyak satu jalur akar-ke-daun.
+- Setiap mutasi harus memperbarui ukuran subtree di sepanjang jalur yang berubah agar hasil order statistics tetap benar.
 
 ← [12 · External sorting, K-way merge & replacement selection](../../bagian-2-sorting-dan-order-statistics/12-external-sorting-dan-k-way-merge/README.md) · [Bagian III](../README.md) · [Silabus](../../../SILABUS.md) · [14 · AVL Tree & rotasi seimbang](../14-avl-tree/README.md) →

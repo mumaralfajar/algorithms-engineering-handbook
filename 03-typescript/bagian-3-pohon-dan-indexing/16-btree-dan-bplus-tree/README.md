@@ -60,9 +60,17 @@ pnpm test
 
 ## Latihan
 
+> Pembahasan lengkap: [solusi latihan](solusi/README.md).
+
 1. Hitung tinggi maksimal B+Tree berhalaman 4 KB untuk $10^8$ kunci 8-byte.
 2. Tambahkan dukungan `deleteRange(minKey, maxKey)` atau penghitungan rasio utilisasi halaman leaf.
 
 ---
+
+## Ringkasan
+
+- B-Tree menempatkan banyak kunci per halaman untuk mengurangi tinggi dan jumlah I/O disk.
+- B+Tree menyimpan record pada leaf dan menghubungkan leaf berurutan, sehingga pemindaian rentang efisien.
+- Derajat minimum, ukuran kunci/pointer, dan utilisasi halaman menentukan fan-out serta estimasi tinggi nyata.
 
 ← [15 · Red-Black Tree & pembuktian invariant formal](../15-red-black-tree/README.md) · [Bagian III](../README.md) · [Silabus](../../../SILABUS.md) · [17 · Segment Tree (lazy propagation) & Fenwick Tree (BIT)](../17-segment-tree-dan-fenwick-bit/README.md) →

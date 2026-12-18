@@ -80,9 +80,17 @@ pnpm test
 
 ## Latihan
 
+> Pembahasan lengkap: [solusi latihan](solusi/README.md).
+
 1. Hitung peluang sebuah Skip List berisi $n = 2^{20}$ elemen memiliki tinggi melebihi $3 \log_2 n = 60$ menggunakan Union Bound: $P(\max L_i \ge k) \le n \cdot (1/2)^k$.
 2. Ubah `DoublyLinkedList<T>` untuk mendukung operasi `moveToFront(node)` dalam $O(1)$ sebagai fondasi implementasi LRU Cache.
 
 ---
+
+## Ringkasan
+
+- Linked list menyediakan penyisipan/penghapusan lokal $O(1)$ bila node sudah diketahui, dengan biaya pointer chasing dan pencarian $O(n)$.
+- Skip list menukar ruang tambahan dengan pencarian dan pembaruan $O(\log n)$ yang diharapkan.
+- Floyd mendeteksi siklus tanpa memori tambahan: dua pointer berkecepatan berbeda bertemu jika dan hanya jika siklus dapat dijangkau.
 
 ← [02 · Dynamic array & bukti amortized resizing](../02-dynamic-array-dan-amortized-resizing/README.md) · [Bagian I](../README.md) · [Silabus](../../../SILABUS.md) · [04 · Stack, queue, circular deque & monotonic structures](../04-stack-queue-deque-dan-monotonic/README.md) →

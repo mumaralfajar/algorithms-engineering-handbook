@@ -76,9 +76,17 @@ pnpm test
 
 ## Latihan
 
+> Pembahasan lengkap: [solusi latihan](solusi/README.md).
+
 1. Buktikan bahwa jika pass LSD Radix Sort tidak stabil, hasil pengurutan akhir bisa rusak pada digit yang lebih rendah.
 2. Perluas `radixSortUint32` menjadi `radixSortBigUint64` (8 pass per byte pada `BigUint64Array`).
 
 ---
+
+## Ringkasan
+
+- Decision tree membuktikan batas bawah $\Omega(n\log n)$ untuk sorting perbandingan, bukan untuk semua model komputasi.
+- Counting sort dan LSD radix sort mencapai waktu linear ketika domain kunci terbatas dan setiap pass radix stabil.
+- Pilih ukuran digit/radix dengan memperhitungkan memori bucket, jumlah pass, dan batas numerik `TypedArray`.
 
 ← [09 · Binary heap, d-ary heap, Fibonacci heap & heapsort](../09-heap-heapsort-dan-priority-queue/README.md) · [Bagian II](../README.md) · [Silabus](../../../SILABUS.md) · [11 · Order statistics: Quickselect & Median-of-Medians](../11-order-statistics-dan-median-of-medians/README.md) →

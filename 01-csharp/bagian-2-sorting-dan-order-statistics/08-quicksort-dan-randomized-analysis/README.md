@@ -60,6 +60,8 @@ Project mandiri tersedia di [kode/QuickIntroSortLab.slnx](kode/QuickIntroSortLab
 
 ## Latihan
 
+[Pembahasan dan solusi bekerja](solusi/README.md).
+
 1. **Teori:** Mengapa partisi Hoare melakukan sekitar $3\times$ lebih sedikit pertukaran (swap) dibanding partisi Lomuto pada array acak?
 2. **Implementasi:** Ubah `IntroSort` menjadi generik `IntroSort<T>(Span<T>, Comparison<T>)` dan verifikasi pada tipe `struct`.
 3. **Verifikasi:** Jalankan `dotnet test -c Release` di folder `kode/`.

@@ -86,9 +86,17 @@ pnpm test
 
 ## Latihan
 
+> Pembahasan lengkap: [solusi latihan](solusi/README.md).
+
 1. Buktikan bahwa pada `RobinHoodHashTable`, jika saat pencarian `get(key)` kita menemukan slot dengan `psl < currentPsl`, maka `key` dipastikan tidak ada di dalam tabel sehingga pencarian dapat berhenti dini.
 2. Tambahkan dukungan shrinking pada `RobinHoodHashTable` ketika load factor turun di bawah $0.25$ dan verifikasi lewat fuzz test.
 
 ---
+
+## Ringkasan
+
+- Hashing universal membatasi peluang tabrakan rata-rata atas pemilihan hash acak, bukan menghilangkan kemungkinan tabrakan.
+- Chaining dan open addressing memiliki trade-off berbeda; Robin Hood hashing meratakan probe sequence dan memungkinkan terminasi pencarian dini.
+- Resize/shrink harus mempertahankan invariant tabel dan diuji dengan urutan operasi acak serta kunci yang bertabrakan.
 
 ← [04 · Stack, queue, circular deque & monotonic structures](../04-stack-queue-deque-dan-monotonic/README.md) · [Bagian I](../README.md) · [Silabus](../../../SILABUS.md) · [06 · Cache locality, memory pooling & constant factor](../06-cache-locality-dan-constant-factor/README.md) →

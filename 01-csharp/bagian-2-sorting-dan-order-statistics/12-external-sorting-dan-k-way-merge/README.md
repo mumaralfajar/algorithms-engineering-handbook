@@ -58,6 +58,8 @@ Project mandiri tersedia di [kode/ExternalSortLab.slnx](kode/ExternalSortLab.sln
 
 ## Latihan
 
+[Pembahasan dan solusi bekerja](solusi/README.md).
+
 1. **Teori:** Berapa pass merge yang dibutuhkan untuk mengurutkan 1 TB data dengan RAM 8 GB dan ukuran blok buffer 1 MB ($K \approx 8.000$)?
 2. **Implementasi:** Implementasikan fungsi `GenerateRunsReplacementSelection` berbasis Min-Heap dan uji bahwa panjang rata-rata run pada 10.000 angka acak mendekati $2M$.
 3. **Verifikasi:** Jalankan `dotnet test -c Release` di folder `kode/`.

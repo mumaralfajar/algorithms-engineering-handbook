@@ -52,8 +52,17 @@ dotnet test -c Release
 
 ## Latihan
 
+[Pembahasan dan solusi bekerja](solusi/README.md).
+
 1. Buktikan bahwa fungsi biaya kuadrat $C(l, r) = (\sum_{i=l}^{r-1} a_i)^2$ memenuhi Quadrangle Inequality, sehingga $\text{opt}(k, i)$ pasti monoton.
 2. Perluas `MonotonicConvexHullTrick` dengan Li Chao Tree agar mendukung penyisipan gradien sembarang (tidak monoton).
+
+## Ringkasan
+
+- Meet-in-the-middle membagi pilihan menjadi dua bagian, mengenumerasi subset masing-masing, lalu menggabungkan pasangan dalam waktu sekitar $O(2^{n/2})$ per sisi.
+- Convex Hull Trick mempercepat transisi DP yang merupakan minimum/maksimum dari garis; hull monoton dapat memakai deque.
+- Li Chao Tree mendukung garis dalam urutan sembarang dengan query dan insert $O(\log C)$ pada domain koordinat diskret atau terbatas.
+- Optimasi divide-and-conquer DP memerlukan kondisi biaya dan monotonisitas argmin; buktikan asumsi sebelum mengganti pencarian split penuh.
 
 ---
 

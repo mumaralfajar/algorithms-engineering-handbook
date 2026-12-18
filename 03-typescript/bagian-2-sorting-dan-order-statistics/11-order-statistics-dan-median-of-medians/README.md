@@ -71,9 +71,17 @@ pnpm test
 
 ## Latihan
 
+> Pembahasan lengkap: [solusi latihan](solusi/README.md).
+
 1. Hitung koefisien rekurensi untuk ukuran grup 7 ($T(\lceil n/7 \rceil) + T(\dots)$) dan buktikan bahwa grup 7 juga menghasilkan kompleksitas linear $O(n)$.
 2. Jelaskan mengapa pada praktik industri, Quickselect dengan median-of-three + fallback BFPRT (Introselect) lebih disukai dibanding menjalankan BFPRT murni sejak awal.
 
 ---
+
+## Ringkasan
+
+- Quickselect memiliki waktu linear yang diharapkan dengan pivot acak, sedangkan BFPRT menjamin worst-case linear.
+- Pengelompokan lima elemen memastikan bagian yang dibuang berukuran konstan terhadap $n$, menghasilkan rekurensi dengan jumlah fraksi kurang dari satu.
+- Introselect menggabungkan kecepatan praktis Quickselect dengan fallback deterministik saat partisi berulang kali buruk.
 
 ← [10 · Decision tree lower bound & linear-time sorting](../10-lower-bound-dan-linear-time-sorting/README.md) · [Bagian II](../README.md) · [Silabus](../../../SILABUS.md) · [12 · External sorting, K-way merge & replacement selection](../12-external-sorting-dan-k-way-merge/README.md) →

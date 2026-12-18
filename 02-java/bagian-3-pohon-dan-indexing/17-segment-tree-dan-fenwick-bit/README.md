@@ -1,6 +1,6 @@
 # Modul 17 · Segment Tree (lazy propagation) & Fenwick Tree (BIT)
 
-> **Track:** Java (Java 25 / Maven) · **Bagian III:** Pohon seimbang & indexing · **Estimasi:** ±4 jam
+> **Track:** Java (Java 25 / Maven) · **Bagian III:** Pohon seimbang & indexing · **Estimasi:** ±4 jam · **Prasyarat:** M04 · Struktur linear; F04 · Rekurensi dan pohon.
 
 **Segment Tree** dengan Lazy Propagation dan **Fenwick Tree (BIT)** memungkinkan pembaruan serta query rentang berjalan serentak dalam $O(\log n)$, tanpa perlu membangun ulang seluruh prefix sum setiap kali data berubah.
 
@@ -54,6 +54,14 @@ Set-Location kode
 
 1. Buktikan bahwa setiap level Segment Tree mengunjungi paling banyak $4$ node partial-overlap per query.
 2. Tambahkan dukungan `rangeAssign(left, right, val)` pada `LazySegmentTree`.
+
+## Ringkasan
+
+- Segment Tree menggabungkan agregat anak untuk query dan update rentang dalam $O(\log n)$.
+- Lazy tags menunda pembaruan homogen tanpa mengunjungi seluruh daun.
+- Fenwick Tree memakai `i & -i` untuk prefix sum ringkas, tetapi tidak menggantikan Segment Tree untuk agregat umum.
+
+**Solusi latihan:** [Lihat pembahasan](solusi/README.md).
 
 ---
 

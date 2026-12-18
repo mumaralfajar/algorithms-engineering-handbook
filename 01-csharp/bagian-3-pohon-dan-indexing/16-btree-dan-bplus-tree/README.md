@@ -66,8 +66,17 @@ dotnet test -c Release
 
 ## Latihan
 
+[Pembahasan dan solusi bekerja](solusi/README.md).
+
 1. Hitung tinggi maksimal B+Tree dengan ukuran halaman 4 KB, kunci 8 byte, dan pointer anak 8 byte untuk $10^8$ entri.
 2. Tambahkan mekanisme *prefix compression* sederhana pada kunci string di leaf node B+Tree untuk memperbesar kapasitas per halaman.
+
+## Ringkasan
+
+- B-Tree dan B+Tree menjaga tinggi logaritmik dengan menyeimbangkan node ber-fanout tinggi; kapasitas halaman menentukan fanout efektif.
+- Split saat overflow dan borrow/merge saat underflow mempertahankan batas okupansi dan urutan kunci.
+- B+Tree menaruh record pada leaf yang terhubung, sehingga pencarian rentang berjalan berurutan setelah pencarian awal.
+- Dengan fanout $f$, tinggi dan jumlah I/O pencarian adalah $O(\log_f n)$.
 
 ---
 

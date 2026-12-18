@@ -62,8 +62,17 @@ dotnet test -c Release
 
 ## Latihan
 
+[Pembahasan dan solusi bekerja](solusi/README.md).
+
 1. Buktikan bahwa `EditDistance` memiliki optimal substructure dengan argumen cut-and-paste.
 2. Ubah `Knapsack01WithItems` agar memakai satu array 1D berukuran `capacity + 1` untuk menghitung nilai optimal (jelaskan mengapa loop kapasitas harus berjalan mundur).
+
+## Ringkasan
+
+- DP memecah masalah menjadi submasalah yang berulang pada DAG dependensi; memoization mengikuti kebutuhan, tabulation mengikuti urutan topologis.
+- Edit distance memilih minimum dari substitusi, penghapusan, dan penyisipan setelah menentukan kesesuaian karakter terakhir.
+- Knapsack 0/1 memerlukan tiap item dipakai paling banyak sekali; iterasi kapasitas menurun mencegah membaca nilai yang baru ditulis pada item yang sama.
+- Rekonstruksi solusi memerlukan keputusan predecessor, dengan biaya waktu umumnya sama dengan pengisian tabel.
 
 ---
 

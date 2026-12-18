@@ -65,8 +65,17 @@ dotnet test -c Release
 
 ## Latihan
 
+[Pembahasan dan solusi bekerja](solusi/README.md).
+
 1. Buktikan bahwa urutan operasi `Insert` diikuti `Remove` yang berulang dengan Hibbard deletion asimetris (selalu memilih successor) dapat membuat tinggi pohon rata-rata condong ke $\Theta(\sqrt{n})$.
 2. Tambahkan metode `RangeCount(TKey low, TKey high)` dalam $O(h)$ memanfaatkan `Rank` tanpa melakukan traversal seluruh rentang.
+
+## Ringkasan
+
+- Invariant BST membuat pencarian, penyisipan, dan penghapusan berjalan dalam $O(h)$; tanpa penyeimbangan, tinggi $h$ dapat mencapai $n$.
+- Hibbard deletion mengganti node dua-anak dengan successor (atau predecessor), lalu menghapus salinan pengganti dari subtree asal.
+- Simpan `SubtreeSize` dan perbarui sepanjang jalur mutasi untuk mendukung `Select` dan `Rank` dalam $O(h)$.
+- `Rank` mengubah pertanyaan rentang menjadi selisih jumlah elemen sebelum batas atas dan bawah, tetap dalam $O(h)$.
 
 ---
 

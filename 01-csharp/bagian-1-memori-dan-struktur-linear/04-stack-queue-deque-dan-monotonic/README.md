@@ -58,6 +58,8 @@ Project mandiri tersedia di [kode/LinearDequeLab.slnx](kode/LinearDequeLab.slnx)
 
 ## Latihan
 
+[Pembahasan dan solusi bekerja](solusi/README.md).
+
 1. **Teori:** Buktikan dengan Aggregate Method bahwa `LargestRectangleInHistogram` berjalan dalam $O(n)$ meskipun di dalamnya ada nested `while` loop.
 2. **Implementasi:** Gunakan Monotonic Stack untuk menyelesaikan masalah Daily Temperatures (berapa hari menunggu sampai suhu lebih hangat) dalam $O(n)$ waktu.
 3. **Verifikasi:** Jalankan `dotnet test -c Release` di folder `kode/` dan cek seluruh differential oracle test lulus.

@@ -62,6 +62,8 @@ Project mandiri tersedia di [kode/OrderStatsLab.slnx](kode/OrderStatsLab.slnx):
 
 ## Latihan
 
+[Pembahasan dan solusi bekerja](solusi/README.md).
+
 1. **Teori:** Buktikan dengan Substitution Method bahwa $T(n) \le c n$ berlaku untuk rekurensi BFPRT ($n \ge 140$).
 2. **Implementasi:** Ubah `QuickSelect` agar mengembalikan nilai ke-$k$ pada stream berukuran besar dengan mempertahankan sebuah Max-Heap berukuran $k$ ($O(n \log k)$ waktu, $O(k)$ ruang).
 3. **Verifikasi:** Jalankan `dotnet test -c Release` di folder `kode/`.

@@ -78,6 +78,8 @@ Project mandiri tersedia di [kode/LinkedSkipLab.slnx](kode/LinkedSkipLab.slnx):
 
 ## Latihan
 
+[Pembahasan dan solusi bekerja](solusi/README.md).
+
 1. **Teori:** Berapa ekspektasi jumlah total pointer (`Forward` slots) pada Skip List dengan $n$ elemen untuk parameter promosi $p = 1/4$ vs $p = 1/2$?
 2. **Implementasi:** Tambahkan method `CountLessThan(TKey key)` pada `SkipList` dengan menambahkan metadata `Span` (lebar lompatan) pada tiap pointer `Forward[i]` sehingga berjalan dalam $O(\log n)$ ekspektasi.
 3. **Verifikasi:** Jalankan `dotnet test -c Release` di folder `kode/` dan amati hasil uji langkah pencarian rata-rata pada $n = 4096$.

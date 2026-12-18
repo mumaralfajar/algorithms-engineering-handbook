@@ -1,6 +1,6 @@
 # Modul 24 · Meet-in-the-Middle & optimasi Divide-and-Conquer DP
 
-> **Track:** Java (Java 25 / Maven) · **Bagian IV:** Paradigma perancangan algoritma · **Estimasi:** ±3 jam
+> **Track:** Java (Java 25 / Maven) · **Bagian IV:** Paradigma perancangan algoritma · **Estimasi:** ±3 jam · **Prasyarat:** M19 · DP; M23 · Pencarian pada predikat monoton.
 
 **Meet-in-the-Middle** memangkas kompleksitas himpunan bagian $O(2^n)$ menjadi $O(n \cdot 2^{n/2})$, sedangkan **Convex Hull Trick** (memakai `BigInteger` bebas overflow) dan **Divide-and-Conquer DP Optimization** memangkas transisi DP kuadratik $O(k n^2)$ menjadi $O(k n \log n)$.
 
@@ -51,6 +51,14 @@ Set-Location kode
 
 1. Buktikan bahwa fungsi biaya kuadrat memenuhi Quadrangle Inequality.
 2. Tambahkan Li Chao Tree pada `DpOptimizations` untuk gradien tidak monoton.
+
+## Ringkasan
+
+- Meet-in-the-Middle membagi himpunan menjadi dua dan mencocokkan subset sums yang telah diurutkan.
+- Convex Hull Trick mempercepat transisi linear dengan query garis, dengan syarat urutan slope/query sesuai struktur yang dipakai.
+- Divide-and-Conquer DP memerlukan monotonisitas titik potong optimum; verifikasi prasyarat itu sebelum mengurangi ruang pencarian.
+
+**Solusi latihan:** [Lihat pembahasan](solusi/README.md).
 
 ---
 

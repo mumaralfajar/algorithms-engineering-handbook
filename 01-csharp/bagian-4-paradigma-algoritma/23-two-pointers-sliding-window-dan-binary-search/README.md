@@ -51,8 +51,17 @@ dotnet test -c Release
 
 ## Latihan
 
+[Pembahasan dan solusi bekerja](solusi/README.md).
+
 1. Buktikan bahwa jika `nums` mengandung elemen negatif, `LongestSubarraySumAtMost` bisa melewatkan sub-array valid saat `left` digeser terlalu jauh.
 2. Terapkan Binary Search on Answer untuk membagi array menjadi $K$ sub-array dengan jumlah maksimum sekecil mungkin.
+
+## Ringkasan
+
+- Sliding window linear bergantung pada monotonisitas: memperluas dan menyusutkan jendela harus mengubah constraint dalam arah yang dapat diprediksi.
+- Elemen negatif merusak monotonisitas jumlah, sehingga two pointers biasa tidak menyelesaikan longest subarray sum-at-most secara umum.
+- Binary search on answer memerlukan predicate feasible yang monoton, batas jawaban benar, dan pengecekan feasibility yang tepat.
+- Untuk membagi array nonnegatif menjadi paling banyak $K$ segmen, greedy scan menguji apakah batas maksimum kandidat cukup.
 
 ---
 

@@ -65,9 +65,17 @@ pnpm test
 
 ## Latihan
 
+> Pembahasan lengkap: [solusi latihan](solusi/README.md).
+
 1. Hitung berapa banyak pass merge yang diperlukan untuk mengurutkan $100\text{ GB}$ data dengan RAM $1\text{ GB}$ jika fan-in $K = 32$.
 2. Modifikasi `externalSortFile` agar melakukan merge bertahap jika jumlah chunk awal melebihi `maxOpenFiles` (misalnya 32).
 
 ---
+
+## Ringkasan
+
+- External sorting membatasi memori pada buffer RAM dan meminimalkan jumlah transfer blok disk.
+- Setelah run awal terbentuk, merge dengan fan-in $K$ memerlukan sekitar $\lceil\log_K R\rceil$ pass untuk $R$ run.
+- Batas file terbuka, buffer per run, dan stabilitas comparator harus diperhitungkan dalam implementasi bertahap.
 
 ← [11 · Order statistics: Quickselect & Median-of-Medians](../11-order-statistics-dan-median-of-medians/README.md) · [Bagian II](../README.md) · [Silabus](../../../SILABUS.md) · [13 · Binary Search Tree & Order-Statistic Tree](../../bagian-3-pohon-dan-indexing/13-bst-dan-order-statistic-tree/README.md) →

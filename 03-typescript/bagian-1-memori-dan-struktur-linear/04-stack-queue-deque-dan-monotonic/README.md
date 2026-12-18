@@ -74,9 +74,17 @@ pnpm test
 
 ## Latihan
 
+> Pembahasan lengkap: [solusi latihan](solusi/README.md).
+
 1. Buktikan bahwa pada `largestRectangleInHistogram`, ketika batang di indeks $j$ di-pop oleh batang $i$, tidak ada batang di antara `leftBound` dan $i$ yang lebih pendek daripada `heights[j]`.
 2. Tambahkan dukungan quarter-shrinking pada `CircularDeque<T>` dengan tetap menjaga kapasitas sebagai pangkat dua minimal `4`.
 
 ---
+
+## Ringkasan
+
+- Ring buffer menyediakan operasi queue/deque ujung-ke-ujung tanpa biaya pergeseran elemen seperti `Array.shift()`.
+- Monotonic stack/deque mempertahankan kandidat yang masih mungkin menjadi jawaban dan membuang setiap elemen paling banyak sekali.
+- Karena setiap elemen masuk dan keluar paling banyak sekali, pemindaian histogram maupun jendela berjalan dalam $\Theta(n)$.
 
 ← [03 · Linked list & probabilistic skip list](../03-linked-list-dan-skip-list/README.md) · [Bagian I](../README.md) · [Silabus](../../../SILABUS.md) · [05 · Hash table: chaining, open addressing & universal hashing](../05-hash-table-dan-universal-hashing/README.md) →

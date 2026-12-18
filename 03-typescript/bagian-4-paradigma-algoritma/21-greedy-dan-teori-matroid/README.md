@@ -70,4 +70,11 @@ pnpm test
 
 ---
 
+## Latihan
+
+> Pembahasan lengkap: [solusi latihan](solusi/README.md).
+
+1. Untuk interval `[1,4]`, `[3,5]`, `[0,6]`, `[5,7]`, dan `[8,9]`, jalankan aturan earliest-finish-time dan buktikan dengan exchange argument bahwa pilihan pertama dapat menggantikan interval pertama dalam solusi optimal.
+2. Dengan koin `{1, 3, 4}` dan target `6`, bandingkan hasil greedy dengan solusi minimum. Nyatakan mengapa memilih denominasi terbesar yang muat tidak memiliki exchange argument yang mempertahankan solusi minimum untuk sistem koin ini.
+
 ← [20 · DP lanjutan: interval, tree, bitmask & digit DP](../20-dynamic-programming-lanjutan/README.md) · [Bagian IV](../README.md) · [Silabus](../../../SILABUS.md) · [22 · Backtracking, pruning & branch-and-bound](../22-backtracking-dan-branch-and-bound/README.md) →

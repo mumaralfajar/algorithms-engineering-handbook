@@ -1,6 +1,6 @@
 # Modul 15 · Red-Black Tree & pembuktian invariant formal
 
-> **Track:** Java (Java 25 / Maven) · **Bagian III:** Pohon seimbang & indexing · **Estimasi:** ±5 jam
+> **Track:** Java (Java 25 / Maven) · **Bagian III:** Pohon seimbang & indexing · **Estimasi:** ±5 jam · **Prasyarat:** M13 · BST; M14 · Rotasi AVL.
 
 **Red-Black Tree** melonggarkan syarat keseimbangan AVL menggunakan pewarnaan Merah/Hitam sehingga tinggi terpanjang paling banyak dua kali tinggi terpendek, namun setiap mutasi hanya membutuhkan paling banyak $2$–$3$ rotasi. Di pustaka standar Java, `java.util.TreeMap` dan `java.util.TreeSet` dibangun langsung di atas Red-Black Tree.
 
@@ -70,6 +70,14 @@ Set-Location kode
 
 1. Buktikan dengan induksi bahwa jumlah node internal di subpohon berakar $x$ minimal $2^{\text{bh}(x)} - 1$.
 2. Tambahkan metode `floorKey(K key)` dan `ceilingKey(K key)` pada `RedBlackTree` dalam $O(\log n)$.
+
+## Ringkasan
+
+- Lima properti warna membatasi tinggi Red-Black Tree menjadi $O(\log n)$.
+- Insert/delete fixup mempertahankan invariant melalui recoloring dan rotasi terbatas.
+- Sentinel `nil` menyederhanakan logika anak kosong, sementara pustaka Java memakai representasi internalnya sendiri.
+
+**Solusi latihan:** [Lihat pembahasan](solusi/README.md).
 
 ---
 

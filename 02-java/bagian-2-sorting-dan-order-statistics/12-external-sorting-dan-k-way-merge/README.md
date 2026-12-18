@@ -61,6 +61,8 @@ Project Maven mandiri tersedia di [kode/pom.xml](kode/pom.xml):
 
 ## Ringkasan
 
+**Solusi latihan:** [Lihat pembahasan](solusi/README.md).
+
 - External Merge Sort menukar akses acak dengan streaming sekuensial berbuffer di Java NIO.
 - K-Way Merge menggunakan Min-Heap berukuran $K$ mencapai $O(N \log K)$ waktu dan $O(K)$ memori.
 - Selalu tutup seluruh stream reader di blok `finally` dan hapus direktori temporer setelah merge selesai.

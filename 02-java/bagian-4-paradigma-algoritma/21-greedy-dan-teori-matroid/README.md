@@ -1,6 +1,6 @@
 # Modul 21 · Greedy algorithms & pengantar teori matroid
 
-> **Track:** Java (Java 25 / Maven) · **Bagian IV:** Paradigma perancangan algoritma · **Estimasi:** ±4 jam
+> **Track:** Java (Java 25 / Maven) · **Bagian IV:** Paradigma perancangan algoritma · **Estimasi:** ±4 jam · **Prasyarat:** M10 · Pengurutan; M19 · Optimasi dan pembuktian.
 
 Algoritma **Greedy** memilih langkah terbaik lokal di setiap tahap. Modul ini membuktikan kapan pilihan Greedy bersifat optimal global melalui **Exchange Argument** serta kerangka aljabar **Matroid** (Hereditary & Exchange Property).
 
@@ -49,6 +49,14 @@ Set-Location kode
 
 1. Buktikan bahwa subset pekerjaan yang dapat selesai sebelum tenggat membentuk Matroid.
 2. Buat counterexample 3 item di mana Greedy gagal pada 0/1 Knapsack.
+
+## Ringkasan
+
+- Greedy memerlukan bukti bahwa pilihan lokal dapat diperluas menjadi solusi optimal.
+- Exchange argument membuktikan strategi interval, sedangkan aksioma matroid menjelaskan kelas masalah dengan greedy yang valid.
+- Kelayakan knapsack 0/1 bukan matroid sehingga urutan rasio nilai/berat tidak selalu optimal.
+
+**Solusi latihan:** [Lihat pembahasan](solusi/README.md).
 
 ---
 

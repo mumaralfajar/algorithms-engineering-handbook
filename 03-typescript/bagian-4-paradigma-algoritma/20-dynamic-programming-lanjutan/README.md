@@ -72,4 +72,11 @@ pnpm test
 
 ---
 
+## Latihan
+
+> Pembahasan lengkap: [solusi latihan](solusi/README.md).
+
+1. Pada Tree DP rerooting, sebuah pohon memiliki 5 simpul dan `subtreeSize[v] = 2`. Jika `distSum[u] = 8`, hitung `distSum[v]` saat akar berpindah dari `u` ke anak `v`, lalu jelaskan kontribusi simpul di dalam dan luar subtree.
+2. Untuk Held-Karp dengan `n = 4`, hitung jumlah entri `dp[mask][u]` pada tabel datar dan jumlah iterasi kandidat transisi dalam batas atas $O(n^2 2^n)$. Jelaskan mengapa kompleksitas ini membatasi ukuran `n`.
+
 ← [19 · Dynamic Programming: optimal substructure & memoization vs tabulation](../19-dynamic-programming-dasar/README.md) · [Bagian IV](../README.md) · [Silabus](../../../SILABUS.md) · [21 · Greedy algorithms & pengantar teori matroid](../21-greedy-dan-teori-matroid/README.md) →

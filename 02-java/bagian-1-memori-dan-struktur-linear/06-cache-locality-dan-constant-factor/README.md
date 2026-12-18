@@ -63,6 +63,8 @@ Project Maven mandiri tersedia di [kode/pom.xml](kode/pom.xml):
 
 ## Ringkasan
 
+**Solusi latihan:** [Lihat pembahasan](solusi/README.md).
+
 - Row-major traversal & tiled blocking memaksimalkan pemanfaatan cache line 64 byte.
 - Mengganti `Record[]` menjadi `SoA` (`double[]`, `int[]`) menghilangkan pointer chasing dan overhead object header JVM.
 - Reuse workspace array menghindarkan lonjakan alokasi Eden space pada hot loop.

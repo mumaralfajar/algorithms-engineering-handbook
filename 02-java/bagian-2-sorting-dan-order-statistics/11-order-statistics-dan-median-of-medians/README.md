@@ -60,6 +60,8 @@ Project Maven mandiri tersedia di [kode/pom.xml](kode/pom.xml):
 
 ## Ringkasan
 
+**Solusi latihan:** [Lihat pembahasan](solusi/README.md).
+
 - Quickselect menyelesaikan order statistics dalam ekspektasi $O(n)$ dengan constant factor sangat kecil.
 - BFPRT Median-of-Medians menjamin $O(n)$ worst-case deterministik melalui rasio grup-5 ($1/5 + 7/10 < 1$).
 - Partisi 3-way wajib dipakai untuk menghadapi banyak duplikat.

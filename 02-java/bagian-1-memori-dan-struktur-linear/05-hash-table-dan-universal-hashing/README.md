@@ -69,6 +69,8 @@ Project Maven mandiri tersedia di [kode/pom.xml](kode/pom.xml):
 
 ## Ringkasan
 
+**Solusi latihan:** [Lihat pembahasan](solusi/README.md).
+
 - Universal hashing memberi ekspektasi panjang rantai $O(1+\alpha)$ untuk himpunan key tetap yang independen dari fungsi hash acak; bukan jaminan worst-case/adaptif.
 - Robin Hood Hashing menekan variansi DIB dan menghapus entri lewat backward-shift tanpa tombstone.
 - Source OpenJDK 25 memakai treeification pada bucket padat (threshold detail implementasi); jangan menganggap ini sebagai jaminan API untuk melawan semua collision atau key adaptif.

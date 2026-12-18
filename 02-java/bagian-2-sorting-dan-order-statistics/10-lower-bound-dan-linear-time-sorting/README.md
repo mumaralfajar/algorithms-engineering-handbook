@@ -65,6 +65,8 @@ Project Maven mandiri tersedia di [kode/pom.xml](kode/pom.xml):
 
 ## Ringkasan
 
+**Solusi latihan:** [Lihat pembahasan](solusi/README.md).
+
 - Decision Tree membuktikan tidak ada comparison sort yang lebih cepat dari $\Omega(n \log n)$ di worst-case.
 - Counting Sort stabil memakai iterasi mundur untuk menjaga urutan relatif elemen sama.
 - LSD Radix Sort dengan XOR sign bit + `>>>` mengurutkan `int[]` dalam $\Theta(n)$ deterministik.

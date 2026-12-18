@@ -1,8 +1,15 @@
 # P02 · Rosetta Stone koleksi standar lintas C#, Java & TypeScript
 
-> **Bagian:** 04 · Perbandingan · **Estimasi:** ±3 jam
+> **Bagian:** 04 · Perbandingan · **Estimasi:** ±3 jam · **Prasyarat:** F03 tentang kompleksitas serta penggunaan array dan koleksi dasar pada C#, Java, dan TypeScript.
 
 Ketika menerjemahkan algoritma antar bahasa, perbedaan utama tidak hanya terletak pada sintaks, melainkan pada **kompleksitas tersembunyi** dan **ketersediaan struktur data** di standard library masing-masing runtime.
+
+## Tujuan pembelajaran
+
+Setelah menyelesaikan modul ini, Anda mampu:
+1. Memetakan kebutuhan operasi abstrak ke koleksi standar pada C#, Java, dan TypeScript.
+2. Memilih struktur antrean, peta, dan urutan berdasarkan biaya operasi yang dominan.
+3. Mengidentifikasi perbedaan kontrak seperti stabilitas sort dan kompleksitas penghapusan elemen pertama.
 
 ---
 
@@ -27,6 +34,34 @@ Ketika menerjemahkan algoritma antar bahasa, perbedaan utama tidak hanya terleta
   - Java `Arrays.sort(int[])`: **Dual-Pivot Quicksort** (tidak stabil, in-place); `Arrays.sort(T[])` / `List.sort`: **TimSort** (stabil, $O(n)$ untuk data hampir terurut).
   - JS/V8 `Array.prototype.sort`: **TimSort** (stabil sejak ES2019). **Perhatian:** tanpa fungsi pembanding `(a, b) => a - b`, angka diurutkan sebagai string leksikografis (`[10, 2]` tetap `[10, 2]`)!
 
+## Analisis dan pembuktian
+
+Pada dynamic array dengan kapasitas berlipat dua, append memiliki biaya amortized $O(1)$; penyisipan di indeks tengah tetap $O(n)$ karena suffix harus digeser. Pada Java `ArrayDeque` dan C# `Queue<T>`, FIFO menggunakan operasi ujung berbiaya amortized $O(1)$; pada TypeScript, `shift()` memindahkan indeks/elemen sehingga total menguras $n$ elemen dapat menjadi $O(n^2)$. Ring buffer mengganti operasi itu dengan pembaruan indeks modulo kapasitas, yakni $O(1)$ per operasi.
+
+## Implementasi: operasi yang setara
+
+Menambahkan lalu menghapus satu item dari antrean FIFO:
+
+```csharp
+var q = new Queue<int>();
+q.Enqueue(7);
+int first = q.Dequeue();
+```
+
+```java
+Deque<Integer> q = new ArrayDeque<>();
+q.addLast(7);
+int first = q.removeFirst();
+```
+
+```typescript
+const q = [7];
+let head = 0;
+const first = q[head++];
+```
+
+Contoh TypeScript memakai head index agar dequeue tidak memanggil `shift()`. Untuk penggunaan panjang, ring buffer juga harus mengosongkan slot yang sudah dikonsumsi agar referensi tak tertahan. Operasi `enqueue`/`dequeue` di ketiganya bekerja amortized atau worst-case $O(1)$ sesuai implementasi struktur.
+
 ```mermaid
 flowchart TD
     Q1{"Apakah butuh Priority Queue / Ordered BST di TypeScript?"} -->|Ya| R1["Wajib implementasi Binary Heap / RB-Tree kustom"]
@@ -40,6 +75,19 @@ flowchart TD
 
 > [!WARNING]
 > **Jebakan:** `SortedList<K, V>` di C# **bukan** balanced BST — struktur internalnya adalah dua array terurut dengan penyisipan $O(n)$! Untuk penyisipan dan penghapusan $O(\log n)$, gunakan `SortedDictionary<K, V>` atau `SortedSet<T>`.
+
+## Latihan
+
+1. Anda perlu menjalankan BFS pada graf dengan 1 juta vertex. Pilih koleksi antrean pada tiap bahasa dan jelaskan batas biaya dequeue.
+2. Untuk 100.000 angka, jelaskan hasil pengurutan TypeScript bila comparator numerik tidak diberikan, lalu tulis comparator yang benar.
+
+Jawaban, kompleksitas, serta alasan pilihan struktur: [solusi P02](solusi/solusi.md).
+
+## Ringkasan
+
+- Pilih koleksi berdasarkan operasi dominan dan kompleksitas kontraknya.
+- Antrean FIFO jangan diterjemahkan menjadi `Array.shift()` pada hot path TypeScript.
+- Sort, ordered map, dan priority queue memiliki perilaku yang berbeda antar runtime.
 
 ---
 

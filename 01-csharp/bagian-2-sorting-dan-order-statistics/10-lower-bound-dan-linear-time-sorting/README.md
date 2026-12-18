@@ -57,6 +57,8 @@ Project mandiri tersedia di [kode/LinearSortLab.slnx](kode/LinearSortLab.slnx):
 
 ## Latihan
 
+[Pembahasan dan solusi bekerja](solusi/README.md).
+
 1. **Teori:** Berapa tinggi minimum Decision Tree untuk mengurutkan $n = 5$ elemen (berdasarkan $\lceil \log_2(5!) \rceil$)?
 2. **Implementasi:** Perluas `RadixSortInt32` untuk mendukung `double` IEEE 754 (petunjuk: untuk bilangan negatif, balik seluruh bit `~bits`; untuk positif, balik sign bit saja).
 3. **Verifikasi:** Jalankan `dotnet test -c Release` di folder `kode/`.

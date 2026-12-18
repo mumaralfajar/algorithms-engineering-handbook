@@ -74,6 +74,10 @@ $$
 
 Hasil $\log_2(n!) = \Theta(n \log n)$ inilah yang menjadi kunci pembuktian lower bound $\Omega(n \log n)$ bagi semua algoritma sorting berbasis perbandingan pada Modul M10.
 
+## Implementasi: uji batas dengan aljabar
+
+Untuk $n \ge 1$, berlaku $3n^2 \le 3n^2+10n+5 \le 18n^2$, sebab $10n \le 10n^2$ dan $5 \le 5n^2$. Jadi definisi memberi konstanta $c_1=3$, $c_2=18$, dan $n_0=1$, sehingga fungsi berada di $\Theta(n^2)$. Argumen ini adalah cara memverifikasi klaim analisis: isolasi suku dominan, pilih konstanta eksplisit, lalu periksa domain awal. Saat mengestimasi ukuran input, bandingkan batas kuantitatif itu dengan waktu/ruang yang tersedia, bukan sekadar label Big-O.
+
 > [!IMPORTANT]
 > **Di dunia nyata:** Memilih algoritma bukan sekadar membandingkan notasi $O$. Untuk $n = 16$, Insertion Sort ($O(n^2)$ dengan constant factor sangat kecil) hampir selalu lebih cepat daripada Merge Sort ($O(n \log n)$)—karena itulah Timsort dan Introsort menggabungkan keduanya.
 
@@ -87,6 +91,8 @@ Hasil $\log_2(n!) = \Theta(n \log n)$ inilah yang menjadi kunci pembuktian lower
 1. Buktikan langsung dari definisi kuantor ($c, n_0$) bahwa $3n^2 + 10n + 5 \in \Theta(n^2)$.
 2. Bandingkan laju pertumbuhan $n^{\log_2 n}$ vs $2^{\sqrt{\log_2 n}}$ dan $(\log n)^{\log n}$ vs $n / \log n$ saat $n \to \infty$.
 3. Buktikan bahwa $\sum_{k=1}^n \log_2 k = \Theta(n \log n)$ tanpa memakai Stirling (gunakan batas bawah $n/2$ suku terakhir dan batas atas $n \log_2 n$).
+
+Pembuktian dan perhitungan limit untuk seluruh soal: [solusi F03](solusi/solusi.md).
 
 ---
 

@@ -68,6 +68,8 @@ Project mandiri tersedia di [kode/CacheLocalityLab.slnx](kode/CacheLocalityLab.s
 
 ## Latihan
 
+[Pembahasan dan solusi bekerja](solusi/README.md).
+
 1. **Teori:** Berapa rasio pemanfaatan cache line (persentase byte yang benar-benar dibaca) pada `SumActiveX_AoS` jika hanya `Active` (4 byte) dan `X` (8 byte) yang dipakai dari struct `ParticleAoS` berukuran 40 byte?
 2. **Implementasi:** Modifikasi `BlockedTranspose` menjadi versi rekursif **cache-oblivious** (membelah matriks menjadi 4 kuadran hingga ukuran $\le 16$) dan uji kebenarannya untuk `n = 97`.
 3. **Verifikasi:** Jalankan `dotnet test -c Release` di folder `kode/`.

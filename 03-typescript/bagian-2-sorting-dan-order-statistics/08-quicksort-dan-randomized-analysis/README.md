@@ -83,6 +83,8 @@ pnpm test
 
 ## Latihan
 
+> Pembahasan lengkap: [solusi latihan](solusi/README.md).
+
 1. Buktikan bahwa pada `quickSort3Way`, jika terdapat hanya $k$ nilai unik di antara $n$ elemen, maka total waktu eksekusinya dibatasi $O(n \log k)$.
 2. Ubah `introSort` agar memakai `quickSort3Way` sebagai skema partisi utamanya dan ukur pengurangan jumlah perbandingan pada array dengan $90\%$ nilai duplikat.
 

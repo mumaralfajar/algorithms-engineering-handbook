@@ -1,6 +1,6 @@
 # Modul 18 · Trie, compressed radix tree & Patricia trie
 
-> **Track:** Java (Java 25 / Maven) · **Bagian III:** Pohon seimbang & indexing · **Estimasi:** ±3 jam
+> **Track:** Java (Java 25 / Maven) · **Bagian III:** Pohon seimbang & indexing · **Estimasi:** ±3 jam · **Prasyarat:** M03 · Node dan pointer; M13 · BST.
 
 **Trie** mengindeks string karakter demi karakter sehingga lookup dan pencarian prefix berjalan dalam $O(L)$ terhadap panjang kunci $L$. **Compressed Radix Tree (Patricia Trie)** memampatkan rantai node non-terminal beranak tunggal menjadi satu edge string utuh untuk menghemat memori dan kedalaman traversal.
 
@@ -50,6 +50,18 @@ Set-Location kode
 
 1. Bandingkan jumlah objek `Node` yang dialokasikan antara `StandardTrie` dan `RadixTree` untuk $1.000$ path REST API.
 2. Tambahkan metode `longestPrefixMatch(String query)` pada `RadixTree`.
+
+## Analisis kompleksitas dan invariant
+
+Setiap karakter yang dikonsumsi dari input memajukan traversal; pemecahan edge hanya terjadi pada satu posisi common-prefix dan mempertahankan bahwa gabungan label di setiap jalur tetap sama dengan kunci yang disimpan. Maka `put`, `get`, dan `remove` memerlukan $O(L)$ waktu untuk kunci sepanjang $L$ (ditambah biaya pencarian anak; $O(1)$ untuk alfabet terbatas atau struktur anak yang menyediakan lookup konstan). Pemindaian semua hasil prefix memerlukan $O(P + R)$, dengan $P$ panjang prefix dan $R$ jumlah karakter yang dikeluarkan.
+
+## Ringkasan
+
+- Trie standar memproses kunci per karakter; Radix Tree menggabungkan jalur unary menjadi edge berlabel.
+- Split dan merge edge harus mempertahankan seluruh string dari akar ke terminal.
+- Pemadatan mengurangi node perantara, sementara biaya lookup tetap bergantung pada panjang kunci.
+
+**Solusi latihan:** [Lihat pembahasan](solusi/README.md).
 
 ---
 

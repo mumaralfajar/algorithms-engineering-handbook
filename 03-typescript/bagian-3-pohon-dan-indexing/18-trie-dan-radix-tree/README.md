@@ -51,9 +51,21 @@ pnpm test
 
 ## Latihan
 
-1. Hitung penghematan jumlah node antara `StandardTrie` dan `RadixTree` pada 1.000 URL atau istilah dengan prefix panjang yang sama.
+> Pembahasan lengkap: [solusi latihan](solusi/README.md).
+
+1. Hitung penghematan node bila 1.000 istilah berbagi prefix 20 karakter yang langsung bercabang pada karakter berikutnya; abaikan node root dan node suffix yang berbeda.
 2. Tambahkan pembobotan frekuensi pada `RadixTree` untuk mengembalikan Top-$K$ saran autocomplete terpopuler.
 
 ---
+
+## Analisis jumlah node dan kompleksitas
+
+Pencarian Trie standar membutuhkan $O(L)$ langkah untuk kunci sepanjang $L$, tetapi satu node per karakter dapat boros pada rantai prefix yang hanya memiliki satu anak. Radix Tree menggabungkan rantai unary menjadi label edge; pencarian tetap $O(L)$ dalam jumlah karakter yang dibandingkan, sementara jumlah node internal turun. Pada autocomplete Top-$K$, metadata batas skor per subtree memungkinkan best-first search berhenti setelah $K$ hasil teratas terbukti; kompleksitas heap bergantung pada jumlah node $V$ yang diekspansi, yaitu $O(V \log V)$.
+
+## Ringkasan
+
+- Trie memberi pencarian prefix sebanding panjang kunci; Radix Tree mengompresi path unary tanpa mengubah himpunan kunci.
+- Pemecahan edge saat insert dan penggabungan edge setelah delete harus menjaga label edge tidak kosong dan terminal key tetap tepat.
+- Top-$K$ autocomplete memerlukan metadata frekuensi atau batas skor per subtree untuk memangkas kandidat dengan aman.
 
 ← [17 · Segment Tree (lazy propagation) & Fenwick Tree (BIT)](../17-segment-tree-dan-fenwick-bit/README.md) · [Bagian III](../README.md) · [Silabus](../../../SILABUS.md) · [19 · Dynamic Programming: optimal substructure & memoization vs tabulation](../../bagian-4-paradigma-algoritma/19-dynamic-programming-dasar/README.md) →

@@ -55,6 +55,8 @@ Project Maven mandiri tersedia di [kode/pom.xml](kode/pom.xml):
 
 ## Ringkasan
 
+**Solusi latihan:** [Lihat pembahasan](solusi/README.md).
+
 - Circular ring buffer pangkat dua memberi $O(1)$ amortized di kedua ujung dengan cache locality kontigu.
 - Monotonic Stack & Deque menyelesaikan Next Greater Element, Sliding Window Maximum, dan Largest Rectangle dalam $O(n)$ waktu.
 - `ArrayDeque` adalah pilihan default untuk Stack dan Queue di Java 25.

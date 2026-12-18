@@ -73,6 +73,8 @@ Project mandiri tersedia di [kode/HashTableLab.slnx](kode/HashTableLab.slnx):
 
 ## Latihan
 
+[Pembahasan dan solusi bekerja](solusi/README.md).
+
 1. **Teori:** Buktikan bahwa untuk setiap pasangan $x \neq y \in \{0, \dots, p-1\}$, terdapat tepat satu pasangan $(a, b)$ yang memetakan keduanya ke residu $(r, s) \pmod p$ dengan $r \neq s$, dan hitung $\Pr\{h_{a,b}(x) = h_{a,b}(y)\}$.
 2. **Implementasi:** Tambahkan auto-shrinking (quarter-shrinking) pada `RobinHoodHashTable` saat `Count <= Capacity / 4` dan uji tidak merusak invariant.
 3. **Verifikasi:** Jalankan `dotnet test -c Release` di folder `kode/` dan amati nilai `MaxProbeDistance()` pada $n = 6.000$.

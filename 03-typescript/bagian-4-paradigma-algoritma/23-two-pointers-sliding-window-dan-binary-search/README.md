@@ -75,4 +75,11 @@ pnpm test
 
 ---
 
+## Latihan
+
+> Pembahasan lengkap: [solusi latihan](solusi/README.md).
+
+1. Untuk bobot paket `[3, 2, 2, 4, 1]` dan batas 3 hari, tentukan kapasitas kapal minimum. Tulis predikat `isFeasible(C)` dan tunjukkan mengapa predikat tersebut monoton.
+2. Untuk array `[2, -1, 2]`, target jumlah paling banyak 2, tunjukkan mengapa aturan sliding window berbasis jumlah nonnegatif tidak berlaku, dan sebutkan struktur alternatif yang sesuai.
+
 ← [22 · Backtracking, pruning & branch-and-bound](../22-backtracking-dan-branch-and-bound/README.md) · [Bagian IV](../README.md) · [Silabus](../../../SILABUS.md) · [24 · Meet-in-the-Middle & optimasi Divide-and-Conquer DP](../24-meet-in-the-middle-dan-dp-optimization/README.md) →

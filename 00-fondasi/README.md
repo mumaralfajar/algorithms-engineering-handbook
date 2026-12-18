@@ -7,13 +7,13 @@ Fondasi formal gaya CLRS sebelum memasuki implementasi struktur data dan algorit
 
 | # | Modul | Estimasi | Status |
 |---|---|---|---|
-| F01 | [Logika proposisional, induksi matematis & teknik pembuktian](F01-logika-induksi-dan-teknik-pembuktian/README.md) | 3 jam | Draft |
-| F02 | [Loop invariant & pembuktian kebenaran algoritma](F02-loop-invariant-dan-kebenaran-algoritma/README.md) | 3 jam | Draft |
-| F03 | [Notasi asimtotik (O, Omega, Theta, o, omega) & pertumbuhan fungsi](F03-notasi-asimtotik-dan-pertumbuhan-fungsi/README.md) | 3 jam | Draft |
-| F04 | [Relasi rekurensi, pohon rekursi, Master Theorem & Akra-Bazzi](F04-rekurensi-dan-master-theorem/README.md) | 4 jam | Draft |
-| F05 | [Probabilitas diskrit, variabel acak & analisis algoritma acak](F05-probabilitas-diskrit-dan-algoritma-acak/README.md) | 3 jam | Draft |
-| F06 | [Amortized analysis (Aggregate, Accounting & Potential Method)](F06-amortized-analysis/README.md) | 4 jam | Draft |
-| F07 | [Model komputasi RAM, hierarki memori & algoritma cache-oblivious](F07-model-ram-dan-hierarki-memori/README.md) | 3 jam | Draft |
-| F08 | [Metodologi pengujian invariant & benchmark kompleksitas empiris](F08-pengujian-invariant-dan-benchmark-empiris/README.md) | 3 jam | Draft |
+| F01 | [Logika proposisional, induksi matematis & teknik pembuktian](F01-logika-induksi-dan-teknik-pembuktian/README.md) | 3 jam | Selesai |
+| F02 | [Loop invariant & pembuktian kebenaran algoritma](F02-loop-invariant-dan-kebenaran-algoritma/README.md) | 3 jam | Selesai |
+| F03 | [Notasi asimtotik (O, Omega, Theta, o, omega) & pertumbuhan fungsi](F03-notasi-asimtotik-dan-pertumbuhan-fungsi/README.md) | 3 jam | Selesai |
+| F04 | [Relasi rekurensi, pohon rekursi, Master Theorem & Akra-Bazzi](F04-rekurensi-dan-master-theorem/README.md) | 4 jam | Selesai |
+| F05 | [Probabilitas diskrit, variabel acak & analisis algoritma acak](F05-probabilitas-diskrit-dan-algoritma-acak/README.md) | 3 jam | Selesai |
+| F06 | [Amortized analysis (Aggregate, Accounting & Potential Method)](F06-amortized-analysis/README.md) | 4 jam | Selesai |
+| F07 | [Model komputasi RAM, hierarki memori & algoritma cache-oblivious](F07-model-ram-dan-hierarki-memori/README.md) | 3 jam | Selesai |
+| F08 | [Metodologi pengujian invariant & benchmark kompleksitas empiris](F08-pengujian-invariant-dan-benchmark-empiris/README.md) | 3 jam | Selesai |
 
 ← [Silabus](../SILABUS.md) · [README](../README.md)

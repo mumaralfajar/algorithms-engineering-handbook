@@ -67,6 +67,8 @@ Project mandiri tersedia di [kode/DynamicArrayLab.slnx](kode/DynamicArrayLab.sln
 
 ## Latihan
 
+[Pembahasan dan solusi bekerja](solusi/README.md).
+
 1. **Teori:** Hitung total exact `TotalElementCopies` setelah melakukan $n = 1025$ kali `PushBack` mulai dari `initialCapacity = 4`.
 2. **Implementasi:** Tambahkan metode `EnsureCapacity(int minCapacity)` pada `DynamicArray<T>` dengan aturan pertumbuhan minimum `Math.Max(Capacity * 2, minCapacity)` lalu uji batas amortized-nya.
 3. **Verifikasi:** Jalankan `dotnet test -c Release` di folder `kode/` dan amati hasil uji anti-thrashing.

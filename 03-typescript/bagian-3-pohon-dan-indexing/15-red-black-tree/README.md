@@ -69,9 +69,17 @@ pnpm test
 
 ## Latihan
 
+> Pembahasan lengkap: [solusi latihan](solusi/README.md).
+
 1. Buktikan dengan induksi bahwa jumlah node internal pada subpohon berakar $x$ selalu $\ge 2^{\text{bh}(x)} - 1$.
 2. Tambahkan metode `lowerBound(key)` pada `RedBlackTree<K, V>` untuk mencari kunci terkecil yang $\ge \text{key}$ dalam $O(\log n)$.
 
 ---
+
+## Ringkasan
+
+- Lima invariant Red-Black membatasi tinggi pohon hingga $2\log_2(n+1)$, sehingga operasi pencarian dan pembaruan berbiaya $O(\log n)$.
+- Insert/delete fixup menggunakan recoloring dan rotasi untuk mengembalikan black-height dan aturan warna.
+- Bukti batas tinggi bergantung pada lema jumlah node minimum untuk black-height; sentinel NIL diperlakukan sebagai daun hitam.
 
 ← [14 · AVL Tree & rotasi seimbang](../14-avl-tree/README.md) · [Bagian III](../README.md) · [Silabus](../../../SILABUS.md) · [16 · B-Tree & B+Tree untuk disk & database indexing](../16-btree-dan-bplus-tree/README.md) →

@@ -63,4 +63,11 @@ pnpm test
 
 ---
 
+## Latihan
+
+> Pembahasan lengkap: [solusi latihan](solusi/README.md).
+
+1. Untuk N-Queens berukuran 4, tuliskan dua solusi sebagai urutan kolom per baris dan jelaskan bagaimana bitmask kolom/diagonal menolak penempatan yang konflik.
+2. Knapsack memiliki kapasitas 10 dan item `(berat,nilai) = (6,30), (5,25), (5,20)`. Hitung upper bound relaksasi fraksional pada akar dan pada cabang yang telah mencapai nilai 30 dengan sisa kapasitas 4. Jika incumbent bernilai 50, apakah cabang itu dapat dipangkas?
+
 ← [21 · Greedy algorithms & pengantar teori matroid](../21-greedy-dan-teori-matroid/README.md) · [Bagian IV](../README.md) · [Silabus](../../../SILABUS.md) · [23 · Two pointers, sliding window & binary search on answer](../23-two-pointers-sliding-window-dan-binary-search/README.md) →

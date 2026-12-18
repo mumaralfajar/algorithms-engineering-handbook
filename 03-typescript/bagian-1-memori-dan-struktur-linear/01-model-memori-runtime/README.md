@@ -78,9 +78,17 @@ pnpm test
 
 ## Latihan
 
+> Pembahasan lengkap: [solusi latihan](solusi/README.md).
+
 1. Hitung selisih total byte antara menyimpan $10^6$ titik 3D dalam `Float64Array` kontigu dibanding array berisi $10^6$ objek `{ x, y, z }` dengan asumsi pointer 4 byte (pointer compression) dan header objek minimal 12 byte per objek.
 2. Modifikasi `createPolymorphicPoints` agar seluruh titik memiliki urutan properti `{ x, y, z }` dan optional field diinisialisasi sejak awal dengan `tag: undefined`, lalu periksa apakah `Object.keys` seluruh elemen menjadi seragam.
 
 ---
+
+## Ringkasan
+
+- `Float64Array` menyimpan angka dalam blok kontigu; objek JavaScript juga membawa header dan pointer sehingga jejak memorinya lebih besar.
+- Menjaga urutan properti dan shape objek seragam membantu V8 memakai inline cache yang stabil.
+- Pilih representasi berdasarkan pola akses dan ukur hasilnya; layout yang padat tidak otomatis unggul untuk setiap beban kerja.
 
 [Bagian I](../README.md) · [Silabus](../../../SILABUS.md) · [02 · Dynamic array & bukti amortized resizing](../02-dynamic-array-dan-amortized-resizing/README.md) →

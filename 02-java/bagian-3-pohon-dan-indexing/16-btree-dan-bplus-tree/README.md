@@ -1,6 +1,6 @@
 # Modul 16 · B-Tree & B+Tree untuk disk & database indexing
 
-> **Track:** Java (Java 25 / Maven) · **Bagian III:** Pohon seimbang & indexing · **Estimasi:** ±4 jam
+> **Track:** Java (Java 25 / Maven) · **Bagian III:** Pohon seimbang & indexing · **Estimasi:** ±4 jam · **Prasyarat:** M13 · BST; M15 · Rotasi dan invariants.
 
 **B-Tree** dan **B+Tree** menaikkan faktor percabangan (branching factor) menjadi puluhan hingga ratusan kunci per node agar sepadan dengan satu halaman disk (4 KB–16 KB), memangkas tinggi pohon pada miliaran baris data menjadi hanya $3$–$4$ level.
 
@@ -59,6 +59,14 @@ Set-Location kode
 
 1. Hitung tinggi maksimal B+Tree berhalaman 8 KB untuk $10^9$ kunci `long` (8 byte).
 2. Tambahkan penghitungan statistik jumlah split dan merge untuk memantau faktor pengisian halaman.
+
+## Ringkasan
+
+- B-Tree dan B+Tree menukar node lebar dengan tinggi kecil dan sedikit I/O halaman.
+- Split, borrow, dan merge mempertahankan batas okupansi serta urutan separator.
+- B+Tree menyimpan record di daun tertaut sehingga pemindaian rentang tetap berurutan.
+
+**Solusi latihan:** [Lihat pembahasan](solusi/README.md).
 
 ---
 

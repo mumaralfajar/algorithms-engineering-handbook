@@ -1,6 +1,6 @@
 # Modul 20 · DP lanjutan: interval, tree, bitmask & digit DP
 
-> **Track:** Java (Java 25 / Maven) · **Bagian IV:** Paradigma perancangan algoritma · **Estimasi:** ±4 jam
+> **Track:** Java (Java 25 / Maven) · **Bagian IV:** Paradigma perancangan algoritma · **Estimasi:** ±4 jam · **Prasyarat:** M19 · State, transisi, dan rekonstruksi DP.
 
 Modul ini membahas empat pola DP lanjutan terpenting: **Interval DP** ($\Theta(n^3)$), **Tree DP + Rerooting** ($\Theta(n)$), **Bitmask TSP** Held-Karp ($O(n^2 2^n)$), dan **Digit DP**.
 
@@ -51,6 +51,14 @@ Set-Location kode
 
 1. Hitung jumlah state pada Held-Karp TSP untuk $n = 16$.
 2. Modifikasi `matrixChainOrder` untuk mencetak urutan tanda kurung optimal.
+
+## Ringkasan
+
+- Interval DP mengisi rentang dari yang pendek ke panjang, sedangkan rerooting menyebarkan hasil antarakar.
+- Held-Karp mengodekan himpunan kunjungan dengan bitmask dan memakai $O(n^2 2^n)$ waktu.
+- Digit DP merangkum prefix angka lewat state dan flag batas, bukan enumerasi setiap angka.
+
+**Solusi latihan:** [Lihat pembahasan](solusi/README.md).
 
 ---
 

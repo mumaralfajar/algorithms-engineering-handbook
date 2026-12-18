@@ -74,6 +74,10 @@ $$
 
 Pada Median-of-Medians, $(1/5)^p + (7/10)^p = 1$ memiliki solusi $p < 1$ (karena $1/5 + 7/10 = 9/10 < 1$). Karena $f(n) = \Theta(n)$ dengan $1 > p$, integral menghasilkan $\Theta(n^{1-p})$, sehingga $T(n) = \Theta(n^p \cdot n^{1-p}) = \Theta(n)$!
 
+## Implementasi: memilih metode penyelesaian
+
+Sebelum menerapkan Master Theorem, identifikasi $a$, $b$, dan $f(n)$, lalu bandingkan $f(n)$ dengan $n^{\log_b a}$. Misalnya $T(n)=2T(n/2)+n$ memiliki $n^{\log_2 2}=n$; biaya tiap level pohon rekursi adalah $\Theta(n)$ dan ada $\Theta(\log n)$ level, maka $T(n)=\Theta(n\log n)$. Pemeriksaan kecil untuk $n=2^k$ dapat menghitung level secara eksplisit; untuk rekurensi tak seimbang, gunakan recursion tree/Akra-Bazzi, bukan memaksakan pola simetris.
+
 > [!IMPORTANT]
 > **Di dunia nyata:** Memahami ketiga kasus Master Theorem membuat Anda langsung tahu ke mana optimasi harus diarahkan: pada algoritma Kasus 1 (seperti perkalian matriks Strassen), optimasi harus mengurangi jumlah panggilan rekursif $a$; pada Kasus 3, optimasi harus menekan biaya penggabungan $f(n)$.
 
@@ -90,6 +94,8 @@ Pada Median-of-Medians, $(1/5)^p + (7/10)^p = 1$ memiliki solusi $p < 1$ (karena
    - $T(n) = 3T(n/4) + n \log n$
 2. Gunakan Recursion Tree untuk menyelesaikan $T(n) = T(n/3) + T(2n/3) + n$ (partisi Quicksort tak seimbang rasio 1:2) dan buktikan batasnya dengan Substitution Method.
 3. Hitung kompleksitas $T(n) = T(\sqrt{n}) + 1$ dengan substitusi variabel $m = \log_2 n$.
+
+Langkah penyelesaian dan pembuktian batas: [solusi F04](solusi/solusi.md).
 
 ---
 

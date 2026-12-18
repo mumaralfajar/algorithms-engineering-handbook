@@ -65,9 +65,17 @@ pnpm test
 
 ## Latihan
 
-1. Berikan urutan 6 kunci yang memicu rotasi ganda saat `remove`.
+> Pembahasan lengkap: [solusi latihan](solusi/README.md).
+
+1. Pada AVL berikut, tunjukkan penghapusan yang memicu rotasi ganda: akar `8`; anak kiri `4` dengan anak `2` dan `6` (anak kiri `6` adalah `5`); anak kanan `12` dengan anak kiri `10`. Mengapa pohon ini membutuhkan setidaknya 7 kunci untuk contoh tersebut?
 2. Tambahkan pelacakan jumlah rotasi pada `AvlTree` untuk membandingkan biaya insert vs delete.
 
 ---
+
+## Ringkasan
+
+- AVL menjaga selisih tinggi subtree kiri dan kanan paling banyak satu, sehingga tinggi pohon tetap $O(\log n)$.
+- Rotasi LL/RR dan LR/RL memulihkan invariant lokal tanpa mengubah urutan inorder.
+- Setelah penghapusan, perbaikan dapat berlanjut ke akar dan mungkin memerlukan beberapa rotasi.
 
 ← [13 · Binary Search Tree & Order-Statistic Tree](../13-bst-dan-order-statistic-tree/README.md) · [Bagian III](../README.md) · [Silabus](../../../SILABUS.md) · [15 · Red-Black Tree & pembuktian invariant formal](../15-red-black-tree/README.md) →

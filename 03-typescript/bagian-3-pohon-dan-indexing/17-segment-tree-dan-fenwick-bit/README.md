@@ -55,9 +55,17 @@ pnpm test
 
 ## Latihan
 
+> Pembahasan lengkap: [solusi latihan](solusi/README.md).
+
 1. Buktikan bahwa pada setiap level Segment Tree, paling banyak $4$ node mengalami partial overlap untuk satu rentang query $[l, r]$.
 2. Ubah `FenwickTree` agar mendukung range update + point query menggunakan teknik difference array.
 
 ---
+
+## Ringkasan
+
+- Segment Tree mendukung agregasi rentang dan pembaruan dalam $O(\log n)$; lazy propagation menunda pembaruan pada subtree.
+- Fenwick Tree memanfaatkan bit terendah `i & -i` untuk agregasi prefix dan pembaruan dalam $O(\log n)$.
+- Range update/point query dapat direduksi menjadi pembaruan difference array pada dua batas.
 
 ← [16 · B-Tree & B+Tree untuk disk & database indexing](../16-btree-dan-bplus-tree/README.md) · [Bagian III](../README.md) · [Silabus](../../../SILABUS.md) · [18 · Trie, compressed radix tree & Patricia trie](../18-trie-dan-radix-tree/README.md) →

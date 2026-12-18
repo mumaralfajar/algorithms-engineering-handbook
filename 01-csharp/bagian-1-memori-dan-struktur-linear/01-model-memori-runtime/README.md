@@ -79,6 +79,8 @@ dotnet test -c Release
 
 ## Latihan
 
+[Pembahasan dan solusi bekerja](solusi/README.md).
+
 1. **Teori:** Hitung batas atas total cache miss pada 64-byte cache line saat menjumlahkan $10^6$ elemen `Point3D[]` secara sekuensial (asumsi $\approx 3$ elemen per 2 cache line) vs `Point3DClass[]` (1 miss per pointer dereference).
 2. **Implementasi ([Exercises.cs](kode/src/MemoryModel/Exercises.cs)):** Lengkapi dan uji `ReverseInPlace<T>(Span<T> span)` beserta bukti Loop Invariant-nya.
 3. **Zero-alloc ([Exercises.cs](kode/src/MemoryModel/Exercises.cs)):** Verifikasi `CountTokensZeroAlloc` menghasilkan 0 byte alokasi heap.
