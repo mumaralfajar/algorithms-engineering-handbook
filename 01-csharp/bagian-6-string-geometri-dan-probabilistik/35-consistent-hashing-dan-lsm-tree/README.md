@@ -1,6 +1,6 @@
 # Modul 35 · Consistent hashing & arsitektur LSM-Tree
 
-> **Track:** C# (C# 14 / .NET 10) · **Bagian VI:** String, geometri & struktur probabilistik · **Estimasi:** ±4 jam · **Status:** Selesai
+> **Track:** C# (C# 14 / .NET 10) · **Bagian VI:** String, geometri & struktur probabilistik · **Estimasi:** ±4 jam · **Status:** Selesai · **Prasyarat:** M05 (hash table), graf dasar (M25) dan konsep storage.
 
 Sistem penyimpanan terdistribusi menghadapi dua tantangan klasik: memetakan kunci ke shard tanpa rehashing massal saat node bertambah (Consistent Hashing), dan menyerap throughput tulis tinggi tanpa random I/O disk yang mahal (Log-Structured Merge-Tree dengan Bloom Filter).
 
@@ -49,6 +49,21 @@ Implementasi tersedia di [DistributedStructures.cs](kode/src/DistributedStructur
 Set-Location kode
 dotnet test -c Release
 ```
+
+---
+
+## Bukti dan analisis
+
+Pada consistent hashing, successor clockwise menetapkan shard key. Penambahan node hanya mengambil interval dari successor lama; untuk N node seimbang, ekspektasi perpindahan sekitar 1/(N+1). Pada LSM, lookup memeriksa generasi terbaru dahulu; tombstone terbaru menutupi nilai lama sampai compaction aman.
+
+Rujukan teknis: [Dynamo: Amazon’s Highly Available Key-value Store](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf), yang membahas consistent hashing dan partisi key pada sistem terdistribusi.
+
+## Latihan
+
+1. Node ring di 10,40,70,90; key di 65. Tambahkan node 60: rentang mana berpindah?
+2. Susun lookup ketika tombstone terbaru menutupi nilai di SST lama.
+
+[Solusi lengkap dan pembahasan langkah demi langkah](solusi/README.md).
 
 ---
 

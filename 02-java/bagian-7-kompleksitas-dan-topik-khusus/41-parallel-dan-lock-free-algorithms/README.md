@@ -1,6 +1,7 @@
 # Modul 41 · Algoritma paralel (Work-Span) & struktur data lock-free
 
 > **Track:** Java (Java 25 / Maven) · **Bagian VII:** Teori kompleksitas & optimasi runtime · **Estimasi:** ±4 jam
+> **Prasyarat:** M02 (amortized dynamic array), M09 (heap/rekursi), concurrency dasar, dan Java Memory Model.
 
 Modul ini memformalkan kinerja algoritma paralel menggunakan **Work-Span DAG model** dan **Brent's Theorem**, mengimplementasikan **Parallel Merge Sort** di atas `ForkJoinPool`, serta membangun struktur data **lock-free** klasik (**Treiber Stack**) menggunakan operasi atomik Compare-And-Swap (`AtomicReference`).
 
@@ -47,7 +48,7 @@ flowchart TD
 ```
 
 > [!IMPORTANT]
-> **Di dunia nyata:** `ConcurrentLinkedQueue`, `ForkJoinPool`, dan LMAX Disruptor di ekosistem Java memanfaatkan CAS (`VarHandle` / `AtomicReference`) dan work-stealing deque untuk mencapai latensi sub-mikrodetik pada sistem multi-core.
+> **Di dunia nyata:** `ConcurrentLinkedQueue` dan `ForkJoinPool` tersedia dalam Java; [`ConcurrentLinkedQueue`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/ConcurrentLinkedQueue.html) mendokumentasikan thread-safe nonblocking queue, sedangkan [`ForkJoinPool`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/ForkJoinPool.html) menggunakan work-stealing. Latensi yang dicapai oleh sistem seperti LMAX Disruptor bergantung pada workload, hardware, JVM dan metodologi benchmark—“sub-mikrodetik” bukan jaminan API.
 
 > [!WARNING]
 > **Jebakan:** Pada bahasa dengan manajemen memori manual (C/C++), Treiber Stack rentan terhadap **ABA problem** dan use-after-free. Di JVM, Garbage Collector mencegah alamat memori didaur ulang selama referensi masih hidup, namun untuk struktur berbasis indeks atau reuse node tetap diperlukan `AtomicStampedReference`.
@@ -65,6 +66,30 @@ Project mandiri modul ini berada di [kode/pom.xml](kode/pom.xml):
 Set-Location kode
 .\mvnw.cmd -B test
 ```
+
+---
+
+## Bukti dan analisis
+
+**Work-span.** Untuk DAG komputasi dengan work `T₁` dan span `T∞`, setiap prosesor melakukan paling banyak satu unit kerja per langkah dan jalur kritis memerlukan sedikitnya `T∞`; maka `T_P≥max(T₁/P,T∞)`. Hukum Brent memberi jadwal dengan `T_P≤T₁/P+T∞` (hingga faktor konstanta model). Memperbanyak thread tidak mengatasi span, sinkronisasi, atau bandwidth.
+
+**Linearizability Treiber.** Push linearizes pada CAS sukses yang mengubah head menjadi node baru; pop linearizes pada CAS sukses head ke successor. CAS gagal berarti perubahan bersaing sehingga operasi membaca ulang. Namun correctness CAS pointer tidak otomatis mencegah ABA: nilai head dapat berubah A→B→A dan CAS mengira tidak ada perubahan. Tag/version atau strategi reclamation diperlukan dalam implementasi yang rentan.
+
+## Latihan
+
+Untuk DAG dengan 16 operasi independen lalu rantai 4 operasi, hitung work, span dan batas bawah `T₄`; tentukan bound Brent. Untuk stack Treiber, gambarkan interleaving push/pop yang menimbulkan ABA dan jelaskan mengapa CAS biasa tidak mendeteksinya.
+
+**Praktik:** bandingkan hasil parallel merge sort dengan `Arrays.sort` untuk seed tetap dan ukuran bertambah; uji task threshold. Uji struktur lock-free dengan banyak producer/consumer menggunakan pemeriksaan tidak kehilangan/duplikasi elemen, bukan asumsi urutan.
+
+**Rujukan runtime:** semantik memory ordering [`VarHandle`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/invoke/VarHandle.html) menentukan jaminan visibility/ordering; jangan menyimpulkan jaminan dari CAS saja.
+
+Solusi dan interleaving lengkap: [solusi modul 41](solusi/README.md).
+
+## Ringkasan
+
+- Work memberi batas total kerja; span memberi batas speedup dan latency kritis.
+- CAS operation memerlukan titik linearization dan jaminan Java Memory Model yang tepat.
+- CAS saja tidak mengatasi ABA atau lifecycle/reclamation node.
 
 ---
 

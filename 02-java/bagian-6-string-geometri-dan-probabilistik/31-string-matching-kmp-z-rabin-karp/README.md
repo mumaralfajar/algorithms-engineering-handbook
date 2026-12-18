@@ -1,6 +1,7 @@
 # Modul 31 · String matching: Rabin-Karp, KMP & Z-Algorithm
 
 > **Track:** Java (Java 25 / Maven) · **Bagian VI:** String, geometri & struktur probabilistik · **Estimasi:** ±4 jam · **Status:** Selesai
+> **Prasyarat:** M07 (prefix/failure reasoning dan kompleksitas), array/string, serta aritmetika modular.
 
 Pencarian substring naif memakan waktu $\Theta(nm)$ pada kasus terburuk. Knuth-Morris-Pratt (KMP) dan Z-Algorithm menurunkannya menjadi $\Theta(n + m)$, sedangkan Rabin-Karp menggunakan rolling hash untuk pencocokan rata-rata $O(n + m)$ yang ideal bagi deduplikasi blok maupun pencocokan banyak pola.
 
@@ -56,6 +57,22 @@ Set-Location kode
 
 - KMP memundurkan pointer pola lewat `pi[j - 1]` tanpa pernah memundurkan indeks teks.
 - Rabin-Karp selalu melakukan verifikasi `regionMatches` saat hash jendela cocok dengan hash pola.
+
+---
+
+## Bukti dan analisis
+
+**Invariant KMP.** Setelah membaca `text[0..i]`, state `q` adalah panjang prefix terpanjang pattern yang juga suffix teks yang sudah dipindai. Saat mismatch, prefix-function memindahkan `q` ke border terpanjang berikutnya; tidak ada karakter teks yang dipindai ulang. Setiap kenaikan `q` dibayar oleh kenaikan sebelumnya dan setiap fallback menurunkan `q`, sehingga total fallback linear. Pemindaian teks dan preprocessing pattern memberi `O(n+m)`.
+
+## Latihan
+
+Untuk pattern `ababaca` dan text `zzabababaca`, hitung prefix function lalu catat seluruh fallback `q` sampai match ditemukan. Mengapa solusi naive dapat membandingkan ulang karakter yang sama berkali-kali, sementara KMP tetap linear?
+
+**Praktik:** bandingkan KMP dan Rabin–Karp pada string berulang (`a…a`) dan pola hampir match; verifikasi indeks hasil sama. Rabin–Karp harus tetap membandingkan substring ketika hash sama, sebab collision mungkin terjadi.
+
+**Rujukan Java:** kontrak indeks string UTF-16 dijelaskan di [`String`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html); algoritma atas karakter Unicode code point perlu menangani surrogate pair terpisah.
+
+Solusi langkah demi langkah: [solusi modul 31](solusi/README.md).
 
 ---
 

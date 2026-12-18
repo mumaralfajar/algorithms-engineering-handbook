@@ -1,6 +1,7 @@
 # Modul 04 · Stack, queue, circular deque & monotonic structures
 
 > **Track:** TypeScript (TypeScript 7 / Node.js 24) · **Bagian I:** Memori & struktur data linear · **Estimasi:** ±3 jam
+> **Prasyarat:** M01 (array) dan dasar analisis loop.
 
 Banyak implementasi queue cepat di JavaScript keliru memakai `Array.prototype.shift()`, yang diam-diam menggeser seluruh elemen tersisa ke kiri sehingga biaya satu `dequeue` menjadi $\Theta(n)$ dan antrean berisi $n$ item runtuh menjadi $\Theta(n^2)$. Modul ini membangun **Circular Deque** berbasis ring buffer $O(1)$ serta membuktikan bagaimana **Monotonic Stack** dan **Monotonic Deque** menyelesaikan persoalan rentang dan jendela geser dalam $\Theta(n)$ amortized.
 

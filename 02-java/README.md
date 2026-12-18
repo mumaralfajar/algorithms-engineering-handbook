@@ -1,5 +1,15 @@
 # Track Java (Java 25 / Maven)
 
+## Benchmark terukur untuk seluruh 42 lab
+
+Dari root repository, jalankan perintah non-interaktif berikut; pilih direktori output yang tersedia untuk artefak CI:
+
+```bash
+node 02-java/scripts/run-benchmarks.mjs --output-dir artifacts/java
+```
+
+Runner menjalankan `./mvnw -q -B test` pada tiap project sebagai pemeriksaan correctness/setup, lalu mengukur workload algoritma spesifik modul pada tiga ukuran input meningkat yang digandakan (beberapa modul memakai ukuran awal lebih kecil untuk algoritma eksponensial/kubik). Input dibuat deterministik; tiap sampel mengulang pemanggilan operasi yang sama dengan input/struktur baru bila operasi memutasi. Harness mengkalibrasi ulang batch per ukuran dan menargetkan sekitar 50 ms per sampel, dengan lima warmup batch, batch warmup final, dan tujuh sampel secara default. `artifacts/java/benchmark-results.json` mengikuti kontrak `{track: "Java", generatedAt, results}` dengan tepat 42 entri; setiap entri berisi `moduleId`, `operation`, dan `measurements` dengan `n`, `samplesMs` (waktu per panggilan), `meanMs`, dan `doublingRatio` (null untuk ukuran pertama; setelahnya mean dibandingkan ukuran sebelumnya, null jika mean sebelumnya nol). Path output relatif dihitung dari root repository; seluruh hasil ditulis di bawah direktori yang diberikan. Ukuran termasuk pembuatan input dan struktur data. Warmup dan sampel dapat diatur dengan `--warmups N` dan `--samples N` (minimal lima sampel). Rasio waktu bersifat diagnostik saja—tidak ada ambang timing yang menggagalkan job. (Java 25 / Maven)
+
 > **Runtime:** Object header, compressed OOPs, Collections Framework, JMH & ForkJoinPool · **Capstone:** [Mini Network & Routing Engine](capstone-routing-engine/README.md)
 
 Track ini menggabungkan pembuktian formal gaya CLRS dengan realitas eksekusi di atas JVM Java 25: memahami biaya pointer chasing pada object graph, perbandingan implementasi dari nol melawan `ArrayList`, `ArrayDeque`, `HashMap`, dan `TreeMap`, hingga analisis benchmark yang bersih dari bias JIT menggunakan JMH.

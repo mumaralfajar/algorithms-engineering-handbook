@@ -1,6 +1,7 @@
 # Modul 39 · Approximation algorithms, rasio aproksimasi & FPTAS
 
 > **Track:** Java (Java 25 / Maven) · **Bagian VII:** Teori kompleksitas & optimasi runtime · **Estimasi:** ±4 jam
+> **Prasyarat:** M21 (greedy), M19 (dynamic programming), dan definisi rasio aproksimasi.
 
 Ketika masalah optimasi bersifat NP-Hard dan $\text{P} \neq \text{NP}$, kita tidak dapat mengharapkan solusi eksak dalam waktu polinomial untuk semua masukan. Modul ini membahas **approximation algorithm** yang berjalan dalam waktu polinomial dengan **jaminan rasio aproksimasi matematis** ($\rho$-approximation) serta **FPTAS** (Fully Polynomial-Time Approximation Scheme).
 
@@ -68,6 +69,30 @@ Project mandiri modul ini berada di [kode/pom.xml](kode/pom.xml):
 Set-Location kode
 .\mvnw.cmd -B test
 ```
+
+---
+
+## Bukti dan analisis
+
+**Vertex Cover 2-approximation.** Selama masih ada edge tak tertutup, pilih edge `(u,v)` dan tambahkan kedua endpoint. Edge yang dipilih membentuk matching karena endpoint berikutnya sudah tertutup dan edge itu tidak akan dipilih kembali. Setiap vertex cover optimal harus mengambil setidaknya satu endpoint dari setiap edge matching; jadi `|C*| ≥ |M|`. Algoritma memilih tepat `2|M|` vertex, maka `|C|≤2|C*|`.
+
+**Knapsack FPTAS.** Skala nilai menggunakan `K=ε·Vmax/n` dan `v'i=floor(vi/K)`. Solusi optimal kehilangan kurang dari `nK=εVmax≤εOPT`; DP atas nilai-ter-skala mengembalikan solusi feasible dengan nilai setidaknya `(1−ε)OPT`. Klaim runtime bergantung pada representasi dan rentang nilai skala; hitung batas array sebelum alokasi.
+
+## Latihan
+
+Untuk edge `{ab,bc,cd}`, jalankan algoritma cover 2-approx dengan pilihan pertama `bc`; bandingkan ukuran hasil dan optimum. Untuk knapsack, ambil item `(w,v)=(2,6),(3,7),(4,9)`, kapasitas 5; tuliskan nilai optimal dan alasan bahwa setiap solusi FPTAS yang dijanjikan memenuhi batas relatif untuk ε=0.2.
+
+**Praktik:** exhaustive-test cover kecil terhadap optimum brute force; untuk FPTAS cek feasibility dan bound relatif, bukan kesamaan exact dengan optimum.
+
+**Rujukan Java:** [`Math.multiplyExact`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Math.html#multiplyExact(int,int)) relevan saat menentukan ukuran tabel DP agar overflow tidak menjadi ukuran negatif.
+
+Pembuktian dan perhitungan solusi: [solusi modul 39](solusi/README.md).
+
+## Ringkasan
+
+- Vertex Cover greedy berbasis matching memberi rasio 2 melalui argumen lower bound.
+- FPTAS mengontrol kehilangan relatif dengan scaling nilai dan DP yang polynomial pada `n` serta `1/ε`.
+- Uji pendekatan memeriksa feasibility dan guarantee, bukan kecocokan nilai optimum pada semua input.
 
 ---
 

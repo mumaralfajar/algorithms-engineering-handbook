@@ -1,6 +1,6 @@
 # Modul 14 · AVL Tree & rotasi seimbang
 
-> **Track:** C# (C# 14 / .NET 10) · **Bagian III:** Pohon seimbang & indexing · **Estimasi:** ±4 jam
+> **Track:** C# (C# 14 / .NET 10) · **Bagian III:** Pohon seimbang & indexing · **Estimasi:** ±4 jam · **Prasyarat:** Modul 13 (konsep dan implementasi sebelumnya pada track ini).
 
 Adelson-Velsky dan Landis (1962) memperkenalkan **AVL Tree** sebagai Binary Search Tree penyeimbang diri pertama. Dengan membatasi selisih tinggi subpohon kiri dan kanan setiap node paling banyak $1$, AVL Tree menjamin seluruh operasi pencarian, penyisipan, dan penghapusan berjalan dalam waktu terburuk $O(\log n)$, bahkan ketika data masuk dalam urutan menaik ketat.
 

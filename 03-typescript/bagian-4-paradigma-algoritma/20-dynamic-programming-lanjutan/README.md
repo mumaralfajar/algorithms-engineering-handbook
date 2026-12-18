@@ -1,6 +1,7 @@
 # Modul 20 · DP lanjutan: interval, tree, bitmask & digit DP
 
 > **Track:** TypeScript (TypeScript 7 / Node.js 24) · **Bagian IV:** Paradigma perancangan algoritma · **Estimasi:** ±4 jam · **Status:** Selesai
+> **Prasyarat:** M19 (state DP, transisi, dan tabulasi).
 
 Ketika state DP tidak lagi cukup direpresentasikan oleh satu atau dua indeks linear, kita memperluas ruang state ke rentang interval $[i, j]$, struktur pohon dengan teknik rerooting, himpunan bagian lewat bitmask, serta prefiks digit bilangan.
 

@@ -1,6 +1,7 @@
 # Modul 34 · Struktur data probabilistik: Bloom Filter, Count-Min Sketch & HyperLogLog
 
 > **Track:** TypeScript (TypeScript 7 / Node.js 24) · **Bagian VI:** String, geometri & struktur probabilistik · **Estimasi:** ±4 jam · **Status:** Selesai
+> **Prasyarat:** M05 (hashing) dan probabilitas dasar.
 
 Struktur data probabilistik di atas `TypedArray` (`Uint32Array`, `Float64Array`, `Uint8Array`) memungkinkan aplikasi Node.js maupun browser menjawab keanggotaan himpunan, frekuensi heavy hitters, dan jumlah elemen unik pada jutaan data hanya dalam hitungan kilobyte RAM.
 
@@ -58,6 +59,27 @@ pnpm test
 
 - Double hashing (`h1 + i * h2`) menghasilkan $k$ indeks bit independen hanya dari satu pasangan hash 64-bit.
 - HyperLogLog mempertahankan estimasi akurat pada data berulang karena hanya menyimpan pangkat leading zero maksimum per register.
+
+---
+
+## Analisis, bukti, dan latihan
+
+### Bukti dan analisis struktur probabilistik
+
+Bloom filter dengan m bit, n elemen, dan k hash independen memiliki probabilitas bit tertentu tetap nol sekitar $(1-1/m)^{kn}\approx e^{-kn/m}$. False-positive terjadi bila seluruh k bit query bernilai satu, sehingga $p\approx(1-e^{-kn/m})^k$. Minimum kontinu terhadap k tercapai dekat $k=(m/n)\ln2$, memberi $p\approx(0.6185)^{m/n}$. False negative tidak terjadi selama bit hanya disetel, bukan dihapus.
+
+Count-Min Sketch memakai d baris hash dan lebar w. Setiap penghitung hanya bertambah, maka estimasi minimum antarbaris tidak meremehkan frekuensi. Dengan `w=ceil(e/ε)` dan `d=ceil(ln(1/δ))`, probabilitas overestimate lebih dari `εN` dibatasi δ. HyperLogLog menggabungkan register maksimum leading-zero; galat relatif tipikal berorde `1.04/√m` untuk m register.
+
+## Latihan
+1. Hitung k optimal perkiraan untuk m=1000 bit dan n=100 item.
+2. Jelaskan mengapa Bloom filter biasa tidak dapat mendukung delete tanpa tambahan counter.
+3. Apa trade-off menggandakan register HyperLogLog?
+
+[Solusi langkah demi langkah](solusi/README.md).
+
+## Referensi runtime dan implementasi
+
+**Runtime version-sensitive:** hash `BigInt` dan operasi `TypedArray` memiliki biaya implementasi yang bergantung versi; gunakan [Node.js v24 `perf_hooks`](https://nodejs.org/docs/latest-v24.x/api/perf_hooks.html) untuk pengukuran lokal yang tercatat, bukan klaim timing universal.
 
 ---
 

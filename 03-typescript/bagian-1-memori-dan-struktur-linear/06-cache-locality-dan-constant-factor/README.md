@@ -1,6 +1,7 @@
 # Modul 06 · Cache locality, memory pooling & constant factor
 
 > **Track:** TypeScript (TypeScript 7 / Node.js 24) · **Bagian I:** Memori & struktur data linear · **Estimasi:** ±3 jam
+> **Prasyarat:** M01 (representasi data) dan dasar aritmetika matriks.
 
 Dua algoritma dengan kompleksitas asimtotik sama-sama $\Theta(n^2)$ dapat berbeda kecepatan puluhan kali lipat pada perangkat keras nyata. Penyebab utamanya adalah hierarki CPU cache (L1, L2, L3 berukuran cache line 64 byte) dan tekanan pada Garbage Collector V8. Modul ini membahas pola akses memori kontigu, cache blocking, tata letak Structure of Arrays (SoA), dan teknik pooling buffer.
 

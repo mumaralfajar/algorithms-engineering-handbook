@@ -1,6 +1,7 @@
 # Modul 17 · Segment Tree (lazy propagation) & Fenwick Tree (BIT)
 
 > **Track:** TypeScript (TypeScript 7 / Node.js 24) · **Bagian III:** Pohon seimbang & indexing · **Estimasi:** ±4 jam
+> **Prasyarat:** M13 (pohon dan ukuran subpohon); dasar operasi rentang.
 
 **Segment Tree** dengan Lazy Propagation dan **Fenwick Tree (BIT)** berbasis `Int32Array` memungkinkan pembaruan serta query rentang berjalan dalam $O(\log n)$, tanpa perlu membangun ulang seluruh prefix sum setiap kali ada perubahan data.
 

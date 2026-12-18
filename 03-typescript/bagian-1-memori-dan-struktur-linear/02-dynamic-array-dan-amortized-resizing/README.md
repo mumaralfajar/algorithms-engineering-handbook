@@ -1,6 +1,7 @@
 # Modul 02 · Dynamic array & bukti amortized resizing
 
 > **Track:** TypeScript (TypeScript 7 / Node.js 24) · **Bagian I:** Memori & struktur data linear · **Estimasi:** ±3 jam
+> **Prasyarat:** M01 (model memori runtime dan representasi array).
 
 Penambahan elemen ke ujung array dinamis sesekali memicu realokasi dan penyalinan seluruh buffer lama ke buffer baru berukuran dua kali lipat. Meskipun satu operasi `push` terburuk berbiaya $\Theta(n)$, biaya rata-rata jangka panjang per operasi tetap $O(1)$. Modul ini membuktikan batas amortized tersebut dengan tiga metode formal sekaligus membedah cara V8 melacak jenis elemen di dalam `Array`.
 

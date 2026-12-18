@@ -17,7 +17,7 @@ Setelah menyelesaikan modul ini, Anda mampu:
 
 ## 1. Analisis matematis Randomized Quicksort
 
-Misalkan array terurut akhirnya adalah $z_1 < z_2 < \dots < z_n$. Definisikan $X_{ij} = I\{z_i \text{ dibandingkan dengan } z_j\}$. Dua elemen $z_i$ dan $z_j$ dibandingkan **maksimal 1 kali** (hanya jika salah satunya dipilih menjadi pivot pertama di antara himpunan $Z_{ij} = \{z_i, z_{i+1}, \dots, z_j\}$). Karena setiap elemen di $Z_{ij}$ berpeluang sama menjadi pivot pertama:
+Anggap input ditetapkan sebelum random bits algoritma diketahui dan pivot dipilih secara acak seragam pada setiap partisi. Misalkan array terurut akhirnya adalah $z_1 < z_2 < \dots < z_n$. Definisikan $X_{ij} = I\{z_i \text{ dibandingkan dengan } z_j\}$. Dua elemen $z_i$ dan $z_j$ dibandingkan **maksimal 1 kali** (hanya jika salah satunya dipilih menjadi pivot pertama di antara himpunan $Z_{ij} = \{z_i, z_{i+1}, \dots, z_j\}$). Karena setiap elemen di $Z_{ij}$ berpeluang sama menjadi pivot pertama:
 
 $$
 \Pr\{z_i \text{ dibandingkan } z_j\} = \frac{2}{j - i + 1}
@@ -68,7 +68,7 @@ Project mandiri tersedia di [kode/QuickIntroSortLab.slnx](kode/QuickIntroSortLab
 
 ## Ringkasan
 
-- Randomized Quicksort menjamin ekspektasi $2n \ln n = \Theta(n \log n)$ perbandingan untuk sembarang input.
+- Untuk setiap input tetap, Randomized Quicksort memiliki ekspektasi $O(n \log n)$ perbandingan atas randomisasi pivot; jaminan ini mengasumsikan input tidak beradaptasi terhadap random bits.
 - 3-Way Quicksort memangkas input berduplikat tinggi menjadi $\Theta(n)$.
 - Introsort menggabungkan kecepatan Quicksort, jaminan worst-case Heapsort, dan efisiensi Insertion Sort untuk subarray kecil.
 

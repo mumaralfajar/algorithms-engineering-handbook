@@ -10,7 +10,7 @@ Sebagian besar materi struktur data dan algoritma (DSA) di internet terbagi menj
 
 1. **Pembuktian formal gaya CLRS terlebih dahulu:** Setiap algoritma inti dianalisis menggunakan loop invariant (Initialization, Maintenance, Termination), batas asimtotik ketat ($O, \Omega, \Theta$), relasi rekurensi (Master Theorem / pohon rekursi), atau potential function untuk amortized analysis.
 2. **Implementasi idiomatis dari nol di 3 bahasa:** Pembaca menulis struktur data tanpa menyembunyikan mekanismenya di balik library siap pakai, lalu membandingkannya dengan koleksi standar bahasa masing-masing.
-3. **Verifikasi invariant & kompleksitas empiris:** Setiap modul kode wajib memiliki unit test kebenaran, property/invariant test (misalnya verifikasi properti Red-Black Tree setelah serangkaian insert/delete acak), serta pengujian rasio pertumbuhan waktu/alokasi memori untuk memvalidasi prediksi Big-O secara empiris.
+3. **Verifikasi invariant & kompleksitas empiris:** Setiap modul kode memiliki unit test kebenaran dan property/invariant test (misalnya verifikasi properti Red-Black Tree setelah serangkaian insert/delete acak). Runner benchmark per track mengukur ukuran input bertingkat untuk seluruh 126 lab dan mencatat doubling ratio; hasil disimpan sebagai artifact CI untuk analisis, bukan hard gate timing yang rentan noise.
 
 ---
 
@@ -56,3 +56,4 @@ Sebagian besar materi struktur data dan algoritma (DSA) di internet terbagi menj
 
 - Setiap modul `M01`–`M42` memiliki 1 project mandiri (`.slnx`, `pom.xml`, `package.json`).
 - Di GitHub Actions (`.github/workflows/ci-handbook.yml`), verifikasi kode dijalankan menggunakan **batch job per Bagian** dengan cache lokal dan mekanisme retry Maven untuk mencegah rate-limit HTTP 429 serta menjaga pipeline selalu cepat dan bersih.
+- Job benchmark menjalankan runner masing-masing track untuk seluruh 42 lab dan mengunggah hasil mesin-baca sebagai artifact. Nilai waktu/doubling ratio bersifat observasional dan tidak menjadi ambang lulus/gagal karena variabilitas runner.

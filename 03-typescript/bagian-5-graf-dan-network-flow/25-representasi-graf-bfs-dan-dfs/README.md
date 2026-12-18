@@ -1,8 +1,9 @@
 # Modul 25 · Representasi graf, BFS, DFS & klasifikasi edge
 
 > **Track:** TypeScript (TypeScript 7 / Node.js 24) · **Bagian V:** Algoritma graf & network flow · **Estimasi:** ±3 jam · **Status:** Selesai
+> **Prasyarat:** M04 (queue/stack) dan M09 (priority queue); pemahaman graf dasar.
 
-Di runtime V8/Node.js, menyimpan graf besar dalam bentuk `number[][]` mengalokasikan satu array JS terpisah per simpul dan berisiko memicu hidden class overhead. Dengan Compressed Sparse Row (CSR) di atas `Int32Array`, seluruh graf tinggal dalam dua buffer kontigu sehingga `neighbors(u)` cukup mengembalikan `.subarray()` zero-copy view.
+Representasi `number[][]` menyimpan adjacency tiap simpul pada array tersendiri, sehingga traversal melibatkan banyak referensi objek. Compressed Sparse Row (CSR) di atas `Int32Array` menyimpan sisi dalam buffer kontigu; `neighbors(u)` mengembalikan `.subarray()` sebagai view tanpa menyalin elemennya.
 
 ---
 
@@ -22,7 +23,7 @@ Setelah menyelesaikan modul ini, Anda mampu:
 |---|---|---|
 | Alokasi objek heap | $V + 1$ objek array | 2 objek `TypedArray` kontigu |
 | Iterasi tetangga $u$ | Pointer chase per simpul | `.subarray(offsets[u], offsets[u+1])` |
-| Queue BFS | `Array.shift()` berbiaya $O(N)$ jika tidak pakai head pointer | `Int32Array` + pointer `head`/`tail` $O(1)$ |
+| Queue BFS | Implementasi queue dengan `head` eksplisit memberi dequeue $O(1)$ | `Int32Array` + pointer `head`/`tail` $O(1)$ |
 
 ```mermaid
 flowchart TD
@@ -38,7 +39,7 @@ flowchart TD
 > **Di dunia nyata:** Pustaka graph analytics di browser/WebAssembly dan engine pencarian link dokumen memakai CSR agar data graf dapat dipindahkan langsung ke Worker atau SharedArrayBuffer tanpa serialisasi JSON.
 
 > [!WARNING]
-> **Jebakan:** Call stack V8 di Node.js secara default hanya menampung sekitar ~10.000 frame rekursi. DFS rekursif pada graf rantai beranggotakan 20.000 simpul akan langsung melempar `RangeError: Maximum call stack size exceeded`. Selalu gunakan DFS iteratif berbasis stack eksplisit untuk graf umum di produksi.
+> **Jebakan:** Batas call stack bergantung pada build, konfigurasi, dan bentuk frame; tidak ada jumlah simpul aman yang universal. DFS rekursif pada graf dalam dapat melempar `RangeError: Maximum call stack size exceeded`, jadi gunakan DFS iteratif untuk kedalaman yang tidak dibatasi. Node mengekspos opsi V8 [`--stack_size`](https://nodejs.org/docs/latest-v24.x/api/cli.html#--stack_size-size), sehingga angka batas tertentu tidak boleh dianggap kontrak runtime.
 
 ---
 
@@ -59,6 +60,27 @@ pnpm test
 
 - `Int32Array` CSR memampatkan seluruh graf dalam dua buffer kontigu.
 - DFS iteratif dengan stack pasangan `(node, edgeIdx)` menjaga klasifikasi Tree/Back/Forward/Cross dan waktu discovery/finish persis sama seperti DFS rekursif tanpa risiko stack overflow.
+
+---
+
+## Analisis, bukti, dan latihan
+
+### Bukti dan analisis CSR serta traversal
+
+Untuk CSR, `offsets[u]..offsets[u+1]` adalah interval tepat untuk semua sisi keluar dari `u`. Saat BFS, setiap simpul berubah dari belum ditemukan menjadi ditemukan satu kali; simpul itu lalu masuk antrean satu kali. Setiap interval tetangga hanya dipindai saat simpul dikeluarkan dari antrean, sehingga jumlah pemeriksaan sisi tepat $E$ (graf berarah) dan biaya keseluruhan $O(V+E)$ dengan ruang $O(V+E)$. Invariant antrean: sebelum simpul berjarak $d$ dikeluarkan, semua simpul berjarak kurang dari $d$ telah dikeluarkan; maka penemuan pertama adalah jarak minimum.
+
+Untuk DFS iteratif, stack harus mempertahankan indeks sisi berikutnya, bukan hanya simpul, agar urutan discovery/finish identik dengan DFS rekursif. Interval waktu $(d[u],f[u])$ saling bersarang atau terpisah: pada graf berarah, edge `u → v` adalah back-edge bila interval `v` melingkupi `u`; hubungan interval lain membedakan tree/forward/cross dengan waktu discovery.
+
+## Latihan
+1. Bangun CSR untuk sisi `0→1, 0→2, 1→3, 2→3`; tuliskan `offsets`, `targets`, lalu jarak BFS dari 0.
+2. Berikan argumen mengapa `Array.shift()` tidak diperlukan untuk queue BFS dan tunjukkan batas jumlah enqueue.
+3. Pada graf berarah dengan self-loop `2→2`, tentukan klasifikasi edge dan bagaimana deteksi siklus DFS mengetahuinya.
+
+[Solusi langkah demi langkah](solusi/README.md).
+
+## Referensi runtime dan implementasi
+
+**Runtime dan API terkait:** [Dokumentasi `TypedArray` MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/TypedArray) menjelaskan view pada `ArrayBuffer`; batas stack bukan konstanta lintas build, dan Node mengekspos konfigurasi V8 melalui [`--stack_size`](https://nodejs.org/docs/latest-v24.x/api/cli.html#--stack_size-size).
 
 ---
 

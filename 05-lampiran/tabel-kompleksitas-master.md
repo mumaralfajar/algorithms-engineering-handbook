@@ -13,9 +13,9 @@
 | **Static Array / TypedArray** | $O(1)$ | — | — | $O(n)$ | Kontigu, cache locality terbaik |
 | **Dynamic Array** | $O(1)$ | $O(1)$ amortized | $O(n)$ tengah / $O(1)$ akhir | $O(n)$ | Worst-case resize $O(n)$ |
 | **Linked List (Doubly)** | $O(n)$ | $O(1)$ dengan pointer | $O(1)$ dengan pointer | $O(n)$ | Cache miss tinggi per node |
-| **Skip List** | $O(\log n)$ ekspektasi | $O(\log n)$ ekspektasi | $O(\log n)$ ekspektasi | $O(n)$ ekspektasi | Alternatif lock-free ramah |
+| **Skip List** | $O(\log n)$ ekspektasi | $O(\log n)$ ekspektasi | $O(\log n)$ ekspektasi | $O(n)$ ekspektasi | Versi concurrent/lock-free memerlukan algoritma khusus |
 | **Stack / Queue (Ring Buffer)** | $O(1)$ ujung | $O(1)$ amortized | $O(1)$ | $O(n)$ | Hindari `Array.shift()` $O(n)$ |
-| **Hash Table (Open Addressing / Chaining)** | $O(1)$ rata-rata | $O(1)$ amortized | $O(1)$ rata-rata | $O(n)$ | Worst-case $O(n)$ tanpa universal hash / treeify |
+| **Hash Table (Open Addressing / Chaining)** | $O(1)$ ekspektasi pada asumsi hashing/load factor | $O(1)$ amortized ekspektasi | $O(1)$ ekspektasi | $O(n)$ | Worst-case tetap $O(n)$; universal hashing memberi ekspektasi untuk kunci tetap, bukan jaminan worst-case |
 
 ---
 
@@ -61,7 +61,7 @@
 | **Bellman-Ford** | $O(VE)$ | $O(V)$ | Mendukung bobot negatif & deteksi negative cycle |
 | **Floyd-Warshall** | $O(V^3)$ | $O(V^2)$ | All-pairs shortest paths (graf padat) |
 | **Johnson's Algorithm** | $O(VE + V(V + E)\log V)$ | $O(V^2)$ | All-pairs shortest paths pada graf sparse |
-| **Dinic Max-Flow** | $O(V^2 E)$ (umum), $O(E\sqrt{V})$ (unit) | $O(V + E)$ | Aliran maksimum & Min-Cut |
+| **Dinic Max-Flow** | $O(V^2 E)$ (umum); $O(E\sqrt{V})$ pada unit network (termasuk bipartite matching); $O(E\sqrt{E})$ pada unit-capacity network umum | $O(V + E)$ | Aliran maksimum & Min-Cut ([referensi analisis](https://cp-algorithms.com/graph/dinic.html)) |
 
 ---
 
@@ -71,7 +71,7 @@
 |---|---|---|---|
 | **KMP / Z-Algorithm** | $O(m)$ | $O(n + m)$ | $O(m)$ / $O(n + m)$ |
 | **Aho-Corasick** | $O(\sum |P_i|)$ | $O(n + z)$ | $O(\sum |P_i| \cdot \Sigma)$ |
-| **Suffix Array + Kasai LCP** | $O(n \log n)$ / $O(n \log^2 n)$ | $O(m \log n)$ | $O(n)$ |
+| **Suffix Array + Kasai LCP** | Prefix doubling: $O(n \log n)$ dengan counting sort per putaran (atau $O(n \log^2 n)$ dengan comparison sort); Kasai LCP: $O(n)$ setelah suffix array tersedia | $O(m \log n)$ dengan binary search biasa | $O(n)$ |
 | **Andrew's Monotone Chain (Convex Hull)** | — | $O(n \log n)$ | $O(n)$ |
 | **Bloom Filter ($m$ bit, $k$ hash)** | — | $O(k)$ | $O(m)$ bit |
 | **HyperLogLog / Count-Min Sketch** | — | $O(1)$ / $O(d)$ | Sublinear |

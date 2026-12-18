@@ -1,6 +1,7 @@
 # Modul 30 · Maximum flow & min-cut: Ford-Fulkerson, Edmonds-Karp & Dinic
 
 > **Track:** Java (Java 25 / Maven) · **Bagian V:** Algoritma graf & network flow · **Estimasi:** ±5 jam · **Status:** Selesai
+> **Prasyarat:** M25–M28 (graf, BFS, residual edge, queue dan shortest paths), serta induksi.
 
 Teorema Max-Flow Min-Cut membuktikan bahwa aliran maksimum dari $s$ ke $t$ selalu sama dengan kapasitas minimum suatu $(S, T)$-cut. Dengan mempertahankan residual network, Edmonds-Karp menjamin kompleksitas polinomial $O(VE^2)$ dan Dinic mempercepatnya lewat Level Graph serta Blocking Flow.
 
@@ -21,7 +22,7 @@ Setelah menyelesaikan modul ini, Anda mampu:
 | Algoritma | Strategi Augmentasi | Kompleksitas Umum | Bipartite / Unit-Capacity |
 |---|---|---|---|
 | Edmonds-Karp | BFS lintasan terpendek tunggal | $O(VE^2)$ | $O(VE^2)$ |
-| Dinic | Level Graph + Blocking Flow (`ptr[]`) | $O(V^2 E)$ | $O(E \sqrt{V})$ |
+| Dinic | Level Graph + Blocking Flow (`ptr[]`) | $O(V^2 E)$ (umum) | Unit network: $O(E\sqrt{V})$; general unit-capacity: $O(E\sqrt{E})$ |
 
 ```mermaid
 flowchart TD
@@ -36,7 +37,7 @@ flowchart TD
 > **Di dunia nyata:** Routing kapasitas koridor jaringan telekomunikasi, alokasi worker-task (Bipartite Matching), dan segmentasi graf berbasis Min-Cut mengandalkan algoritma Dinic.
 
 > [!WARNING]
-> **Jebakan:** Melupakan pointer `ptr[u]++` pada DFS Dinic menyebabkan edge buntu dieksplorasi berulang kali dalam fase yang sama dan meruntuhkan kompleksitas menjadi eksponensial.
+> **Jebakan:** Bound standar Dinic mengasumsikan optimasi current-arc (`ptr[u]`) di blocking-flow DFS, agar edge yang sudah terbukti buntu tidak dipindai ulang pada fase yang sama. Tanpa optimasi tersebut, klaim bound standar tidak berlaku; jangan menyebutnya eksponensial tanpa analisis untuk implementasi dan keluarga input tertentu.
 
 ---
 
@@ -55,6 +56,24 @@ Set-Location kode
 
 - Himpunan simpul yang masih terjangkau dari `source` pada residual network setelah aliran maksimal membentuk sisi-$S$ dari Minimum Cut.
 - Dinic hanya menelusuri edge dengan `level[to] == level[u] + 1`.
+
+---
+
+## Bukti dan analisis
+
+**Sertifikat min-cut.** Setelah tidak ada lintasan augmentasi `s→t`, definisikan `S` sebagai simpul yang masih dapat dicapai dari `s` lewat edge residual positif. `t` tidak berada di `S`; semua edge asli dari `S` ke komplemennya jenuh. Aliran bersih yang menyeberangi cut sama dengan kapasitas cut. Setiap cut membatasi nilai aliran dari atas, sehingga ditemukan aliran dan cut dengan nilai sama dan keduanya optimal.
+
+**Bound Dinic.** Untuk jaringan umum, bound klasik adalah `O(V²E)` dengan blocking-flow DFS yang memakai current-arc optimization. Untuk kapasitas satu, bedakan dua kelas: unit networks (setiap simpul selain sumber/tenggelam memiliki satu edge masuk atau satu edge keluar berkapasitas unit; termasuk reduksi matching bipartit) memiliki `O(E√V)`, sedangkan general unit-capacity networks memiliki `O(E√E)`. Syarat kelas input menentukan bound; “unit-capacity” saja tidak cukup untuk menyatakan bound `O(E√V)`.
+
+## Latihan
+
+Untuk kapasitas `s→a=3, s→b=2, a→b=1, a→t=2, b→t=3`, lakukan augmentasi sampai maksimum. Hitung nilai aliran dan identifikasi cut dari residual graph akhir; verifikasi kapasitasnya sama.
+
+**Praktik:** cek konservasi aliran di simpul internal dan kapasitas cut sesudah algoritma selesai. Tambahkan edge kapasitas nol, antiparalel, dan graf tanpa lintasan augmentasi.
+
+**Rujukan Java:** [`ArrayDeque`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ArrayDeque.html) menjelaskan kontrak queue yang dapat digunakan untuk BFS residual.
+
+Penelusuran lengkap: [solusi modul 30](solusi/README.md).
 
 ---
 

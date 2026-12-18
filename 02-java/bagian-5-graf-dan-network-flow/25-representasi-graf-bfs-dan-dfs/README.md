@@ -1,8 +1,9 @@
 # Modul 25 · Representasi graf, BFS, DFS & klasifikasi edge
 
 > **Track:** Java (Java 25 / Maven) · **Bagian V:** Algoritma graf & network flow · **Estimasi:** ±3 jam · **Status:** Selesai
+> **Prasyarat:** M24 (representasi graf dan struktur data dasar), Java collections, serta induksi dan invariant loop.
 
-Di JVM, menyimpan graf berjuta-juta edge sebagai `List<List<Integer>>` memicu object header 12–16 byte per objek `Integer` dan pointer chasing ke heap yang tersebar. Format Compressed Sparse Row (CSR) memampatkan seluruh ketetanggaan ke dua array primitif `int[]` (`offsets` dan `targets`) sehingga traversal BFS dan DFS menjadi sangat ramah CPU cache.
+Di JVM, menyimpan graf berjuta-juta edge sebagai `List<List<Integer>>` menambah wrapper `Integer`, referensi, dan pointer chasing ke heap yang tersebar. Ukuran wrapper/header aktual tidak universal: ia bergantung pada JVM, konfigurasi compressed references, alignment, dan caching; ukur pada runtime target dengan [Java Object Layout (JOL)](https://openjdk.org/projects/code-tools/jol/), jangan menganggap satu ukuran byte sebagai kontrak Java. Format Compressed Sparse Row (CSR) memampatkan seluruh ketetanggaan ke dua array primitif `int[]` (`offsets` dan `targets`) sehingga akses berurutan berpotensi lebih cache-friendly.
 
 ---
 
@@ -37,7 +38,7 @@ flowchart TD
 > **Di dunia nyata:** Mesin routing jalan raya seperti GraphHopper dan layanan analitik graf berbasis JVM (Neo4j Graph Data Science) menggunakan CSR atau array primitif kontigu untuk menghindari tekanan Garbage Collector saat melakukan jutaan traversal per detik.
 
 > [!WARNING]
-> **Jebakan:** Menggunakan `ArrayList<Integer>` untuk setiap edge menyebabkan autoboxing `int` ke `Integer` (16 byte per elemen di HotSpot 64-bit). Untuk graf statis skala besar, selalu gunakan `int[]` primitif CSR.
+> **Jebakan:** `ArrayList<Integer>` menyimpan referensi dan dapat memerlukan wrapper objects (selain nilai yang mungkin berasal dari cache `Integer`). Biaya byte per edge bergantung pada runtime dan pola data; CSR `int[]` cocok dipertimbangkan untuk graf statis besar, bukan aturan universal bagi graf yang sering berubah.
 
 ---
 
@@ -57,6 +58,24 @@ Set-Location kode
 - CSR memungkinkan iterasi tetangga melalui rentang indeks `[edgeStart(u), edgeEnd(u))` tanpa alokasi per simpul.
 - BFS menjamin panjang lintasan terpendek tak-berbobot dalam $\Theta(V + E)$.
 - Back edge pada DFS White-Gray-Black menandakan keberadaan siklus berarah.
+
+---
+
+## Bukti dan analisis
+
+**Mengapa BFS memberi jarak minimum.** Misalkan `d[v]` adalah jarak yang disimpan saat simpul `v` pertama kali ditemukan. Antrean FIFO memproses simpul menurut lapisan jarak yang tidak menurun. Simpul sumber memiliki jarak 0; jika semua simpul pada lapisan `k` telah diproses sebelum lapisan `k+1`, setiap tetangga baru dari lapisan `k` memiliki lintasan panjang `k+1`. Setiap lintasan lebih pendek ke tetangga itu akan berasal dari lapisan lebih kecil yang sudah diproses, sehingga tetangga telah ditemukan sebelumnya. Maka jarak pertama yang dicatat adalah jarak minimum. Setiap simpul dan sisi diproses konstan kali, yakni Θ(V+E).
+
+**Analisis representasi.** Pada CSR, `offsets[v]..offsets[v+1]` adalah rentang tetangga `v`. Satu traversal menyentuh V offset dan E target, sehingga waktunya Θ(V+E) dan penyimpanan Θ(V+E). Sebaliknya, matriks memerlukan Θ(V²) ruang dan pencarian semua tetangga memerlukan Θ(V) per simpul. Klaim footprint objek bergantung pada VM/arsitektur; lihat [Java Object Layout API (JOL)](https://openjdk.org/projects/code-tools/jol/) untuk mengukurnya, bukan menganggap ukuran header tertentu universal.
+
+## Latihan
+
+Graf tak berarah memiliki sisi `(0,1), (0,2), (1,3), (2,3), (3,4)`. Mulai BFS dari 0. Tuliskan jarak, satu kemungkinan parent untuk tiap simpul, lalu nyatakan banyak pemindaian sisi pada CSR. Apa yang berubah jika sisi `(3,4)` dihapus?
+
+**Latihan praktik:** buat CSR untuk graf tersebut, validasi bahwa setiap rentang offset monoton dan `offsets[V] = E`, lalu bandingkan jarak BFS terhadap BFS sederhana berbasis adjacency matrix. Pastikan uji juga graf kosong dan simpul terisolasi.
+
+**Rujukan Java:** Semantik antrean dapat dilihat pada [`ArrayDeque`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ArrayDeque.html); ukuran objek bukan bagian dari kontrak bahasa Java.
+
+Solusi lengkap dan penelusuran ada di [solusi modul 25](solusi/README.md).
 
 ---
 

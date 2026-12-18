@@ -1,6 +1,7 @@
 # Modul 35 · Consistent hashing & arsitektur LSM-Tree
 
 > **Track:** Java (Java 25 / Maven) · **Bagian VI:** String, geometri & struktur probabilistik · **Estimasi:** ±4 jam · **Status:** Selesai
+> **Prasyarat:** M05 (hash tables), M34 (Bloom Filter), sorting/tree map, dan konsep storage.
 
 Consistent Hashing memecah ruang hash menjadi cincin virtual nodes agar penambahan atau penghapusan server hanya memindahkan $\sim 1/N$ kunci. Di tingkat node lokal, LSM-Tree (Log-Structured Merge-Tree) menyerap throughput tulis tinggi lewat MemTable lalu melakukan flush ke SSTable immutable yang dilindungi Bloom Filter.
 
@@ -56,6 +57,24 @@ Set-Location kode
 
 - Virtual nodes meratakan beban shard dan menjaga perpindahan kunci tetap sekitar $\frac{1}{N+1}$ saat menambah node.
 - Bloom Filter memangkas biaya negative lookup di SSTable secara drastis.
+
+---
+
+## Bukti dan analisis
+
+**Batas perpindahan consistent hash.** Dengan hash key seragam pada cincin dan `N` node yang seimbang, menambah node mengambil suatu interval dari successor lama. Tiap key berpindah hanya bila hash-nya jatuh di interval itu; nilai harapan bagian ruang tersebut sekitar `1/(N+1)` untuk node ideal seragam. Virtual node mengurangi variansi ukuran interval, tetapi tidak mengubah jaminan deterministik bahwa hanya rentang lokal yang berubah.
+
+**Tombstone LSM.** Saat pencarian dari MemTable menuju SSTable lama, tombstone yang ditemukan harus menghentikan pencarian dan menandakan penghapusan. Mengabaikannya dapat “menghidupkan kembali” nilai lama. Bloom negative hanya mengizinkan skip file; Bloom positive bukan bukti key ada, sehingga pencarian SSTable tetap wajib.
+
+## Latihan
+
+Ring memiliki token node A:10, B:40, C:80 dan key hash 35, 45, 90. Tentukan owner dengan successor rule. Tambahkan token node D:42; key mana yang pindah? Lalu gambarkan pembacaan `get(k)` ketika MemTable berisi tombstone tetapi SSTable lama masih berisi nilai.
+
+**Praktik:** uji pembandingan token unsigned memakai nilai negatif `long`; uji pula lookup yang Bloom-filter-positive tetapi key tidak ada.
+
+**Rujukan Java:** kontrak [`TreeMap`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/TreeMap.html) mendefinisikan ordering dan `containsKey`; penggunaan `null` sebagai tombstone tetap memerlukan pemeriksaan keberadaan.
+
+Jawaban terurai: [solusi modul 35](solusi/README.md).
 
 ---
 

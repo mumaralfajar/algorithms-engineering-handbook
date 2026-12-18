@@ -1,6 +1,6 @@
 # Modul 26 · Topological sort, SCC (Kosaraju/Tarjan) & articulation points
 
-> **Track:** C# (C# 14 / .NET 10) · **Bagian V:** Algoritma graf & network flow · **Estimasi:** ±4 jam · **Status:** Selesai
+> **Track:** C# (C# 14 / .NET 10) · **Bagian V:** Algoritma graf & network flow · **Estimasi:** ±4 jam · **Status:** Selesai · **Prasyarat:** M25 (representasi graf dan DFS/BFS).
 
 Graf berarah yang merepresentasikan dependensi (paket NuGet, task build, atau compaction SSTable) dapat diratakan ke urutan eksekusi linier melalui Topological Sort jika bebas siklus. Bila siklus hadir, Strongly Connected Components (SCC) memampatkan setiap klaster siklus menjadi satu simpul super sehingga menghasilkan Condensation DAG.
 
@@ -50,6 +50,21 @@ Implementasi tersedia di [kode/src/DirectedGraphLab/DirectedGraphAlgorithms.cs](
 Set-Location kode
 dotnet test -c Release
 ```
+
+---
+
+## Bukti dan analisis
+
+Kahn menghapus simpul dengan derajat masuk nol. Jika proses berhenti sebelum V simpul keluar, graf sisa finite memiliki predecessor untuk setiap simpul; mengikuti predecessor akhirnya mengulang simpul, jadi ada siklus. Sebaliknya, DAG selalu mempunyai sumber. Pada DFS, `low[u]` merangkum indeks ancestor terendah yang dapat dicapai subtree u.
+
+Rujukan teknis: [Strongly connected components dan algoritma Kosaraju](https://cp-algorithms.com/graph/strongly-connected-components.html).
+
+## Latihan
+
+1. Jalankan Kahn pada `0→1,0→2,1→3,2→3`, lalu tambahkan `3→1`. Apa yang dibuktikan oleh simpul yang tersisa?
+2. Nyatakan kondisi articulation point untuk root DFS dan non-root, dengan alasan singkat.
+
+[Solusi lengkap dan pembahasan langkah demi langkah](solusi/README.md).
 
 ---
 

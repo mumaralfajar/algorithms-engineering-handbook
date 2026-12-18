@@ -1,6 +1,6 @@
 # Modul 13 · Binary Search Tree & Order-Statistic Tree
 
-> **Track:** C# (C# 14 / .NET 10) · **Bagian III:** Pohon seimbang & indexing · **Estimasi:** ±3 jam
+> **Track:** C# (C# 14 / .NET 10) · **Bagian III:** Pohon seimbang & indexing · **Estimasi:** ±3 jam · **Prasyarat:** Modul 12 (konsep dan implementasi sebelumnya pada track ini).
 
 Binary Search Tree (BST) memelihara urutan kunci terstruktur sehingga pencarian, penyisipan, penghapusan, serta pencarian tetangga terdekat (`Successor` dan `Predecessor`) berjalan dalam waktu $O(h)$, dengan $h$ adalah tinggi pohon. Dengan mengaugmentasi setiap node memakai atribut ukuran subpohon (`SubtreeSize`), BST berubah menjadi **Order-Statistic Tree** yang mampu menjawab query peringkat (`Select(k)` dan `Rank(key)`) secara dinamis dalam $O(h)$.
 

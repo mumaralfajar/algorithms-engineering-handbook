@@ -1,6 +1,6 @@
 # Modul 39 · Approximation algorithms, rasio aproksimasi & FPTAS
 
-> **Track:** C# (C# 14 / .NET 10) · **Bagian VII:** Teori kompleksitas & optimasi runtime · **Estimasi:** ±4 jam · **Status:** Selesai
+> **Track:** C# (C# 14 / .NET 10) · **Bagian VII:** Teori kompleksitas & optimasi runtime · **Estimasi:** ±4 jam · **Status:** Selesai · **Prasyarat:** M19 (dynamic programming), M21 (greedy) dan definisi optimum.
 
 Ketika suatu masalah optimasi terbukti NP-Hard, kita mencari algoritma polinomial yang menjamin solusi selalu berada dalam faktor $\rho$ dari solusi optimal ($\text{Cost} \le \rho \cdot \text{OPT}$ untuk minimasi, atau $\text{Val} \ge (1 - \varepsilon) \cdot \text{OPT}$ untuk FPTAS maksimasi).
 
@@ -49,6 +49,21 @@ Implementasi tersedia di [ApproximationAlgorithms.cs](kode/src/ApproximationLab/
 Set-Location kode
 dotnet test -c Release
 ```
+
+---
+
+## Bukti dan analisis
+
+Untuk maximal matching M, setiap edge matching memerlukan endpoint berbeda untuk menutupnya, maka OPT≥|M|. Memilih kedua endpoint tiap edge menutup semua edge: edge yang tak tertutup dapat ditambahkan ke M, bertentangan dengan maximality. Jadi cover berukuran 2|M|≤2OPT.
+
+Rujukan teknis: [Introduction to Algorithms (MIT Press), approximation algorithms](https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/).
+
+## Latihan
+
+1. Pada path `1-2-3-4`, ambil matching `{(1,2),(3,4)}`; hasil cover dan rasio terhadap optimum?
+2. Mengapa FPTAS menskalakan nilai tetapi tetap menjaga feasibility knapsack?
+
+[Solusi lengkap dan pembahasan langkah demi langkah](solusi/README.md).
 
 ---
 

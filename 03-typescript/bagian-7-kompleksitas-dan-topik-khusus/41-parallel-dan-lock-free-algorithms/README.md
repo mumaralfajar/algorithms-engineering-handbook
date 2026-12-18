@@ -1,6 +1,7 @@
 # Modul 41 · Algoritma paralel (Work-Span) & struktur data lock-free
 
 > **Track:** TypeScript (TypeScript 7 / Node.js 24) · **Bagian VII:** Teori kompleksitas & optimasi runtime · **Estimasi:** ±4 jam
+> **Prasyarat:** M04 (stack/queue) dan model konkurensi/Atomics dasar.
 
 Modul ini memformalkan paralelisme melalui **Work-Span DAG model** dan **Hukum Brent**, menguraikan pola divide-and-conquer untuk **Worker Threads** di Node.js, serta membangun **Treiber Lock-Free Stack** di atas `SharedArrayBuffer` dan `Atomics.compareExchange` lengkap dengan version tag anti-ABA.
 
@@ -67,6 +68,32 @@ pnpm install --frozen-lockfile
 pnpm run typecheck
 pnpm test
 ```
+
+---
+
+## Analisis, bukti, dan latihan
+
+### Bukti dan analisis paralel serta lock-free
+
+Work-span model mengukur total operasi T₁ dan critical-path span T∞. Pada P prosesor, waktu eksekusi memenuhi batas bawah `T_P≥max(T₁/P,T∞)`; scheduler greedy memberi batas atas `T_P≤T₁/P+T∞` (Brent). Jadi speedup dibatasi parallelism `T₁/T∞`; memecah kerja terlalu kecil dapat menambah overhead tanpa menurunkan span efektif.
+
+Treiber stack linearizes `push`/`pop` pada operasi CAS yang berhasil di head. CAS memastikan hanya satu thread mengubah head berdasarkan nilai lama yang diamati. Namun pointer head yang kembali ke nilai sama dapat memicu ABA; version tag membedakan generasi selama tidak wrap. Tag terbatas 16-bit bukan bukti bebas ABA tanpa batas waktu/operasi; kapasitas dan kebijakan wrap harus dinyatakan.
+
+## Latihan
+1. Jika `T₁=1200`, `T∞=100`, dan P=8, berikan rentang batas Brent untuk waktu paralel.
+2. Tentukan linearization point operasi `push` Treiber.
+3. Mengapa version tag 16-bit mengurangi tetapi tidak menghapus semua risiko ABA?
+
+[Solusi langkah demi langkah](solusi/README.md).
+
+## Referensi runtime dan implementasi
+
+**Runtime version-sensitive:** semantik memori atomik ditentukan spesifikasi ECMAScript [`Atomics`](https://tc39.es/ecma262/#sec-atomics-object), sementara ketersediaan SharedArrayBuffer bergantung lingkungan; dukungan Node dijelaskan pada [`worker_threads`](https://nodejs.org/docs/latest-v24.x/api/worker_threads.html).
+
+## Ringkasan
+
+- Work-span membatasi speedup dengan parallelism `T₁/T∞`; lebih banyak worker tidak menghapus critical path.
+- CAS memberi linearization point untuk operasi Treiber, tetapi tag ABA terbatas tetap memerlukan asumsi/pengelolaan wrap yang jelas.
 
 ---
 

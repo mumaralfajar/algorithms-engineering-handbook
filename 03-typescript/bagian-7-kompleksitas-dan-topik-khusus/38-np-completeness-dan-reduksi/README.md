@@ -1,6 +1,7 @@
 # Modul 38 · NP-Completeness & reduksi polinomial formal
 
 > **Track:** TypeScript (TypeScript 7 / Node.js 24) · **Bagian VII:** Teori kompleksitas & optimasi runtime · **Estimasi:** ±4 jam
+> **Prasyarat:** M37 (verifier dan definisi NP), logika proposisional.
 
 Modul ini membahas konsep **NP-Completeness** dan **polynomial-time Karp reduction** ($\le_p$). Anda akan mempelajari intuisi Teorema Cook-Levin serta membangun rantai reduksi formal $\text{3-SAT} \le_p \text{CLIQUE} \le_p \text{VERTEX-COVER}$ lengkap dengan oracle pembuktian ekuivalensi dua arah.
 
@@ -57,6 +58,32 @@ pnpm install --frozen-lockfile
 pnpm run typecheck
 pnpm test
 ```
+
+---
+
+## Analisis, bukti, dan latihan
+
+### Bukti dan analisis reduksi
+
+Pada reduksi 3-SAT ke CLIQUE, buat satu vertex per literal per klausa dan hubungkan dua vertex bila berasal dari klausa berbeda serta tidak bertentangan (bukan pasangan `x` dan `¬x`). Jika formula memiliki assignment memuaskan, pilih satu literal benar dari tiap klausa; pilihan-pilihan itu saling kompatibel dan membentuk clique ukuran m. Sebaliknya, clique ukuran m harus memilih tepat satu vertex tiap klausa (tak ada edge dalam klausa yang sama), dan tidak memuat kontradiksi; assignment konsisten yang membuat literal terpilih benar memuaskan seluruh klausa. Konstruksi berukuran polynomial.
+
+CLIQUE pada G ekuivalen dengan VERTEX-COVER ukuran `|V|-k` pada graf komplemen: himpunan S clique berarti tidak ada edge komplemen di antara S, sehingga semua edge komplemen menyentuh komplemen S; argumen sebaliknya sama.
+
+## Latihan
+1. Untuk klausa `(x∨y∨¬z)` dan `(¬x∨z∨y)`, pilih literal benar yang membentuk edge antar-klausa.
+2. Mengapa reduksi many-one polynomial mempertahankan status “ya” dan “tidak” untuk membuktikan NP-hardness?
+3. Pada graf G dengan 5 vertex, apa target cover hasil reduksi dari CLIQUE(G,2)?
+
+[Solusi langkah demi langkah](solusi/README.md).
+
+## Referensi runtime dan implementasi
+
+**Runtime version-sensitive:** jangan menarik kesimpulan kompleksitas dari waktu pada satu V8 build; ukuran input dan encoding bit menentukan model kompleksitas. [Node.js performance hooks](https://nodejs.org/docs/latest-v24.x/api/perf_hooks.html) hanya menyediakan alat timing.
+
+## Ringkasan
+
+- Reduksi polynomial mempertahankan jawaban “ya/tidak” dan memindahkan hardness dari masalah sumber ke target.
+- Pada 3-SAT → CLIQUE, pilihan literal konsisten satu per klausa membentuk clique; clique tersebut menghasilkan assignment yang memuaskan.
 
 ---
 

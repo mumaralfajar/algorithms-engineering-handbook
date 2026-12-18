@@ -1,6 +1,7 @@
 # Modul 14 · AVL Tree & rotasi seimbang
 
 > **Track:** TypeScript (TypeScript 7 / Node.js 24) · **Bagian III:** Pohon seimbang & indexing · **Estimasi:** ±4 jam
+> **Prasyarat:** M13 (invariant BST dan successor).
 
 Adelson-Velsky dan Landis (1962) memperkenalkan **AVL Tree** untuk membatasi selisih tinggi subpohon kiri dan kanan setiap node paling banyak $1$. Dengan invariant ketat tersebut, lookup, penyisipan, dan penghapusan dijamin berjalan dalam $O(\log n)$ terburuk.
 

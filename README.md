@@ -16,7 +16,7 @@ Struktur data dan algoritma bersifat universal secara matematis, namun perilaku 
 | [02 · Java](02-java/README.md) | Java 25 / Maven / JUnit 5 | Object header, boxing, Collections Framework, JMH | [Mini Network & Routing Engine](02-java/capstone-routing-engine/README.md) (Dijkstra, A*, MST, Max-Flow, TSP Approx) |
 | [03 · TypeScript](03-typescript/README.md) | TypeScript 7 / Node.js 24 / Vitest | V8 hidden class, `TypedArray`, implementasi custom DS | [Mini Full-Text Search Engine](03-typescript/capstone-search-engine/README.md) (Trie, Aho-Corasick, Suffix Array, BM25, Fuzzy DP) |
 
-Setiap modul kode memiliki **1 project mandiri penuh** (`.slnx`, `pom.xml`, atau `package.json`) agar Anda dapat membuka, menguji invariant, dan menjalankan benchmark mikro pada modul mana pun secara terpisah.
+Setiap modul kode memiliki **1 project mandiri penuh** (`.slnx`, `pom.xml`, atau `package.json`). Seluruh 126 lab juga tercakup dalam runner benchmark per track yang mencatat ukuran input, durasi, dan doubling ratio; workflow CI menyimpan hasilnya sebagai artifact dan tidak menggagalkan build hanya karena variasi timing antar-runner.
 
 ---
 
@@ -29,8 +29,9 @@ algorithms-engineering-handbook/
 ├── SILABUS.md                    # indeks dan progres otomatis seluruh modul
 ├── PANDUAN-PENULISAN.md          # aturan gaya, istilah, dan notasi LaTeX math
 ├── SETUP.md                      # panduan instalasi toolchain Windows, Linux & macOS
+├── .github/scripts/              # pemeriksa integritas Markdown dan kelengkapan kurikulum
 ├── _template/                    # template baku penulisan modul & pembuktian
-├── scripts/                      # silabus-data.mjs & generate-kerangka.mjs
+├── scripts/                      # data silabus, generator kerangka, dan aturan status kelengkapan
 ├── 00-fondasi/                   # 8 modul fondasi matematika & kompleksitas (F01–F08)
 ├── 01-csharp/                    # Track C# 14: Bagian I–VII (M01–M42) + Capstone
 ├── 02-java/                      # Track Java 25: Bagian I–VII (M01–M42) + Capstone
@@ -52,7 +53,9 @@ Lihat daftar lengkap seluruh materi di [SILABUS.md](SILABUS.md).
 
 ---
 
-## Status pengerjaan
+## Riwayat fase pengembangan awal
+
+Fase di bawah menandai tahapan penulisan awal, bukan penilaian mutu atau kelengkapan pedagogis. Status kelengkapan struktural terkini dihitung dari isi modul oleh `scripts/generate-kerangka.mjs` dan ditampilkan di [SILABUS.md](SILABUS.md); modul yang belum memenuhi kriteria panduan tidak akan dilabeli selesai.
 
 | Fase | Ruang Lingkup | Target Unit | Status |
 |---|---|---|---|

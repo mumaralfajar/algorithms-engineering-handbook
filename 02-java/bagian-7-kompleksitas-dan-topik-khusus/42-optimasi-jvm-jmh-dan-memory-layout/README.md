@@ -1,6 +1,7 @@
 # Modul 42 · Optimasi JVM: JMH microbenchmark, Escape Analysis & Vector API
 
 > **Track:** Java (Java 25 / Maven) · **Bagian VII:** Teori kompleksitas & optimasi runtime · **Estimasi:** ±4 jam
+> **Prasyarat:** M01/M06 (memory layout/cache locality), M07 (sorting), Java profiling dan statistik dasar.
 
 Dua algoritma dengan kompleksitas asimtotik $\Theta(n)$ yang sama dapat berbeda kecepatan $5\times$ hingga $20\times$ di JVM akibat **object header**, **boxing**, **GC pressure**, **cache miss**, dan optimasi JIT compiler (C2). Modul ini membedah arsitektur benchmark mikro yang valid di JVM (**JMH**), **Escape Analysis / Scalar Replacement**, serta tata letak memori ramah CPU cache (**Structure-of-Arrays** dan **Vector API**).
 
@@ -66,6 +67,28 @@ Project mandiri modul ini berada di [kode/pom.xml](kode/pom.xml):
 Set-Location kode
 .\mvnw.cmd -B test
 ```
+
+---
+
+## Bukti dan analisis
+
+**Mengapa doubling benchmark memberi bukti empiris, bukan kompleksitas formal.** Jika kernel linear dan input digandakan, waktu ideal mendekati 2×; kernel kuadratik mendekati 4×. Namun ukuran cache, JIT compilation, GC, frekuensi CPU dan noise mengubah rasio. Karena itu lakukan warmup, beberapa iterasi, fork terisolasi, konsumsi hasil (hindari dead-code elimination), laporkan sampel, dan jangan jadikan ambang waktu sebagai tes correctness. Perubahan slope adalah petunjuk untuk diselidiki, bukan pembuktian Big-O.
+
+## Latihan
+
+Dataset `n=2^k` menunjukkan median waktu (ns) `100, 205, 420, 840`. Hitung rasio doubling berurutan dan simpulkan kandidat kompleksitasnya tanpa menyatakan kepastian. Sebutkan dua ancaman validitas serta rancangan eksperimen untuk menguranginya.
+
+**Praktik:** benchmark AoS dan SoA dengan data sama, checksum hasil, minimal tiga skala yang digandakan dan beberapa sampel per skala. Simpan JDK, OS, ukuran, warmup, fork, sampel mentah dan checksum bersama hasil; jangan membandingkan hasil dari mesin yang berbeda sebagai hard gate.
+
+**Rujukan runtime:** [JMH project](https://openjdk.org/projects/code-tools/jmh/) menjelaskan harness microbenchmark; [JEP 508](https://openjdk.org/jeps/508) menjelaskan status Vector API pada Java 25 (incubator, bukan API final). Lihat juga [Java 25 Vector API](https://docs.oracle.com/en/java/javase/25/docs/api/jdk.incubator.vector/module-summary.html). Klaim optimisasi JIT harus diverifikasi pada versi JVM aktual.
+
+Solusi dan interpretasi data: [solusi modul 42](solusi/README.md).
+
+## Ringkasan
+
+- Benchmark yang berguna mengisolasi operasi, memanaskan JIT, mengonsumsi output, dan menyimpan sampel.
+- Doubling ratios membantu membaca skala empiris, tetapi bukan pembuktian kompleksitas atau ambang correctness.
+- Layout dan optimisasi runtime harus diukur pada JVM aktual; Vector API Java 25 masih incubator.
 
 ---
 

@@ -1,6 +1,6 @@
 # Modul 23 · Two pointers, sliding window & binary search on answer
 
-> **Track:** C# (C# 14 / .NET 10) · **Bagian IV:** Paradigma perancangan algoritma · **Estimasi:** ±3 jam
+> **Track:** C# (C# 14 / .NET 10) · **Bagian IV:** Paradigma perancangan algoritma · **Estimasi:** ±3 jam · **Prasyarat:** Modul 22 (konsep dan implementasi sebelumnya pada track ini).
 
 Ketika fungsi predikat atau agregat pada array bersifat monoton, dua teknik sederhana namun sangat bertenaga—**Sliding Window / Two Pointers** ($O(n)$) dan **Binary Search on Answer / Parametric Search** ($O(n \log V)$)—mampu memangkas solusi naif $\Theta(n^2)$ menjadi waktu linear atau kuasi-linear tanpa struktur data tambahan.
 

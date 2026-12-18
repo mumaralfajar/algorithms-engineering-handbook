@@ -1,6 +1,7 @@
 # Modul 26 · Topological sort, SCC (Kosaraju/Tarjan) & articulation points
 
 > **Track:** Java (Java 25 / Maven) · **Bagian V:** Algoritma graf & network flow · **Estimasi:** ±4 jam · **Status:** Selesai
+> **Prasyarat:** M25 (graf, BFS/DFS dan adjacency), stack/queue, serta pembuktian invariant.
 
 Urutan eksekusi pada DAG (Directed Acyclic Graph) diperoleh lewat Topological Sort. Ketika graf berarah mengandung siklus, algoritma Strongly Connected Components (SCC) dari Tarjan atau Kosaraju mengelompokkan simpul-simpul yang saling terjangkau sehingga membentuk Condensation DAG.
 
@@ -57,6 +58,24 @@ Set-Location kode
 
 - Kahn mengembalikan `Optional.empty()` jika dan hanya jika terdapat siklus.
 - Tarjan dan Kosaraju selalu menghasilkan partisi komponen yang sama persis.
+
+---
+
+## Bukti dan analisis
+
+**Kebenaran Kahn.** Induksi pada banyaknya simpul yang dikeluarkan. Simpul berderajat masuk nol tidak memiliki prasyarat tersisa, sehingga aman diletakkan berikutnya. Setelah dikeluarkan, setiap tujuan baru masuk antrean tepat ketika semua pendahulunya telah dikeluarkan. Jika proses berhenti sebelum semua simpul dikeluarkan, subgraf tersisa memiliki setiap simpul berderajat masuk positif; mengikuti predecessor berulang pada himpunan hingga itu pasti mengulang simpul, sehingga ada siklus. Dengan adjacency-list, waktu Θ(V+E).
+
+**Kosaraju.** DFS pertama menyusun simpul berdasarkan waktu selesai menurun. Kondensasi SCC adalah DAG; pada setiap edge antarkomponen, waktu selesai terbesar berada pada sumber komponen. DFS kedua pada graf transpose karena itu hanya menjangkau satu SCC pada satu waktu. Dua DFS dan pembalikan sisi tetap Θ(V+E).
+
+## Latihan
+
+Untuk busur `A→C, B→C, C→D`, tentukan semua urutan topologis. Tambahkan `D→B`; simpul apa yang tertinggal dari Kahn dan bagaimana itu membuktikan ada siklus? Jalankan Kosaraju pada `A→B, B→A, B→C, C→D, D→C` dan kelompokkan SCC.
+
+**Praktik:** validasi urutan topologis dengan mengecek setiap busur `u→v` memenuhi `pos[u] < pos[v]`. Uji graf dengan beberapa komponen dan self-loop.
+
+**Rujukan Java:** kontrak antrean Java 25 tersedia pada [`ArrayDeque`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/ArrayDeque.html); kompleksitas graf berasal dari analisis adjacency-list.
+
+Solusi lengkap: [solusi modul 26](solusi/README.md).
 
 ---
 

@@ -7,14 +7,14 @@ Panduan ini mengikat seluruh penulis dan kontributor di **algorithms-engineering
 ## 1. Struktur baku modul
 
 Setiap modul mengikuti [template modul](_template/README-modul.md) dengan urutan:
-1. Judul dan metadata (`Track/Bagian`, `Estimasi`, `Prasyarat`).
+1. Judul dan metadata (`Track/Bagian`, `Estimasi`, `Prasyarat`). Cantumkan prasyarat yang benar-benar diperlukan; untuk modul awal, tulis `Tidak ada`.
 2. **Tujuan pembelajaran** (3–5 poin terukur).
 3. **Intuisi & formulasi masalah** (masalah matematis yang jelas: Input, Output, dan kendala).
 4. **Analisis matematis & pembuktian formal** (loop invariant, batas asimtotik, relasi rekurensi, atau potential function).
 5. **Visualisasi** (minimal 1 diagram Mermaid tanpa tag HTML `<br>`).
-6. **Implementasi & verifikasi** (penjelasan keputusan struktur data, contoh inti, serta panduan menjalankan unit + invariant + benchmark test).
+6. **Implementasi & verifikasi** (penjelasan keputusan struktur data, contoh inti, serta panduan menjalankan unit + invariant test dan benchmark runner track).
 7. **Callout produksi/dunia nyata & jebakan** (`> [!IMPORTANT]` diawali `**Di dunia nyata:**` dan `> [!WARNING]` diawali `**Jebakan:**`).
-8. **Latihan** (kombinasi soal pembuktian/analisis teori dan soal implementasi kode di folder `solusi/`).
+8. **Latihan** (kombinasi soal pembuktian/analisis teori dan implementasi kode). Simpan solusi lengkap di folder `solusi/` dalam modul terkait, dengan tautan dari latihan; solusi harus menyertakan alasan kebenaran dan kompleksitas, bukan hanya kode.
 9. **Ringkasan** dan tautan navigasi.
 
 ---
@@ -46,6 +46,8 @@ $$
   - **Loop Invariant** wajib memecah tiga tahap secara eksplisit: **Initialization**, **Maintenance**, dan **Termination**.
   - **Amortized Analysis** menyebutkan metode yang dipakai secara eksplisit: **Aggregate Method**, **Accounting Method** (biaya amortized $\hat{c}_i$), atau **Potential Method** ($\Phi(D_i)$ dengan syarat $\Phi(D_0) = 0$ dan $\Phi(D_i) \ge 0$).
   - **NP-Completeness** wajib membuktikan dua bagian: (1) keanggotaan $L \in \text{NP}$ (sertifikat + verifier polinomial), dan (2) reduksi polinomial $L' \le_P L$ dua arah (*if and only if*).
+  - **Benchmark empiris** wajib menyatakan operasi yang diukur, distribusi/ukuran input, warm-up dan pengulangan yang digunakan, serta hasil mentah dan doubling ratio. Benchmark lintas lab dijalankan melalui runner track; simpan hasil CI sebagai artifact dan jangan menganggap timing tunggal sebagai bukti kompleksitas.
+  - **Klaim teknis/runtime yang dapat berubah** harus ditautkan ke sumber primer atau dokumentasi resmi pada bagian yang relevan; cantumkan versi/runtime dan tanggal akses jika perilakunya versi-spesifik.
 
 ---
 
@@ -54,3 +56,7 @@ $$
 - Jangan pernah memakai `<br>` atau `<br/>` di dalam label node Mermaid. Gunakan koma, titik dua, atau frasa singkat.
 - Simpan seluruh file Markdown dan kode dalam UTF-8 tanpa BOM dengan line ending `LF` (kecuali script Windows `.ps1`/`.bat`).
 - Jangan sertakan placeholder `TODO` atau `TBD` di luar blok kode yang sengaja menandai template latihan.
+
+## 5. Status kelengkapan silabus
+
+Label **Selesai** pada modul hanya diberikan bila pemeriksaan struktur menemukan tujuan belajar, metadata prasyarat, diagram, implementasi, latihan, ringkasan, kedua callout, tautan dan file solusi, serta materi analisis/pembuktian. Modul M25–M42 juga harus memiliki rujukan teknis inline. Kriteria ini adalah batas minimum struktural, bukan pengganti review atas kebenaran teori, mutu solusi, atau hasil test kode. Periksa laporan dengan `node .github/scripts/verify-curriculum-quality.mjs`; modul yang belum memenuhi syarat ditampilkan sebagai Draft di `SILABUS.md`.

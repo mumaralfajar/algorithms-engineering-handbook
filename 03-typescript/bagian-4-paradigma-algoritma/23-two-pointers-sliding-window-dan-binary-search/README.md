@@ -1,6 +1,7 @@
 # Modul 23 · Two pointers, sliding window & binary search on answer
 
 > **Track:** TypeScript (TypeScript 7 / Node.js 24) · **Bagian IV:** Paradigma perancangan algoritma · **Estimasi:** ±3 jam · **Status:** Selesai
+> **Prasyarat:** M01 (array) dan M07 (pencarian terurut).
 
 Two pointers dan sliding window memangkas iterasi subarray bersarang $O(n^2)$ menjadi $O(n)$ ketika fungsi evaluasi bersifat monoton terhadap perluasan jendela. Sementara itu, Binary Search on Answer mengubah masalah optimasi menjadi serangkaian uji kelayakan (decision problem) pada fungsi predikat monoton $P(x)$.
 

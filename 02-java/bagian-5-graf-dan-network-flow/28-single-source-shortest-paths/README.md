@@ -1,6 +1,7 @@
 # Modul 28 · Single-source shortest paths: Bellman-Ford, Dijkstra & A*
 
 > **Track:** Java (Java 25 / Maven) · **Bagian V:** Algoritma graf & network flow · **Estimasi:** ±4 jam · **Status:** Selesai
+> **Prasyarat:** M25–M27 (graf, BFS, edge dan queue), serta relaksasi dan invariant.
 
 Pencarian lintasan terpendek dari satu sumber bergantung pada sifat bobot graf. Dijkstra bekerja dalam $O((V + E) \log V)$ untuk bobot non-negatif, Bellman-Ford menangani bobot negatif sekaligus mendeteksi siklus negatif dalam $O(VE)$, sedangkan A* memfokuskan pencarian ke target menggunakan heuristik admissible dan consistent.
 
@@ -57,6 +58,22 @@ Set-Location kode
 
 - Relaksasi edge menjaga upper bound jarak sementara selalu memenuhi $\delta(s, v) \le d[u] + w(u, v)$.
 - Heuristik Manhattan pada grid 4-arah bersifat admissible dan consistent sehingga A* menjamin panjang jalur optimal.
+
+---
+
+## Bukti dan analisis
+
+**Invariant Dijkstra.** Saat simpul `u` berjarak minimum dikeluarkan dari heap, `dist[u]` final. Jika ada lintasan lebih pendek yang belum ditemukan, prefix lintasan itu berakhir pada simpul yang belum-final dengan jarak setidaknya `dist[u]` karena semua bobot nonnegatif; melanjutkan lintasan tidak dapat mengurangi jarak. Kontradiksi. Bukti gagal untuk edge negatif. Bellman–Ford merelaksasi semua edge V−1 kali karena lintasan terpendek tanpa siklus memiliki paling banyak V−1 edge; perbaikan pada putaran berikutnya menandakan siklus negatif reachable.
+
+## Latihan
+
+Pada `s→a=4, s→b=1, b→a=2, a→t=1, b→t=7`, tulis jarak sementara sesudah tiap ekstraksi Dijkstra dan lintasan terpendek `s→t`. Ubah `b→a` menjadi −3; jelaskan kegagalan Dijkstra dan tunjukkan relaksasi Bellman–Ford yang benar.
+
+**Praktik:** bandingkan kedua algoritma pada graf acyclic nonnegatif deterministik; hasil per simpul harus sama. Tambahkan siklus negatif reachable dan unreachable untuk menguji deteksi.
+
+**Rujukan Java:** [`Math.addExact(long,long)`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Math.html#addExact(long,long)) memberi exception untuk overflow, bukan hasil yang diam-diam melingkar.
+
+Solusi lengkap: [solusi modul 28](solusi/README.md).
 
 ---
 

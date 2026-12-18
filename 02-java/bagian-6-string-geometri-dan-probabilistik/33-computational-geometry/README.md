@@ -1,6 +1,7 @@
 # Modul 33 · Computational geometry: orientation, Convex Hull & Closest Pair
 
 > **Track:** Java (Java 25 / Maven) · **Bagian VI:** String, geometri & struktur probabilistik · **Estimasi:** ±4 jam · **Status:** Selesai
+> **Prasyarat:** M10 (sorting), koordinat Kartesius, determinan 2×2, dan batas integer.
 
 Operasi geometri berbasis `double` rentan gagal pada kasus titik segaris (collinear) akibat galat pembulatan IEEE 754. Dengan memakai koordinat integer `long` dan promosi ke `BigInteger` saat menghitung cross product serta kuadrat jarak, seluruh uji orientasi, Convex Hull, dan Closest Pair menjadi eksak.
 
@@ -56,6 +57,22 @@ Set-Location kode
 
 - Andrew's Monotone Chain menghindari fungsi trigonometri `Math.atan2` dan bekerja hanya dengan pengurutan leksikografis $(x, y)$.
 - Pada strip Closest Pair, setiap titik cukup dibandingkan dengan maksimal 7 kandidat berikutnya yang selisih $y$-nya masih di bawah $\delta$.
+
+---
+
+## Bukti dan analisis
+
+**Orientasi eksak.** Tanda cross product `(b-a)×(c-a)` membedakan belok kiri, kanan, dan kolinear. Andrew monotone chain mengurutkan titik lalu membangun rantai dengan menghapus titik terakhir selama belokan tidak convex; titik yang dihapus tidak mungkin menjadi vertex hull karena berada di sisi dalam/segmen antara dua titik yang dipertahankan. Setiap titik masuk dan keluar stack paling sekali, sehingga setelah sorting total `O(n log n)`. Hindari overflow pada perkalian koordinat; `BigInteger` atau batas koordinat yang terbukti aman diperlukan.
+
+## Latihan
+
+Untuk titik `(0,0),(2,0),(2,2),(1,1),(0,2)`, hitung orientasi tripel berurutan dan hull. Apakah `(1,1)` dipertahankan? Jelaskan kebijakan untuk titik kolinear pada tepi.
+
+**Praktik:** bandingkan hull dengan brute-force semua pasangan pada kumpulan kecil; tambahkan duplikasi titik, semua titik kolinear, dan koordinat dekat batas `long`. Validasi bahwa setiap titik input berada di dalam atau pada hull.
+
+**Rujukan Java:** [`BigInteger`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigInteger.html) menyediakan operasi bilangan bulat presisi arbitrer; konversi floating-point tidak menggantikan predikat orientasi eksak.
+
+Solusi dan hitungan determinan: [solusi modul 33](solusi/README.md).
 
 ---
 

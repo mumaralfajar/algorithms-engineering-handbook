@@ -1,6 +1,7 @@
 # Modul 40 · Randomized (Las Vegas vs Monte Carlo) & online algorithms
 
 > **Track:** TypeScript (TypeScript 7 / Node.js 24) · **Bagian VII:** Teori kompleksitas & optimasi runtime · **Estimasi:** ±3 jam
+> **Prasyarat:** M05 (hash/cache) serta probabilitas diskret dasar.
 
 Modul ini membahas dua paradigma penting di luar algoritma deterministik offline: **randomized algorithm** (Las Vegas vs Monte Carlo dan amplifikasi probabilitas) serta **online algorithm** (pengambilan keputusan tanpa mengetahui masukan masa depan dengan jaminan **competitive ratio**).
 
@@ -57,6 +58,32 @@ pnpm install --frozen-lockfile
 pnpm run typecheck
 pnpm test
 ```
+
+---
+
+## Analisis, bukti, dan latihan
+
+### Bukti dan analisis randomized/online
+
+Miller–Rabin untuk bilangan ganjil n menulis `n−1=2^s d` dengan d ganjil. Untuk prima, setiap basis yang tidak habis membagi n memenuhi rantai residu `a^d ≡ 1` atau `a^{2^r d}≡−1 (mod n)` untuk suatu r<s. Composite yang lolos untuk basis acak disebut strong liar; peluangnya paling banyak 1/4 per basis independen, sehingga setelah t basis false-acceptance paling banyak `4^{-t}` (dengan syarat pemilihan basis sesuai domain).
+
+Ski rental: beli pada hari B. Jika musim berakhir lebih cepat, biaya optimum ialah D dan rasio keputusan beli terlambat maksimum `(B+D)/D` saat D mendekati B; bila beli pada B, biaya ≤2B sedangkan optimum ≥B, sehingga competitive ratio 2.
+
+## Latihan
+1. Setelah 8 basis Miller–Rabin independen, berapa batas atas peluang composite lolos?
+2. Untuk biaya sewa harian 1 dan beli 10, kebijakan beli hari ke-10 memiliki rasio kompetitif berapa pada horizon terburuk?
+3. Mengapa Belady optimal tidak bisa dipakai sebagai algoritma online tanpa informasi masa depan?
+
+[Solusi langkah demi langkah](solusi/README.md).
+
+## Referensi runtime dan implementasi
+
+**Runtime version-sensitive:** generator acak bawaan bukan kontrak kriptografis lintas runtime; untuk kebutuhan keamanan gunakan [`crypto.randomBytes()` Node 24](https://nodejs.org/docs/latest-v24.x/api/crypto.html#cryptorandombytessize-callback), dan tetapkan basis deterministik saat menguji reproducibility.
+
+## Ringkasan
+
+- Miller–Rabin memberi batas probabilistik yang turun secara eksponensial terhadap jumlah basis independen yang diuji.
+- Algoritma online dinilai terhadap adversary/OPT; Belady berguna sebagai oracle offline, bukan strategi tanpa informasi masa depan.
 
 ---
 

@@ -1,6 +1,6 @@
 # Modul 15 · Red-Black Tree & pembuktian invariant formal
 
-> **Track:** C# (C# 14 / .NET 10) · **Bagian III:** Pohon seimbang & indexing · **Estimasi:** ±5 jam
+> **Track:** C# (C# 14 / .NET 10) · **Bagian III:** Pohon seimbang & indexing · **Estimasi:** ±5 jam · **Prasyarat:** Modul 14 (konsep dan implementasi sebelumnya pada track ini).
 
 Sementara AVL Tree menjaga keseimbangan ketat dengan selisih tinggi $\le 1$, **Red-Black Tree** melonggarkan syarat tersebut menggunakan pewarnaan node Merah/Hitam sehingga tinggi terpanjang tidak pernah lebih dari dua kali tinggi terpendek. Imbalannya, setiap `Insert` atau `Remove` hanya memerlukan paling banyak $2$ hingga $3$ rotasi di kasus terburuk, menjadikannya struktur dasar di `SortedDictionary<TKey, TValue>` (.NET BCL) dan `std::map` (C++).
 

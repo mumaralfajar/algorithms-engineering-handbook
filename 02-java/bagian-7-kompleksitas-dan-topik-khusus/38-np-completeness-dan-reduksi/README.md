@@ -1,6 +1,7 @@
 # Modul 38 · NP-Completeness & reduksi polinomial formal
 
 > **Track:** Java (Java 25 / Maven) · **Bagian VII:** Teori kompleksitas & optimasi runtime · **Estimasi:** ±4 jam
+> **Prasyarat:** M37 (verifier dan NP), logika SAT, graf/CLIQUE/Vertex Cover, serta reduksi polinomial.
 
 Modul ini membahas konsep **NP-Completeness** dan **polynomial-time Karp reduction** ($\le_p$). Anda akan mempelajari intuisi Teorema Cook-Levin serta membangun rantai reduksi formal dari `3-SAT` ke `CLIQUE` dan `VERTEX-COVER`, lengkap dengan oracle pembuktian ekuivalensi dua arah.
 
@@ -64,6 +65,28 @@ Project mandiri modul ini berada di [kode/pom.xml](kode/pom.xml):
 Set-Location kode
 .\mvnw.cmd -B test
 ```
+
+---
+
+## Bukti dan analisis
+
+**Kebenaran 3-SAT→CLIQUE.** Buat satu vertex untuk setiap literal pada setiap klausa dan hubungkan vertex dari klausa berbeda bila keduanya bukan pasangan literal komplemen. Jika formula satisfiable, pilih satu literal benar dari tiap klausa; pilihan itu konsisten dan setiap pasangan terhubung, sehingga membentuk clique ukuran jumlah klausa. Sebaliknya, clique berukuran jumlah klausa harus mengambil satu vertex per klausa (tak ada edge intra-klausa) dan tidak mengandung pasangan komplemen; tetapkan literal terpilih benar untuk memperoleh assignment yang memenuhi semua klausa. Konstruksi berukuran polinomial. Reduksi menjaga jawaban Ya/Tidak, jadi bersama hardness sumber memberi hardness target.
+
+## Latihan
+
+Reduksi formula `(x∨y∨¬z) ∧ (¬x∨z∨w)` ke graph: sebutkan enam kandidat literal-vertex, beberapa edge kompatibel dan non-edge pasangan komplemen. Berikan clique ukuran 2 untuk assignment `x=true,z=true`; tunjukkan mengapa `x` dan `¬x` tidak boleh sama-sama dipilih.
+
+**Praktik:** untuk semua assignment kecil, cocokkan hasil formula 3-SAT dengan oracle brute force clique pada graph hasil reduksi; batasi ukuran instance agar oracle eksak berakhir.
+
+**Catatan Java:** representasi `boolean[][]` berukuran Θ(V²); spesifikasi [`Math`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Math.html#multiplyExact(int,int)) menyediakan perkalian checked bila menghitung kapasitas array.
+
+Konstruksi dan arah ekuivalensi lengkap: [solusi modul 38](solusi/README.md).
+
+## Ringkasan
+
+- Reduksi many-one polynomial mempertahankan jawaban Ya/Tidak dan dapat dikomposisikan.
+- 3-SAT ke CLIQUE memilih satu literal kompatibel dari tiap klausa.
+- Pembuktian dua arah ekuivalensi adalah syarat correctness reduksi, bukan sekadar transformasi contoh.
 
 ---
 

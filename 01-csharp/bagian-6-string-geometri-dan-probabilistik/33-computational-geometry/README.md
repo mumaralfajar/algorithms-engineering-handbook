@@ -1,6 +1,6 @@
 # Modul 33 · Computational geometry: orientation, Convex Hull & Closest Pair
 
-> **Track:** C# (C# 14 / .NET 10) · **Bagian VI:** String, geometri & struktur probabilistik · **Estimasi:** ±4 jam · **Status:** Selesai
+> **Track:** C# (C# 14 / .NET 10) · **Bagian VI:** String, geometri & struktur probabilistik · **Estimasi:** ±4 jam · **Status:** Selesai · **Prasyarat:** M07 (sorting), integer aritmetika dan notasi kompleksitas.
 
 Dalam geometri komputasional, aritmetika floating-point sering rusak pada kasus collinear atau sudut sangat kecil akibat galat pembulatan. Dengan mempertahankan seluruh koordinat sebagai bilangan bulat `long` dan menghitung cross product memakai `Int128`, uji orientasi, perpotongan segmen, Convex Hull, dan Closest Pair menjadi 100% eksak.
 
@@ -49,6 +49,21 @@ Implementasi tersedia di [GeometryAlgorithms.cs](kode/src/GeometryLab/GeometryAl
 Set-Location kode
 dotnet test -c Release
 ```
+
+---
+
+## Bukti dan analisis
+
+Tanda cross product `(b−a)×(c−a)` menentukan belok kiri/kanan/kolinear tanpa pembagian atau akar. Monotone chain mengurutkan O(n log n), lalu tiap titik masuk dan keluar stack paling sekali, sehingga scan O(n). Tipe integer lebar mengurangi risiko overflow, tetapi batas koordinat tetap harus dibuktikan.
+
+Rujukan teknis: [Convex hull dengan Andrew’s monotone chain](https://cp-algorithms.com/geometry/convex-hull.html).
+
+## Latihan
+
+1. Tentukan orientasi `(0,0),(2,0),(1,3)` dan `(0,0),(2,0),(3,0)`.
+2. Mengapa aturan untuk titik kolinear harus konsisten pada hull?
+
+[Solusi lengkap dan pembahasan langkah demi langkah](solusi/README.md).
 
 ---
 

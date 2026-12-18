@@ -2,14 +2,14 @@
 
 > **Track:** C# (C# 14 / .NET 10) · **Bagian I:** Memori & struktur data linear · **Estimasi:** ±4 jam · **Prasyarat:** F05 · Probabilitas diskrit & M01 · Model memori runtime.
 
-Hash table menjanjikan lookup, insert, dan delete dalam $O(1)$ ekspektasi, namun kinerja riilnya sangat ditentukan oleh dua hal: **kualitas fungsi hash** (tahan terhadap collision adversial) dan **strategi resolusi kolisi** (Separate Chaining vs Open Addressing dengan Robin Hood hashing). Modul ini membuktikan jaminan Universal Hashing dan membandingkannya dengan `Dictionary<TKey, TValue>` .NET 10.
+Hash table dapat memberi lookup, insert, dan delete dalam $O(1)$ ekspektasi pada asumsi distribusi hash yang sesuai, tetapi kinerja riilnya juga bergantung pada **strategi resolusi kolisi** (Separate Chaining vs Open Addressing dengan Robin Hood hashing). Universal hashing membatasi ekspektasi kolisi untuk himpunan kunci tetap yang dipilih independen dari fungsi acak; ia tidak menghapus worst-case collision dan bukan jaminan umum terhadap adversary adaptif yang dapat mempelajari fungsi hash. Modul ini membandingkannya dengan `Dictionary<TKey, TValue>` .NET.
 
 ---
 
 ## Tujuan pembelajaran
 
 Setelah menyelesaikan modul ini, Anda mampu:
-1. Membuktikan batas kolisi $\Pr\{h(x) = h(y)\} \le 1/m$ pada Carter-Wegman Universal Hashing dan ekspektasi panjang rantai $O(1 + \alpha)$.
+1. Membuktikan batas kolisi pasangan kunci tetap yang independen dari pilihan hash pada Carter-Wegman Universal Hashing dan ekspektasi panjang rantai $O(1 + \alpha)$.
 2. Mengimplementasikan Separate Chaining serta Open Addressing **Robin Hood Hashing** dengan backward-shift deletion.
 3. Menjelaskan arsitektur internal `Dictionary<TKey, TValue>` di .NET 10 dan bahaya HashDoS.
 
@@ -23,7 +23,9 @@ $$
 \forall x \neq y \in U, \quad \Pr_{h \in \mathcal{H}}\{h(x) = h(y)\} \le \frac{1}{m}
 $$
 
-Menggunakan **Indicator Random Variable** $X_y = I\{h(y) = h(x)\}$ dan Linearity of Expectation (F05), untuk load factor $\alpha = n/m$, ekspektasi jumlah kunci lain di bucket yang sama dengan $x$ adalah:
+Probabilitas di atas mengambil acak atas pemilihan $h$; pasangan $x,y$ dianggap sudah tetap sebelum $h$ dipilih, dan distribusi kunci tidak boleh bergantung pada hasil pilihan tersebut. Untuk Carter–Wegman modular, domain kunci juga harus dipetakan ke residu yang berbeda modulo $p$. Jaminan ini adalah ekspektasi pasangan, bukan jaminan bahwa collision tidak terjadi atau bahwa setiap input memiliki rantai pendek: untuk setiap seed/fungsi tertentu tetap mungkin ada $n$ kunci yang bertabrakan dan biaya worst-case lookup mencapai $\Theta(n)$. Jika adversary dapat mengamati atau mengadaptasi kunci terhadap hash/seed yang dipakai, asumsi independensi gugur; universal hashing sendiri tidak memberi jaminan umum terhadap adversary adaptif.
+
+Dengan **Indicator Random Variable** $X_y = I\{h(y) = h(x)\}$ dan Linearity of Expectation (F05), untuk himpunan $n$ kunci tetap yang independen dari $h$ serta load factor $\alpha = n/m$, ekspektasi jumlah kunci lain di bucket yang sama dengan $x$ adalah:
 
 $$
 E[N_x] = \sum_{y \neq x} \Pr\{h(y) = h(x)\} \le \sum_{y \neq x} \frac{1}{m} \le \frac{n}{m} = \alpha
@@ -62,7 +64,7 @@ Project mandiri tersedia di [kode/HashTableLab.slnx](kode/HashTableLab.slnx):
 **Internal `Dictionary<TKey, TValue>` .NET 10:** Memakai array `int[] _buckets` + array kontigu `Entry[] _entries` (separate chaining berbasis indeks array, bukan linked list objek di heap—sehingga cache-friendly!) dan me-resize ke bilangan prima berikutnya saat penuh.
 
 > [!IMPORTANT]
-> **Di dunia nyata:** Untuk string keys di .NET, `string.GetHashCode()` sudah dirandomisasi per proses sejak .NET Core untuk mencegah HashDoS. Namun jika Anda membuat key struct/class custom, wajib meng-override `GetHashCode()` dengan `HashCode.Combine(...)`.
+> **Di dunia nyata:** Implementasi `string.GetHashCode()` dan hash koleksi merupakan detail runtime; dokumentasi .NET menyatakan hash code tidak boleh dipakai sebagai nilai stabil lintas proses/versi ([`String.GetHashCode`](https://learn.microsoft.com/dotnet/api/system.string.gethashcode?view=net-10.0)). Jangan menganggap randomisasi runtime sebagai kontrak keamanan terhadap semua adversary. Untuk key custom, implementasikan `GetHashCode()` konsisten dengan `Equals`; `HashCode.Combine(...)` membantu menggabungkan komponen, tetapi tidak dengan sendirinya membuktikan collision-resistance.
 
 > [!WARNING]
 > **Jebakan:** Menggunakan Open Addressing dengan tombstone tanpa pernah membersihkan atau me-rehash saat jumlah tombstone tinggi—meski `Count` kecil, pencarian miss tetap harus menelusuri seluruh rantai tombstone hingga $\Theta(m)$! Backward-shift deletion pada Robin Hood mencegah masalah ini sepenuhnya.
@@ -79,7 +81,7 @@ Project mandiri tersedia di [kode/HashTableLab.slnx](kode/HashTableLab.slnx):
 
 ## Ringkasan
 
-- Universal Hashing menjamin ekspektasi panjang rantai $O(1 + \alpha)$ bahkan terhadap input adversial.
+- Universal Hashing memberi ekspektasi panjang rantai $O(1 + \alpha)$ untuk kunci tetap yang independen dari pemilihan hash; worst-case untuk satu fungsi tetap masih dapat $\Theta(n)$.
 - Robin Hood Hashing memperkecil variansi DIB dan mendukung early-exit lookup serta backward-shift deletion tanpa tombstone.
 - `Dictionary<TKey, TValue>` .NET menggabungkan chaining dengan array kontigu `Entry[]` untuk menjaga cache locality.
 

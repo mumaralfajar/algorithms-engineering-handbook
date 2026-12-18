@@ -1,6 +1,7 @@
 # Modul 12 · External sorting, K-way merge & replacement selection
 
 > **Track:** TypeScript (TypeScript 7 / Node.js 24) · **Bagian II:** Sorting & order statistics · **Estimasi:** ±3 jam
+> **Prasyarat:** M09 (heap) dan M10 (sorting/stabilitas).
 
 Ketika ukuran dataset jauh melampaui kapasitas RAM (misalnya file log puluhan gigabyte atau indeks database), seluruh data tidak dapat dimuat ke array Node.js sekaligus. **External Merge Sort** memecah file menjadi run terurut yang muat di memori, lalu menggabungkannya secara streaming menggunakan **K-Way Merge** berbasis Min-Heap agar biaya I/O disk minimal.
 

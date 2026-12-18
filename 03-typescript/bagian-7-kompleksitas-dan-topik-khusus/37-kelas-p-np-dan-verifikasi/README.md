@@ -1,6 +1,7 @@
 # Modul 37 · Kelas P, NP, co-NP & verifikasi waktu polinomial
 
 > **Track:** TypeScript (TypeScript 7 / Node.js 24) · **Bagian VII:** Teori kompleksitas & optimasi runtime · **Estimasi:** ±3 jam
+> **Prasyarat:** Logika proposisional, notasi big-O, serta konsep sertifikat/witness.
 
 Modul ini membangun fondasi formal teori kompleksitas komputasi: membedakan **decision problem** dari **optimization problem**, memformalkan kelas $\text{P}$, $\text{NP}$, dan $\text{co-NP}$ melalui verifier waktu polinomial, serta mengimplementasikan **polynomial verifier** untuk Hamiltonian Cycle, Subset Sum (`bigint` bebas overflow), dan Boolean SAT.
 
@@ -59,6 +60,32 @@ pnpm install --frozen-lockfile
 pnpm run typecheck
 pnpm test
 ```
+
+---
+
+## Analisis, bukti, dan latihan
+
+### Bukti dan analisis verifier polynomial
+
+Bahasa L berada di NP bila ada verifier deterministik V dan polinomial p sehingga `x∈L` tepat ketika ada witness w dengan panjang `|w|≤p(|x|)` dan V menerima `(x,w)` dalam waktu polynomial. Ini membuktikan keanggotaan dengan sertifikat yang dapat diperiksa, bukan menemukan sertifikat secara efisien.
+
+Contoh subset sum: witness adalah indeks elemen yang dipilih. Verifier memeriksa indeks valid/tidak berulang lalu menjumlahkan nilai, sehingga operasi linear dalam panjang daftar (dengan biaya bit-aritmetika yang bergantung panjang integer). Sertifikat yang salah ditolak; sertifikat benar diterima. Ukuran witness dan ukuran encoding input perlu dihitung dalam model bit, bukan hanya banyaknya elemen.
+
+## Latihan
+1. Definisikan witness untuk Hamiltonian cycle dan berikan biaya verifikasi asimtotik pada matriks adjacency n×n.
+2. Mengapa verifier polynomial tidak membuktikan bahwa pencarian witness juga polynomial?
+3. Apa yang salah bila verifier subset-sum menerima indeks yang sama dua kali?
+
+[Solusi langkah demi langkah](solusi/README.md).
+
+## Referensi runtime dan implementasi
+
+**Runtime version-sensitive:** batas waktu pada verifier harus berbasis operasi dan ukuran bit; untuk eksperimen Node gunakan [`perf_hooks`](https://nodejs.org/docs/latest-v24.x/api/perf_hooks.html), tetapi timing bukan bukti kompleksitas polynomial.
+
+## Ringkasan
+
+- NP menyatakan witness berukuran polinomial dapat diverifikasi dalam waktu polinomial; bukan bahwa witness dapat ditemukan dengan cepat.
+- Verifier harus memvalidasi format, batas indeks, keunikan, dan nilai sertifikat sesuai definisi masalah.
 
 ---
 

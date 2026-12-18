@@ -1,6 +1,7 @@
 # Modul 35 · Consistent hashing & arsitektur LSM-Tree
 
 > **Track:** TypeScript (TypeScript 7 / Node.js 24) · **Bagian VI:** String, geometri & struktur probabilistik · **Estimasi:** ±4 jam · **Status:** Selesai
+> **Prasyarat:** M05 (hash table), M34 (Bloom filter), dan model key-value.
 
 Consistent Hashing dengan Virtual Nodes mendistribusikan kunci ke shard secara merata sekaligus menjaga perpindahan kunci tetap sekitar $1/N$ saat menambah node baru. Di setiap node penyimpanan, LSM-Tree menulis ke MemTable di memori dan me-flush ke SSTable immutable yang dilindungi Bloom Filter.
 
@@ -58,6 +59,27 @@ pnpm test
 
 - Virtual nodes membuat distribusi kunci jauh lebih seimbang di seluruh node fisik.
 - Bloom Filter memangkas scan SSTable secara dramatis ketika query mencari kunci yang tidak ada.
+
+---
+
+## Analisis, bukti, dan latihan
+
+### Bukti dan analisis consistent hashing serta LSM
+
+Pada ring hash, key dan node dipetakan ke ruang melingkar; sebuah key dilayani successor node searah jarum jam. Saat node ditambah/dihapus, hanya interval antara node itu dan predecessor yang berpindah, berbeda dengan rehash seluruh key. Dengan r replika virtual yang tersebar acak, simpangan beban berkurang saat r naik (tetapi memori metadata bertambah); distribusi uniform tetap asumsi hash, bukan jaminan mutlak.
+
+LSM mengubah random write menjadi append/sequential write: update masuk memtable, flush menjadi SST terurut, lalu compaction menggabungkan level. Bloom filter melewati SST yang pasti tidak memiliki key; tombstone mempertahankan delete sampai compaction membuang versi lama. Trade-off: write amplification karena rewrite saat compaction dan read amplification karena pencarian beberapa run.
+
+## Latihan
+1. Jika node baru mengambil interval successor pada ring, mengapa hanya sebagian key berpindah?
+2. Dalam urutan `put(k,A), flush, delete(k), flush`, apa yang harus dikembalikan `get(k)` dan mengapa tombstone tidak boleh diabaikan?
+3. Sebutkan efek menaikkan flush threshold terhadap write/read amplification.
+
+[Solusi langkah demi langkah](solusi/README.md).
+
+## Referensi runtime dan implementasi
+
+**Runtime version-sensitive:** model memori LSM di sini bersifat algoritmik; saat implementasi di Node, ukur heap dengan [`process.memoryUsage()` Node 24](https://nodejs.org/docs/latest-v24.x/api/process.html#processmemoryusage) dan jangan menganggap ukuran objek JS tetap lintas versi.
 
 ---
 

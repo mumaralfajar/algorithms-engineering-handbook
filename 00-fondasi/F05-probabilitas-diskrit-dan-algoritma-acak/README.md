@@ -2,7 +2,7 @@
 
 > **Bagian:** 00 · Fondasi matematika & kompleksitas · **Estimasi:** ±3 jam · **Prasyarat:** F01 · Teknik pembuktian dan F03 · Deret harmonik.
 
-Banyak struktur data dan algoritma paling cepat di dunia nyata—Randomized Quicksort, Skip List, Universal Hashing, dan Bloom Filter—memakai keacakan internal untuk menghindari skenario worst-case. Untuk menganalisisnya secara formal tanpa tersesat dalam perhitungan probabilitas gabungan yang rumit, alat paling ampuh di CLRS adalah Linearity of Expectation dan Indicator Random Variables.
+Banyak struktur data dan algoritma—Randomized Quicksort, Skip List, Universal Hashing, dan Bloom Filter—memakai keacakan internal untuk mengurangi risiko input yang memicu perilaku buruk pada model tertentu. Randomisasi umumnya memberi jaminan ekspektasi atau probabilitas tinggi, bukan menghapus seluruh worst case. Untuk menganalisisnya secara formal tanpa tersesat dalam perhitungan probabilitas gabungan yang rumit, alat penting di CLRS adalah Linearity of Expectation dan Indicator Random Variables.
 
 ---
 
@@ -18,7 +18,7 @@ Setelah menyelesaikan modul ini, Anda mampu:
 ## 1. Average-case vs Randomized Expected Time
 
 - **Average-case analysis:** Mengasumsikan input diambil dari distribusi tertentu (misalnya semua $n!$ permutasi sama mungkin). Jika musuh (adversary) mengirim input terurut terbalik, asumsi ini gugur.
-- **Randomized algorithm:** Keacakan berada **di dalam algoritma** (misalnya memilih pivot acak atau fungsi hash acak). Karena itu, batas ekspektasi $\Theta(n \log n)$ berlaku untuk **setiap** input, termasuk input adversial!
+- **Randomized algorithm:** Keacakan berada **di dalam algoritma** (misalnya memilih pivot acak atau fungsi hash acak). Untuk input tetap yang ditentukan sebelum random bits algoritma diketahui, Randomized Quicksort memiliki ekspektasi $\Theta(n \log n)$ atas pilihan pivot, termasuk ketika input tersebut adversarial. Jaminan ini tidak otomatis berlaku terhadap adaptive adversary yang dapat mengamati random bits dan menyesuaikan input saat algoritma berjalan.
 
 ```mermaid
 flowchart LR
@@ -73,10 +73,10 @@ $$
 \Pr\{X \ge (1 + \delta)\mu\} \le \left(\frac{e^\delta}{(1+\delta)^{1+\delta}}\right)^\mu
 $$
 
-Peluruhan eksponensial inilah yang menjamin tinggi Skip List atau panjang rantai bucket Universal Hashing tetap $O(\log n)$ dengan probabilitas sangat tinggi.
+Chernoff Bound dapat memberi probabilitas kegagalan eksponensial kecil bila variabel yang dijumlahkan memenuhi asumsi independensi. Analisis tinggi Skip List dan panjang rantai pada Universal Hashing memerlukan model randomisasi serta asumsi spesifiknya; hasil tersebut bukan jaminan universal untuk setiap implementasi.
 
 > [!IMPORTANT]
-> **Di dunia nyata:** Setiap endpoint API publik yang memakai Hash Table (atau menerima input kunci dari pengguna) wajib memakai randomized hashing (seperti SipHash atau seed acak per proses) agar penyerang tidak dapat memicu HashDoS $O(n^2)$.
+> **Di dunia nyata:** Untuk layanan yang menerima kunci dari sumber tak tepercaya, periksa mitigasi collision-DoS pada implementasi hash table yang dipakai. Keyed hashing atau seed acak dapat membantu terhadap input yang ditetapkan sebelum seed diketahui, tetapi bukan pengganti batas sumber daya dan bukan jaminan terhadap setiap model adversary.
 
 > [!WARNING]
 > **Jebakan:** Menggunakan PRNG non-kriptografis yang mudah ditebak (`new Random(fixedSeed)` atau LCG lemah) untuk keamanan hash table, atau mengasumsikan $E[X \cdot Y] = E[X] E[Y]$ (perkalian **membutuhkan** independensi, tidak seperti penjumlahan!).

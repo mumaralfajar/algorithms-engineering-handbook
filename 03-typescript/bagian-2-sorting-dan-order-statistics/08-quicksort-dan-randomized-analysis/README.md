@@ -1,6 +1,7 @@
 # Modul 08 · Quicksort, Hoare/Lomuto partition & randomized analysis
 
 > **Track:** TypeScript (TypeScript 7 / Node.js 24) · **Bagian II:** Sorting & order statistics · **Estimasi:** ±4 jam
+> **Prasyarat:** M07 (partisi dan sorting dasar).
 
 Quicksort menjadi pilihan utama pada banyak sistem karena bekerja in-place ($O(\log n)$ ruang tambahan) dengan konstanta cache locality yang sangat kecil. Namun pemilihan pivot yang buruk atau banyaknya nilai duplikat dapat menjatuhkan performanya ke $\Theta(n^2)$ sekaligus memicu stack overflow. Modul ini membuktikan batas ekspektasi $\Theta(n \log n)$ menggunakan Indicator Random Variables serta membahas partisi Lomuto, Hoare, 3-Way, dan IntroSort.
 
@@ -25,7 +26,7 @@ Setelah menyelesaikan modul ini, Anda mampu:
 
 ## 2. Bukti ekspektasi $\Theta(n \log n)$ via indicator random variable
 
-Misalkan urutan terurut elemen input adalah $z_1 < z_2 < \dots < z_n$. Definisikan variabel acak indikator $X_{ij} = \mathbf{1}\{\text{$z_i$ dibandingkan dengan $z_j$}\}$. Dua elemen $z_i$ dan $z_j$ ($i < j$) dibandingkan **hanya jika** salah satu dari keduanya terpilih sebagai pivot pertama di antara himpunan $Z_{ij} = \{z_i, z_{i+1}, \dots, z_j\}$ sebelum elemen tengah mana pun terpilih. Karena pivot dipilih seragam acak dari $Z_{ij}$ yang berukuran $j - i + 1$:
+Anggap input ditetapkan sebelum random bits algoritma diketahui dan pivot dipilih seragam acak pada tiap partisi. Misalkan urutan terurut elemen input adalah $z_1 < z_2 < \dots < z_n$. Definisikan variabel acak indikator $X_{ij} = \mathbf{1}\{\text{$z_i$ dibandingkan dengan $z_j$}\}$. Dua elemen $z_i$ dan $z_j$ ($i < j$) dibandingkan **hanya jika** salah satu dari keduanya terpilih sebagai pivot pertama di antara himpunan $Z_{ij} = \{z_i, z_{i+1}, \dots, z_j\}$ sebelum elemen tengah mana pun terpilih. Karena pivot dipilih seragam acak dari $Z_{ij}$ yang berukuran $j - i + 1$:
 
 $$
 \Pr[X_{ij} = 1] = \frac{2}{j - i + 1}
@@ -38,6 +39,11 @@ E[X] = \sum_{i=1}^{n-1} \sum_{j=i+1}^{n} \frac{2}{j - i + 1} = \sum_{i=1}^{n-1} 
 $$
 
 ---
+
+## Ringkasan
+
+- Untuk setiap input tetap yang tidak beradaptasi terhadap random bits, Randomized Quicksort memiliki ekspektasi $O(n \log n)$ atas pilihan pivot.
+- Three-way partition menghindari kerja berulang pada elemen yang sama, sedangkan Introsort memberi batas worst-case $O(n \log n)$.
 
 ## 3. Mitigasi worst-case & batas stack $O(\log n)$
 

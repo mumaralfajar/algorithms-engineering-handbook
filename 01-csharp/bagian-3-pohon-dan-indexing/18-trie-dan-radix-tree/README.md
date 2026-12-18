@@ -1,6 +1,6 @@
 # Modul 18 · Trie, compressed radix tree & Patricia trie
 
-> **Track:** C# (C# 14 / .NET 10) · **Bagian III:** Pohon seimbang & indexing · **Estimasi:** ±3 jam
+> **Track:** C# (C# 14 / .NET 10) · **Bagian III:** Pohon seimbang & indexing · **Estimasi:** ±3 jam · **Prasyarat:** Modul 17 (konsep dan implementasi sebelumnya pada track ini).
 
 Hash table tidak dapat menjawab query *autocomplete* ("semua kunci berawalan `algo`") tanpa memindai seluruh isi tabel. **Trie** mengindeks string karakter demi karakter sehingga lookup dan pencarian prefix berbiaya $O(L)$ terhadap panjang string $L$, terlepas dari jumlah total kunci $n$. **Compressed Radix Tree (Patricia Trie)** memampatkan rantai node beranak tunggal menjadi satu edge berlabel substring agar hemat memori.
 

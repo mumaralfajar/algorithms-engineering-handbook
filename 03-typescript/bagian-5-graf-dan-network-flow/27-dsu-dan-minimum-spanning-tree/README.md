@@ -1,6 +1,7 @@
 # Modul 27 · Disjoint Set Union (O(alpha(n))) & Minimum Spanning Tree
 
 > **Track:** TypeScript (TypeScript 7 / Node.js 24) · **Bagian V:** Algoritma graf & network flow · **Estimasi:** ±4 jam · **Status:** Selesai
+> **Prasyarat:** M05 (himpunan/hash) dan M09 (heap).
 
 Disjoint Set Union (DSU) berbasis `Int32Array` mengelola himpunan saling lepas dalam waktu amortisasi $O(\alpha(n))$ dengan alokasi memori minimal di V8. Bersama Teorema Cut Property, DSU menjadi mesin penggerak algoritma Kruskal untuk membangun Minimum Spanning Tree (MST) dalam $O(E \log E)$.
 
@@ -57,6 +58,25 @@ pnpm test
 
 - Union by Rank + Path Compression menjaga tinggi pohon DSU tetap datar sehingga biaya per operasi $O(\alpha(n))$.
 - Kruskal dan Prim selalu menghasilkan total bobot MST yang identik pada graf terhubung yang sama.
+
+---
+
+## Analisis, bukti, dan latihan
+
+### Bukti dan analisis MST/DSU
+
+**Cut property.** Untuk cut $(S,V\setminus S)$ yang menghormati edge-edge yang telah dipilih, edge minimum yang melintasi cut aman: jika suatu MST belum memuatnya, tambahkan edge itu sehingga terbentuk siklus; siklus tersebut memiliki edge lain yang melintasi cut dengan bobot tidak lebih kecil. Mengganti edge itu tidak menaikkan bobot dan menghasilkan MST yang memuat edge pilihan. Kruskal selalu memilih edge minimum yang menghubungkan dua komponen; DSU menjaga bahwa edge yang membentuk siklus ditolak. Kompleksitas pengurutan $O(E\log E)$ dan operasi DSU amortized $O(\alpha(V))$.
+
+## Latihan
+1. Untuk edge berbobot `AB=1, BC=2, AC=3, CD=4, BD=5`, telusuri keputusan Kruskal dan total bobot MST.
+2. Jelaskan mengapa edge yang menghubungkan dua komponen DSU aman dipilih, tetapi edge dalam satu komponen harus ditolak.
+3. Jika semua bobot sama dan graf terhubung, apakah MST unik? Berikan contoh dan dua MST.
+
+[Solusi langkah demi langkah](solusi/README.md).
+
+## Referensi runtime dan implementasi
+
+**Runtime version-sensitive:** dokumentasi [`Array.prototype.sort`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort) menetapkan stabilitas ECMAScript modern, tetapi bukan biaya implementasi/engine; benchmark track mencatat versi Node/V8 untuk menghindari asumsi lintas versi.
 
 ---
 

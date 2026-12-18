@@ -1,8 +1,9 @@
 # Modul 42 · Optimasi V8: Monomorphic IC, TypedArray & pengantar WebAssembly
 
 > **Track:** TypeScript (TypeScript 7 / Node.js 24) · **Bagian VII:** Teori kompleksitas & optimasi runtime · **Estimasi:** ±4 jam
+> **Prasyarat:** M01 (model runtime), M06 (locality), dan dasar pengukuran eksperimen.
 
-Meskipun kompleksitas asimtotik sama-sama $O(n)$, kode TypeScript/JavaScript di V8 dapat mengalami perlambatan drastis apabila memicu **megamorphic inline cache**, alokasi heap objek sementara, atau pointer chasing pada array objek. Modul ini membahas cara menjaga **Monomorphic IC**, memakai `Float64Array` untuk komputasi numerik, serta kapan memindahkan kernel CPU ke **WebAssembly**.
+Meskipun kompleksitas asimtotik sama-sama $O(n)$, biaya nyata TypeScript/JavaScript dapat dipengaruhi pola inline cache, alokasi objek sementara, dan pointer chasing. Efek serta besar dampaknya bergantung pada versi V8 dan workload, sehingga ukur sebelum memilih optimisasi. Modul ini membahas cara menjaga **Monomorphic IC**, memakai `Float64Array` untuk komputasi numerik, serta kapan memindahkan kernel CPU ke **WebAssembly**.
 
 ---
 
@@ -21,12 +22,12 @@ Setelah menyelesaikan modul ini, Anda mampu:
 
 ### 1. Menjaga Inline Cache (IC) Monomorphic
 
-V8 menyematkan **Hidden Class** pada setiap objek berdasarkan urutan dan tipe inisialisasi propertinya. Jika fungsi akses selalu menerima objek dengan satu Hidden Class yang sama, IC bersifat **monomorphic** dan JIT TurboFan dapat meng-inline akses field menjadi satu instruksi offset memori. Sebaliknya, mencampur objek dengan urutan properti berbeda atau properti opsional dinamis mengubah IC menjadi **polymorphic** atau **megamorphic** (lookup hash lambat).
+V8 menggunakan metadata bentuk objek (sering disebut **Hidden Class/Map**) untuk mengoptimalkan akses properti; [uraian V8 tentang fast properties](https://v8.dev/blog/fast-properties) menjelaskan model implementasinya. Fungsi yang menerima satu bentuk objek dapat memiliki IC monomorphic dan menjadi kandidat optimisasi JIT. Bentuk properti yang beragam dapat membuat IC polymorphic/megamorphic dan mengubah peluang optimisasi; ini detail implementasi yang dapat berubah antarversi, bukan jaminan instruksi atau latency tertentu.
 
 ### 2. Batch Numeric via Float64Array & Kapan ke WebAssembly
 
-- **`Float64Array`:** Menyimpan nilai IEEE-754 64-bit secara kontigu tanpa boxing heap, sehingga sangat ramah CPU cache dan mudah dioptimalkan TurboFan.
-- **WebAssembly:** Pindahkan kernel ke `.wasm` apabila komputasi bersifat CPU-bound intensif dengan data biner kontigu (seperti SIMD vector math, kompresi, kriptografi, atau parsing biner besar) sehingga biaya marshalling JS-ke-Wasm terbayar oleh kecepatan eksekusi deterministik tanpa deoptimisasi JIT.
+- **`Float64Array`:** Menyimpan elemen IEEE-754 64-bit dalam storage typed-array yang berurutan; akses JS tetap menggunakan nilai Number. Layout dapat membantu locality, tetapi tidak menjamin peningkatan performa untuk semua ukuran/workload.
+- **WebAssembly:** Pertimbangkan `.wasm` untuk kernel CPU-bound dengan data biner kontigu hanya setelah profiling menunjukkan manfaat yang menutup biaya boundary/marshalling. Wasm tidak otomatis lebih cepat; ukur implementasi terhadap baseline V8 pada versi runtime dan workload sasaran.
 
 ```mermaid
 flowchart TD
@@ -40,7 +41,7 @@ flowchart TD
 > **Di dunia nyata:** Library grafik, audio, dan machine learning di JS/TS (seperti TensorFlow.js dan Three.js) menempatkan seluruh buffer koordinat dan matriks ke dalam `Float32Array` / `Float64Array` atau backend WebAssembly SIMD.
 
 > [!WARNING]
-> **Jebakan:** Memanggil `arr.split(',')` atau `delete obj.prop` di dalam hot loop merusak Hidden Class menjadi dictionary mode dan memicu alokasi garbage collection masif.
+> **Jebakan:** `split()` membuat hasil berupa array/string baru; `delete obj.prop` dapat mengubah representasi/optimisasi objek. Dampak pastinya bergantung pola dan versi V8—jangan mengasumsikan tiap pemanggilan pasti memicu dictionary mode atau GC masif; ukur hot path dan hindari alokasi yang tidak diperlukan.
 
 ---
 
@@ -57,6 +58,32 @@ pnpm install --frozen-lockfile
 pnpm run typecheck
 pnpm test
 ```
+
+---
+
+## Analisis, bukti, dan latihan
+
+### Bukti dan analisis eksperimen runtime
+
+Untuk membandingkan AoS dan SoA, pastikan kedua versi menghitung hasil identik; lalu pisahkan biaya konversi data dari kernel dan ukur keduanya. SoA membaca satu field dalam stride rapat, sedangkan AoS memuat objek/field lain yang tidak dibutuhkan. Namun V8 dapat mengoptimalkan layout dan akses berdasarkan pola aktual; TypedArray bukan otomatis lebih cepat untuk semua ukuran, karena biaya setup dan bandwidth memori dapat mendominasi.
+
+Benchmark doubling gunakan input deterministik berukuran `n,2n,4n`, warm-up dan beberapa sampel. Untuk waktu median `t(n)`, rasio `t(2n)/t(n)` mendekati 1 untuk biaya setup tetap, 2 untuk linear, 4 untuk kuadratik, dan sekitar `2·(log(2n)/log n)` untuk `n log n`. Rasio empiris adalah observasi, bukan bukti kompleksitas atau hard gate CI; catat versi Node/V8 dan jangan menggagalkan build hanya karena noise.
+
+## Latihan
+1. Buat perhitungan ekspektasi rasio waktu untuk kernel linear dan kuadratik saat n berlipat dua.
+2. Sebutkan dua alasan SoA bisa lebih lambat daripada AoS untuk input kecil.
+3. Rancang benchmark parser CSV yang memastikan hasil sama dengan parser referensi dan tidak memasukkan pembuatan string ke waktu kernel.
+
+[Solusi langkah demi langkah](solusi/README.md).
+
+## Referensi runtime dan implementasi
+
+**Klaim V8 dan API pengukuran:** perilaku fast properties/hidden classes dijelaskan oleh [V8: Fast properties](https://v8.dev/blog/fast-properties), bukan kontrak kecepatan yang dijamin. API timing yang dipakai benchmark track didokumentasikan pada [Node.js v24 `perf_hooks`](https://nodejs.org/docs/latest-v24.x/api/perf_hooks.html); dukungan native TypeScript stripping Node v24 dijelaskan di [Node.js TypeScript](https://nodejs.org/docs/latest-v24.x/api/typescript.html).
+
+## Ringkasan
+
+- TypedArray, SoA, dan WebAssembly adalah pilihan implementasi yang harus diukur pada workload sasaran; tidak satu pun otomatis lebih cepat.
+- Benchmark doubling mencatat input dan sampel; rasio memberi observasi skala, bukan bukti kompleksitas atau hard gate CI.
 
 ---
 

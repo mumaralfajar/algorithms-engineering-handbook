@@ -1,6 +1,6 @@
 # Modul 32 · Aho-Corasick automaton, Suffix Array & LCP
 
-> **Track:** C# (C# 14 / .NET 10) · **Bagian VI:** String, geometri & struktur probabilistik · **Estimasi:** ±4 jam · **Status:** Selesai
+> **Track:** C# (C# 14 / .NET 10) · **Bagian VI:** String, geometri & struktur probabilistik · **Estimasi:** ±4 jam · **Status:** Selesai · **Prasyarat:** M31 (KMP/prefix function dan pencocokan string).
 
 Ketika kita harus memindai ribuan kata kunci sekaligus pada satu aliran teks, menjalankan KMP berulang kali tidak lagi efisien. Aho-Corasick menyatukan seluruh pola ke dalam sebuah Trie ber-failure-link sehingga pemindaian hanya memakan satu pass $O(N)$. Sebaliknya, ketika teks bersifat statis dan query datang berulang kali, Suffix Array + LCP (Algoritma Kasai) mengindeks seluruh sufiks dalam $O(N \log N)$.
 
@@ -48,6 +48,21 @@ Implementasi tersedia di [AdvancedStringAlgorithms.cs](kode/src/AdvancedStringLa
 Set-Location kode
 dotnet test -c Release
 ```
+
+---
+
+## Bukti dan analisis
+
+Aho–Corasick membangun trie berukuran total L, lalu failure link mengikuti suffix terpanjang yang masih prefix pola. Dengan transisi efisien, konstruksi dan pemindaian berbiaya O(L+n+z), z match. Kasai linear karena LCP turun paling banyak satu saat indeks teks maju.
+
+Rujukan teknis: [Aho–Corasick](https://cp-algorithms.com/string/aho_corasick.html) dan [suffix array/LCP](https://cp-algorithms.com/string/suffix-array.html).
+
+## Latihan
+
+1. Untuk pola `he,she,his,hers` dan teks `ushers`, sebutkan match.
+2. Bandingkan Aho–Corasick sekali jalan dengan P pencarian KMP pada teks panjang n.
+
+[Solusi lengkap dan pembahasan langkah demi langkah](solusi/README.md).
 
 ---
 

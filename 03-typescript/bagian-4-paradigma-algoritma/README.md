@@ -7,11 +7,11 @@ Dynamic Programming (dasar hingga bitmask/digit/tree DP), Greedy Algorithms & te
 
 | # | Modul | Estimasi | Status |
 |---|---|---|---|
-| 19 | [Dynamic Programming: optimal substructure & memoization vs tabulation](19-dynamic-programming-dasar/README.md) | 4 jam | Selesai |
-| 20 | [DP lanjutan: interval, tree, bitmask & digit DP](20-dynamic-programming-lanjutan/README.md) | 4 jam | Selesai |
-| 21 | [Greedy algorithms & pengantar teori matroid](21-greedy-dan-teori-matroid/README.md) | 4 jam | Selesai |
-| 22 | [Backtracking, pruning & branch-and-bound](22-backtracking-dan-branch-and-bound/README.md) | 3 jam | Selesai |
-| 23 | [Two pointers, sliding window & binary search on answer](23-two-pointers-sliding-window-dan-binary-search/README.md) | 3 jam | Selesai |
-| 24 | [Meet-in-the-Middle & optimasi Divide-and-Conquer DP](24-meet-in-the-middle-dan-dp-optimization/README.md) | 3 jam | Selesai |
+| 19 | [Dynamic Programming: optimal substructure & memoization vs tabulation](19-dynamic-programming-dasar/README.md) | 4 jam | Draft |
+| 20 | [DP lanjutan: interval, tree, bitmask & digit DP](20-dynamic-programming-lanjutan/README.md) | 4 jam | Draft |
+| 21 | [Greedy algorithms & pengantar teori matroid](21-greedy-dan-teori-matroid/README.md) | 4 jam | Draft |
+| 22 | [Backtracking, pruning & branch-and-bound](22-backtracking-dan-branch-and-bound/README.md) | 3 jam | Draft |
+| 23 | [Two pointers, sliding window & binary search on answer](23-two-pointers-sliding-window-dan-binary-search/README.md) | 3 jam | Draft |
+| 24 | [Meet-in-the-Middle & optimasi Divide-and-Conquer DP](24-meet-in-the-middle-dan-dp-optimization/README.md) | 3 jam | Draft |
 
 ← [Track TypeScript](../README.md) · [Silabus](../../SILABUS.md)

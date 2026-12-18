@@ -1,6 +1,7 @@
 # Modul 11 · Order statistics: Quickselect & Median-of-Medians
 
 > **Track:** TypeScript (TypeScript 7 / Node.js 24) · **Bagian II:** Sorting & order statistics · **Estimasi:** ±3 jam
+> **Prasyarat:** M08 (partisi) dan M10 (batas sorting berbasis perbandingan).
 
 Mencari median atau persentil ke-$99$ (P99) dari jutaan metrik latensi tidak memerlukan pengurutan penuh $\Theta(n \log n)$. Dengan memanfaatkan partisi sebagian, kita cukup menelusuri satu sisi partisi sehingga **Quickselect** mencapai $\Theta(n)$ secara ekspektasi, sedangkan algoritma **BFPRT (Median-of-Medians)** menjamin $O(n)$ bahkan pada skenario terburuk.
 

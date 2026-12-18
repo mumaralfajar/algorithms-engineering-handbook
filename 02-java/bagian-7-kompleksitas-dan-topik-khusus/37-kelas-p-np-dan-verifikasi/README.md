@@ -1,6 +1,7 @@
 # Modul 37 · Kelas P, NP, co-NP & verifikasi waktu polinomial
 
 > **Track:** Java (Java 25 / Maven) · **Bagian VII:** Teori kompleksitas & optimasi runtime · **Estimasi:** ±3 jam
+> **Prasyarat:** M22 (pencarian/backtracking), M25 (graf), logika proposisional, dan notasi kompleksitas.
 
 Modul ini membangun fondasi formal teori kompleksitas komputasi: membedakan **decision problem** dari **optimization problem**, memformalkan kelas $\text{P}$, $\text{NP}$, dan $\text{co-NP}$ melalui mesin verifikasi waktu polinomial, serta mengimplementasikan **polynomial verifier** untuk Hamiltonian Cycle, Subset Sum, dan Boolean SAT.
 
@@ -73,6 +74,28 @@ Project mandiri modul ini berada di [kode/pom.xml](kode/pom.xml):
 Set-Location kode
 .\mvnw.cmd -B test
 ```
+
+---
+
+## Bukti dan analisis
+
+**Verifier HC.** Sertifikat adalah urutan `V` simpul. `visited[v]` menolak indeks ilegal atau duplikat; setelah V posisi terverifikasi, ada V simpul berbeda dari himpunan berukuran V, jadi semuanya muncul. Pemeriksaan edge berurutan dan edge penutup memastikan urutan membentuk siklus. Dengan adjacency matrix tiap cek edge O(1), total waktu Θ(V), tambahan ruang Θ(V). Bila input graf berupa edge list, klaim itu berubah: pencarian edge mungkin perlu Θ(E); kompleksitas harus menyebut encoding input.
+
+## Latihan
+
+Untuk cycle `0,2,1,3` pada matriks adjacency empat simpul, tentukan keputusan verifier jika edge `3→0` hilang. Lalu buktikan soundness (sertifikat diterima mengimplikasikan cycle valid) dan completeness (cycle valid memiliki sertifikat yang diterima). Apa batas ukuran sertifikat dalam encoding biner?
+
+**Praktik:** implementasikan verifier tanpa mencari solusi; uji panjang salah, duplikat, indeks di luar rentang, edge penutup, dan penjumlahan Subset Sum overflow.
+
+**Rujukan Java:** [`Math.addExact`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Math.html#addExact(long,long)) mencegah verifier menerima hasil penjumlahan yang ter-wrap.
+
+Jawaban formal: [solusi modul 37](solusi/README.md).
+
+## Ringkasan
+
+- NP didefinisikan melalui sertifikat polynomial-size dan verifier deterministik polynomial-time.
+- Verifier harus sound dan complete; kompleksitas runtime bergantung pada encoding input.
+- Overflow dan indeks ilegal harus ditolak eksplisit agar sertifikat tak valid tidak diterima.
 
 ---
 

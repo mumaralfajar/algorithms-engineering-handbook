@@ -1,6 +1,6 @@
 # Modul 29 · All-pairs shortest paths: Floyd-Warshall & Johnson
 
-> **Track:** C# (C# 14 / .NET 10) · **Bagian V:** Algoritma graf & network flow · **Estimasi:** ±3 jam · **Status:** Selesai
+> **Track:** C# (C# 14 / .NET 10) · **Bagian V:** Algoritma graf & network flow · **Estimasi:** ±3 jam · **Status:** Selesai · **Prasyarat:** M28 (relaksasi shortest path dan Bellman-Ford).
 
 Untuk menghitung jarak terpendek antara setiap pasang simpul $(u, v)$, Floyd-Warshall menggunakan pemrograman dinamis $\Theta(V^3)$ yang sangat ringkas untuk graf padat, sedangkan algoritma Johnson memanfaatkan reweighting potensial $h(v)$ agar dapat menjalankan Dijkstra sebanyak $V$ kali pada graf sparse dalam $O(V^2 \log V + VE)$.
 
@@ -48,6 +48,21 @@ Implementasi tersedia di [kode/src/AllPairsLab/AllPairsAlgorithms.cs](kode/src/A
 Set-Location kode
 dotnet test -c Release
 ```
+
+---
+
+## Bukti dan analisis
+
+Setelah fase k Floyd–Warshall, `dist[i,j]` adalah jarak terpendek yang hanya memakai simpul perantara hingga k. Recurrence membandingkan `dist[i,j]` dengan `dist[i,k]+dist[k,j]`, menghasilkan Θ(V³) waktu dan Θ(V²) ruang. Diagonal negatif mengungkap siklus negatif.
+
+Rujukan teknis: [Floyd–Warshall](https://cp-algorithms.com/graph/all-pair-shortest-path-floyd-warshall.html) dan [Johnson](https://cp-algorithms.com/graph/johnson.html).
+
+## Latihan
+
+1. Untuk edge `0→1:4, 1→2:-2, 0→2:5`, hitung jarak 0→2 setelah fase 1.
+2. Sebutkan kapan Johnson lebih sesuai daripada Floyd–Warshall dan syaratnya.
+
+[Solusi lengkap dan pembahasan langkah demi langkah](solusi/README.md).
 
 ---
 

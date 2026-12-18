@@ -1,6 +1,6 @@
 # Modul 25 · Representasi graf, BFS, DFS & klasifikasi edge
 
-> **Track:** C# (C# 14 / .NET 10) · **Bagian V:** Algoritma graf & network flow · **Estimasi:** ±3 jam · **Status:** Selesai
+> **Track:** C# (C# 14 / .NET 10) · **Bagian V:** Algoritma graf & network flow · **Estimasi:** ±3 jam · **Status:** Selesai · **Prasyarat:** Dasar graf berarah/tak-berarah, kompleksitas O(V+E), queue dan stack (lihat M04, M23).
 
 Pilihan representasi graf menentukan konsumsi memori dan cache locality saat traversal. Dalam rekayasa performa tinggi di .NET, format Compressed Sparse Row (CSR) memadatkan seluruh daftar ketetanggaan menjadi dua array kontigu sehingga iterasi tetangga melalui `ReadOnlySpan<int>` berjalan tanpa alokasi heap per simpul.
 
@@ -60,6 +60,21 @@ Implementasi tersedia di [kode/src/GraphTraversalLab/CsrGraph.cs](kode/src/Graph
 Set-Location kode
 dotnet test -c Release
 ```
+
+---
+
+## Bukti dan analisis
+
+Dalam CSR, `offset` memiliki V+1 elemen dan `target` memiliki E elemen (2E untuk graf tak-berarah). BFS menandai simpul saat enqueue sehingga tiap simpul masuk antrean paling sekali. FIFO memproses jarak tak-menurun; karena itu jarak pertama yang ditemukan adalah jarak terpendek. Traversal membaca setiap simpul dan edge sekali: Θ(V+E).
+
+Rujukan teknis: [Breadth-first search dan shortest path pada graf tak-berbobot](https://cp-algorithms.com/graph/breadth-first-search.html).
+
+## Latihan
+
+1. Untuk `0→1, 0→2, 1→3, 2→3`, tulis jarak BFS dari 0 dan jelaskan mengapa 3 tidak di-enqueue dua kali.
+2. Hitung panjang array CSR graf tak-berarah V=5 dengan edge `(0,1),(1,2),(1,3)`; bandingkan dengan matriks adjacency.
+
+[Solusi lengkap dan pembahasan langkah demi langkah](solusi/README.md).
 
 ---
 

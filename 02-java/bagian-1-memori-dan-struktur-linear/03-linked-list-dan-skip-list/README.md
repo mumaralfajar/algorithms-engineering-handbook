@@ -2,7 +2,7 @@
 
 > **Track:** Java (Java 25 / Maven) · **Bagian I:** Memori & struktur data linear · **Estimasi:** ±4 jam · **Prasyarat:** F05 · Probabilitas diskrit & M01 · Model memori runtime.
 
-Linked list memberi penghapusan $O(1)$ bila referensi node diketahui, namun pencarian elemennya $\Theta(n)$ dan memicu pointer chasing berat. **Skip List** menambahkan jalur ekspres probabilistik di atas linked list terurut untuk mencapai pencarian, mutasi, dan range query $O(\log n)$ ekspektasi—menjadi alternatif yang mudah dibuat lock-free seperti `ConcurrentSkipListMap` di Java.
+Linked list memberi penghapusan $O(1)$ bila referensi node diketahui, namun pencarian elemennya $\Theta(n)$ dan memicu pointer chasing berat. **Skip List** menambahkan jalur ekspres probabilistik di atas linked list terurut untuk mencapai pencarian, mutasi, dan range query $O(\log n)$ ekspektasi. `ConcurrentSkipListMap` adalah implementasi concurrent dari keluarga struktur ini; sifat concurrent tersebut bukan jaminan otomatis dari skip list dasar.
 
 ---
 
@@ -52,10 +52,10 @@ Project Maven mandiri tersedia di [kode/pom.xml](kode/pom.xml):
 - [DoublyLinkedList.java](kode/src/main/java/com/handbook/dsa/m03/DoublyLinkedList.java) & [SkipList.java](kode/src/main/java/com/handbook/dsa/m03/SkipList.java): keduanya dilengkapi `assertInvariants()`.
 - [FloydCycleDetector.java](kode/src/main/java/com/handbook/dsa/m03/FloydCycleDetector.java) & [LinkedSkipTest.java](kode/src/test/java/com/handbook/dsa/m03/LinkedSkipTest.java): fuzz test 3.000 operasi melawan `TreeMap<Integer, Integer>` dan verifikasi langkah logaritmik pada $n=4096$.
 
-**Perbandingan di JDK 25:** `java.util.LinkedList` hampir selalu kalah dari `ArrayDeque` untuk antrean dan `ArrayList` untuk daftar, sedangkan `ConcurrentSkipListMap` memakai Skip List lock-free CAS sehingga skalabel pada pembacaan dan penulisan terurut multi-thread.
+**Perbandingan di JDK 25:** `java.util.LinkedList` hampir selalu kalah dari `ArrayDeque` untuk antrean dan `ArrayList` untuk daftar, sedangkan [`ConcurrentSkipListMap`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/ConcurrentSkipListMap.html) menyediakan operasi `NavigableMap` concurrent berbasis Skip List. Jaminan progress harus dirujuk ke dokumentasi dan implementasi spesifik, bukan disimpulkan dari nama struktur.
 
 > [!IMPORTANT]
-> **Di dunia nyata:** Gunakan `ConcurrentSkipListMap` ketika Anda membutuhkan `NavigableMap` terurut (`subMap`, `ceilingKey`) yang thread-safe tanpa mengunci seluruh pohon seperti `Collections.synchronizedSortedMap(new TreeMap<>())`.
+> **Di dunia nyata:** Gunakan `ConcurrentSkipListMap` ketika Anda membutuhkan `NavigableMap` terurut (`subMap`, `ceilingKey`) yang mendukung operasi concurrent; periksa kontrak API untuk kebutuhan progress dan konsistensi aplikasi Anda.
 
 > [!WARNING]
 > **Jebakan:** Menggunakan `java.util.LinkedList.get(i)` di dalam loop `for (int i = 0; i < list.size(); i++)`—setiap `.get(i)` berjalan $\Theta(n)$, menjadikan loop totalnya $\Theta(n^2)$!

@@ -1,6 +1,7 @@
 # Modul 10 · Decision tree lower bound & linear-time sorting
 
 > **Track:** TypeScript (TypeScript 7 / Node.js 24) · **Bagian II:** Sorting & order statistics · **Estimasi:** ±3 jam
+> **Prasyarat:** M07 (sorting dan stabilitas).
 
 Setiap algoritma sorting berbasis perbandingan hanya dapat mengetahui urutan dengan membandingkan pasangan elemen. Modul ini membuktikan batas bawah teoretis $\Omega(n \log n)$ untuk seluruh algoritma berbasis perbandingan melalui model Decision Tree, lalu menembus batas tersebut hingga $\Theta(n)$ menggunakan struktur bit integer pada **Counting Sort** dan **Radix Sort** di atas `TypedArray`.
 

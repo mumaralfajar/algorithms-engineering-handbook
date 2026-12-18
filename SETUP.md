@@ -63,3 +63,15 @@ node .github/scripts/verify-markdown.mjs
 ```
 
 Jika Anda menyimpan workspace di Windows, hindari folder yang disinkronkan OneDrive agar file lock sinkronisasi tidak mengganggu `pnpm install` atau `mvnw`. Simpan di direktori lokal seperti `C:\Users\<user>\projects\`.
+
+## 5. Menjalankan benchmark seluruh lab
+
+Setiap track menyediakan runner yang mengukur seluruh 42 lab dengan ukuran input bertingkat. Jalankan dari root repositori setelah memasang toolchain track yang dipakai:
+
+```powershell
+node 01-csharp/scripts/run-benchmarks.mjs --output-dir artifacts/csharp
+node 02-java/scripts/run-benchmarks.mjs --output-dir artifacts/java
+node 03-typescript/scripts/run-benchmarks.mjs --output-dir artifacts/typescript
+```
+
+Runner menulis hasil terstruktur (termasuk ukuran input, durasi, dan doubling ratio) ke direktori output. Timing adalah data observasional, bukan ambang lulus/gagal; gunakan ukuran input, setup, warm-up, dan variasi run untuk menafsirkan hasil. GitHub Actions mengunggah hasil setiap track sebagai artifact workflow.

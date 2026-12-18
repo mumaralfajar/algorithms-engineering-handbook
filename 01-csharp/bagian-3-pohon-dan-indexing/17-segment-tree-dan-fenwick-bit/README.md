@@ -1,6 +1,6 @@
 # Modul 17 · Segment Tree (lazy propagation) & Fenwick Tree (BIT)
 
-> **Track:** C# (C# 14 / .NET 10) · **Bagian III:** Pohon seimbang & indexing · **Estimasi:** ±4 jam
+> **Track:** C# (C# 14 / .NET 10) · **Bagian III:** Pohon seimbang & indexing · **Estimasi:** ±4 jam · **Prasyarat:** Modul 16 (konsep dan implementasi sebelumnya pada track ini).
 
 Prefix sum array biasa menjawab query rentang dalam $O(1)$, tetapi pembaruan satu elemen memerlukan $\Theta(n)$. Sebaliknya, **Segment Tree** dan **Fenwick Tree (Binary Indexed Tree / BIT)** menyeimbangkan keduanya: pembaruan dan query rentang sama-sama berjalan dalam $O(\log n)$, dengan Lazy Propagation membuka kemampuan range update $O(\log n)$.
 

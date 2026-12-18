@@ -37,6 +37,8 @@ $$
 
    Artinya, `class[]` memakan **$\ge 2\times$ lebih banyak RAM**, menghasilkan $n$ objek terpisah untuk di-scan oleh Garbage Collector, dan memaksa 1 pointer dereference tambahan di setiap akses.
 
+   Angka header/object di atas adalah model estimasi untuk konfigurasi runtime/arsitektur yang disebut, bukan jaminan layout ABI .NET. Ukuran aktual value type dapat diukur dengan [`Unsafe.SizeOf<T>()`](https://learn.microsoft.com/dotnet/api/system.runtime.compilerservices.unsafe.sizeof?view=net-10.0); jangan menganggap API itu mengungkap seluruh overhead objek `class`. Begitu pula, `Span<T>` adalah abstraksi view memori, bukan jaminan otomatis bahwa seluruh kode pemakainya bebas alokasi ([dokumentasi `Span<T>` .NET 10](https://learn.microsoft.com/dotnet/api/system.span-1?view=net-10.0)).
+
 ---
 
 ## 2. Visualisasi tata letak memori

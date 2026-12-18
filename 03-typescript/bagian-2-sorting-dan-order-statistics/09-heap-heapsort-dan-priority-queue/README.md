@@ -1,6 +1,7 @@
 # Modul 09 · Binary heap, d-ary heap, Fibonacci heap & heapsort
 
 > **Track:** TypeScript (TypeScript 7 / Node.js 24) · **Bagian II:** Sorting & order statistics · **Estimasi:** ±4 jam
+> **Prasyarat:** M07 (sorting) dan M08 (perbandingan).
 
 JavaScript dan TypeScript tidak menyediakan Priority Queue di pustaka standar. Membangun heap di atas array kontigu memberi akses $O(\log n)$ untuk antrean prioritas, $O(n \log n)$ terburuk in-place pada Heapsort, serta fondasi algoritma graf seperti Dijkstra dan Prim lewat Indexed Priority Queue.
 

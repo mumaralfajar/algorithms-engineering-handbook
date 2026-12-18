@@ -7,13 +7,13 @@
 
 | Bagian | Unit | Selesai | Draft | Belum ditulis |
 |---|---|---|---|---|
-| 00 · Fondasi matematika & kompleksitas | 8 | 8 | 0 | 0 |
-| 01 · Track C# | 43 | 43 | 0 | 0 |
-| 02 · Track Java | 43 | 43 | 0 | 0 |
-| 03 · Track TypeScript | 43 | 43 | 0 | 0 |
-| 04 · Perbandingan | 8 | 8 | 0 | 0 |
+| 00 · Fondasi matematika & kompleksitas | 8 | 0 | 8 | 0 |
+| 01 · Track C# | 43 | 19 | 24 | 0 |
+| 02 · Track Java | 43 | 19 | 24 | 0 |
+| 03 · Track TypeScript | 43 | 19 | 24 | 0 |
+| 04 · Perbandingan | 8 | 0 | 8 | 0 |
 | 05 · Lampiran | 7 | 7 | 0 | 0 |
-| **Total** | 152 | 152 | 0 | 0 |
+| **Total** | 152 | 64 | 88 | 0 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -36,21 +36,21 @@ Estimasi ini untuk pembuktian formal, implementasi kode, pengujian invariant, da
 
 ## 00 · Fondasi matematika & kompleksitas · Fase 1
 
-- **[F01 · Logika proposisional, induksi matematis & teknik pembuktian](00-fondasi/F01-logika-induksi-dan-teknik-pembuktian/README.md)** · 3 jam · Selesai
+- **[F01 · Logika proposisional, induksi matematis & teknik pembuktian](00-fondasi/F01-logika-induksi-dan-teknik-pembuktian/README.md)** · 3 jam · Draft
   - Kuantor & implikasi · Direct proof & kontradiksi · Weak vs Strong Induction · Structural induction pada tree
-- **[F02 · Loop invariant & pembuktian kebenaran algoritma](00-fondasi/F02-loop-invariant-dan-kebenaran-algoritma/README.md)** · 3 jam · Selesai
+- **[F02 · Loop invariant & pembuktian kebenaran algoritma](00-fondasi/F02-loop-invariant-dan-kebenaran-algoritma/README.md)** · 3 jam · Draft
   - Initialization, Maintenance, Termination · Pembuktian binary search & insertion sort · Termination via variant function
-- **[F03 · Notasi asimtotik (O, Omega, Theta, o, omega) & pertumbuhan fungsi](00-fondasi/F03-notasi-asimtotik-dan-pertumbuhan-fungsi/README.md)** · 3 jam · Selesai
+- **[F03 · Notasi asimtotik (O, Omega, Theta, o, omega) & pertumbuhan fungsi](00-fondasi/F03-notasi-asimtotik-dan-pertumbuhan-fungsi/README.md)** · 3 jam · Draft
   - Definisi formal batas atas, bawah & ketat · Little-o dan little-omega · Hierarki laju pertumbuhan & Stirling approximation
-- **[F04 · Relasi rekurensi, pohon rekursi, Master Theorem & Akra-Bazzi](00-fondasi/F04-rekurensi-dan-master-theorem/README.md)** · 4 jam · Selesai
+- **[F04 · Relasi rekurensi, pohon rekursi, Master Theorem & Akra-Bazzi](00-fondasi/F04-rekurensi-dan-master-theorem/README.md)** · 4 jam · Draft
   - Substitution method · Recursion tree · 3 kasus Master Theorem · Pengantar Akra-Bazzi untuk partisi tak seimbang
-- **[F05 · Probabilitas diskrit, variabel acak & analisis algoritma acak](00-fondasi/F05-probabilitas-diskrit-dan-algoritma-acak/README.md)** · 3 jam · Selesai
+- **[F05 · Probabilitas diskrit, variabel acak & analisis algoritma acak](00-fondasi/F05-probabilitas-diskrit-dan-algoritma-acak/README.md)** · 3 jam · Draft
   - Linearity of expectation · Indicator random variables · Tail bounds (Markov & Chernoff)
-- **[F06 · Amortized analysis (Aggregate, Accounting & Potential Method)](00-fondasi/F06-amortized-analysis/README.md)** · 4 jam · Selesai
+- **[F06 · Amortized analysis (Aggregate, Accounting & Potential Method)](00-fondasi/F06-amortized-analysis/README.md)** · 4 jam · Draft
   - Aggregate method · Accounting method · Potential function Phi(D_i) · Studi kasus multipop stack & binary counter
-- **[F07 · Model komputasi RAM, hierarki memori & algoritma cache-oblivious](00-fondasi/F07-model-ram-dan-hierarki-memori/README.md)** · 3 jam · Selesai
+- **[F07 · Model komputasi RAM, hierarki memori & algoritma cache-oblivious](00-fondasi/F07-model-ram-dan-hierarki-memori/README.md)** · 3 jam · Draft
   - Word-RAM vs External Memory (DAM) · L1/L2/L3 cache line & spatial locality · Pengaruh pointer chasing terhadap throughput
-- **[F08 · Metodologi pengujian invariant & benchmark kompleksitas empiris](00-fondasi/F08-pengujian-invariant-dan-benchmark-empiris/README.md)** · 3 jam · Selesai
+- **[F08 · Metodologi pengujian invariant & benchmark kompleksitas empiris](00-fondasi/F08-pengujian-invariant-dan-benchmark-empiris/README.md)** · 3 jam · Draft
   - Property-based & invariant assertions · Doubling ratio test T(2n)/T(n) · Menghindari bias JIT/GC pada mikrobenchmark
 
 ---
@@ -61,62 +61,62 @@ Estimasi ini untuk pembuktian formal, implementasi kode, pengujian invariant, da
 
 ### Bagian I · [Memori & struktur data linear](01-csharp/bagian-1-memori-dan-struktur-linear/README.md) · Fase 2 · ±20 jam
 
-- **[01 · Model memori runtime & representasi data](01-csharp/bagian-1-memori-dan-struktur-linear/01-model-memori-runtime/README.md)** · 3 jam · Selesai
+- **[01 · Model memori runtime & representasi data](01-csharp/bagian-1-memori-dan-struktur-linear/01-model-memori-runtime/README.md)** · 3 jam · Draft
   - Stack vs Heap di .NET 10 · Value type struct vs class · Span<T> & MemoryMarshal
-- **[02 · Dynamic array & bukti amortized resizing](01-csharp/bagian-1-memori-dan-struktur-linear/02-dynamic-array-dan-amortized-resizing/README.md)** · 3 jam · Selesai
+- **[02 · Dynamic array & bukti amortized resizing](01-csharp/bagian-1-memori-dan-struktur-linear/02-dynamic-array-dan-amortized-resizing/README.md)** · 3 jam · Draft
   - Implementasi DynamicArray<T> · Bukti potential method doubling · Perbandingan dengan List<T>
-- **[03 · Linked list & probabilistic skip list](01-csharp/bagian-1-memori-dan-struktur-linear/03-linked-list-dan-skip-list/README.md)** · 4 jam · Selesai
+- **[03 · Linked list & probabilistic skip list](01-csharp/bagian-1-memori-dan-struktur-linear/03-linked-list-dan-skip-list/README.md)** · 4 jam · Draft
   - Singly & doubly linked list · Analisis ekspektasi O(log n) Skip List · Perbandingan LinkedList<T>
-- **[04 · Stack, queue, circular deque & monotonic structures](01-csharp/bagian-1-memori-dan-struktur-linear/04-stack-queue-deque-dan-monotonic/README.md)** · 3 jam · Selesai
+- **[04 · Stack, queue, circular deque & monotonic structures](01-csharp/bagian-1-memori-dan-struktur-linear/04-stack-queue-deque-dan-monotonic/README.md)** · 3 jam · Draft
   - Circular ring buffer O(1) · Monotonic stack & monotonic deque · Perbandingan Queue<T> & Stack<T>
-- **[05 · Hash table: chaining, open addressing & universal hashing](01-csharp/bagian-1-memori-dan-struktur-linear/05-hash-table-dan-universal-hashing/README.md)** · 4 jam · Selesai
+- **[05 · Hash table: chaining, open addressing & universal hashing](01-csharp/bagian-1-memori-dan-struktur-linear/05-hash-table-dan-universal-hashing/README.md)** · 4 jam · Draft
   - Separate chaining vs Robin Hood hashing · Load factor & universal hashing · Internal Dictionary<K,V>
-- **[06 · Cache locality, memory pooling & constant factor](01-csharp/bagian-1-memori-dan-struktur-linear/06-cache-locality-dan-constant-factor/README.md)** · 3 jam · Selesai
+- **[06 · Cache locality, memory pooling & constant factor](01-csharp/bagian-1-memori-dan-struktur-linear/06-cache-locality-dan-constant-factor/README.md)** · 3 jam · Draft
   - Matrix traversal row vs column major · ArrayPool<T> & struct of arrays · Benchmark empiris L1 cache
 
 ### Bagian II · [Sorting & order statistics](01-csharp/bagian-2-sorting-dan-order-statistics/README.md) · Fase 2 · ±20 jam
 
-- **[07 · Insertion sort, merge sort & hibrida Timsort](01-csharp/bagian-2-sorting-dan-order-statistics/07-insertion-merge-dan-timsort/README.md)** · 3 jam · Selesai
+- **[07 · Insertion sort, merge sort & hibrida Timsort](01-csharp/bagian-2-sorting-dan-order-statistics/07-insertion-merge-dan-timsort/README.md)** · 3 jam · Draft
   - Loop invariant Insertion Sort · Merge Sort via Master Theorem · Ide galloping & run di Timsort
-- **[08 · Quicksort, Hoare/Lomuto partition & randomized analysis](01-csharp/bagian-2-sorting-dan-order-statistics/08-quicksort-dan-randomized-analysis/README.md)** · 4 jam · Selesai
+- **[08 · Quicksort, Hoare/Lomuto partition & randomized analysis](01-csharp/bagian-2-sorting-dan-order-statistics/08-quicksort-dan-randomized-analysis/README.md)** · 4 jam · Draft
   - Invariant partisi Lomuto & Hoare · Bukti ekspektasi O(n log n) via indicator RV · 3-way partition & Introsort
-- **[09 · Binary heap, d-ary heap, Fibonacci heap & heapsort](01-csharp/bagian-2-sorting-dan-order-statistics/09-heap-heapsort-dan-priority-queue/README.md)** · 4 jam · Selesai
+- **[09 · Binary heap, d-ary heap, Fibonacci heap & heapsort](01-csharp/bagian-2-sorting-dan-order-statistics/09-heap-heapsort-dan-priority-queue/README.md)** · 4 jam · Draft
   - Build-heap O(n) deret matematis · Heapsort & d-ary heap cache-friendly · Perbandingan PriorityQueue<TElement,TPriority>
-- **[10 · Decision tree lower bound & linear-time sorting](01-csharp/bagian-2-sorting-dan-order-statistics/10-lower-bound-dan-linear-time-sorting/README.md)** · 3 jam · Selesai
+- **[10 · Decision tree lower bound & linear-time sorting](01-csharp/bagian-2-sorting-dan-order-statistics/10-lower-bound-dan-linear-time-sorting/README.md)** · 3 jam · Draft
   - Bukti Omega(n log n) decision tree · Counting Sort stabil · Radix Sort & Bucket Sort
-- **[11 · Order statistics: Quickselect & Median-of-Medians](01-csharp/bagian-2-sorting-dan-order-statistics/11-order-statistics-dan-median-of-medians/README.md)** · 3 jam · Selesai
+- **[11 · Order statistics: Quickselect & Median-of-Medians](01-csharp/bagian-2-sorting-dan-order-statistics/11-order-statistics-dan-median-of-medians/README.md)** · 3 jam · Draft
   - Quickselect ekspektasi O(n) · BFPRT Median-of-Medians deterministik O(n) · Pembuktian rekurensi T(n/5)+T(7n/10)+cn
-- **[12 · External sorting, K-way merge & replacement selection](01-csharp/bagian-2-sorting-dan-order-statistics/12-external-sorting-dan-k-way-merge/README.md)** · 3 jam · Selesai
+- **[12 · External sorting, K-way merge & replacement selection](01-csharp/bagian-2-sorting-dan-order-statistics/12-external-sorting-dan-k-way-merge/README.md)** · 3 jam · Draft
   - Model I/O disk & multi-way merge · Min-heap K-way merge · Streaming buffer file besar .NET
 
 ### Bagian III · [Pohon seimbang & indexing](01-csharp/bagian-3-pohon-dan-indexing/README.md) · Fase 3 · ±23 jam
 
-- **[13 · Binary Search Tree & Order-Statistic Tree](01-csharp/bagian-3-pohon-dan-indexing/13-bst-dan-order-statistic-tree/README.md)** · 3 jam · Selesai
+- **[13 · Binary Search Tree & Order-Statistic Tree](01-csharp/bagian-3-pohon-dan-indexing/13-bst-dan-order-statistic-tree/README.md)** · 3 jam · Draft
   - Invariant BST & traversal · Successor, predecessor & deletion · Augmentasi subtree size untuk Select/Rank
-- **[14 · AVL Tree & rotasi seimbang](01-csharp/bagian-3-pohon-dan-indexing/14-avl-tree/README.md)** · 4 jam · Selesai
+- **[14 · AVL Tree & rotasi seimbang](01-csharp/bagian-3-pohon-dan-indexing/14-avl-tree/README.md)** · 4 jam · Draft
   - Bukti tinggi h <= 1.44 log n (Fibonacci) · Single & double rotation (LL, RR, LR, RL) · Verifikasi balance factor invariant
-- **[15 · Red-Black Tree & pembuktian invariant formal](01-csharp/bagian-3-pohon-dan-indexing/15-red-black-tree/README.md)** · 5 jam · Selesai
+- **[15 · Red-Black Tree & pembuktian invariant formal](01-csharp/bagian-3-pohon-dan-indexing/15-red-black-tree/README.md)** · 5 jam · Draft
   - 5 properti Red-Black & bukti tinggi <= 2 log(n+1) · Insert fixup (3 kasus) · Delete fixup & perbandingan SortedDictionary
-- **[16 · B-Tree & B+Tree untuk disk & database indexing](01-csharp/bagian-3-pohon-dan-indexing/16-btree-dan-bplus-tree/README.md)** · 4 jam · Selesai
+- **[16 · B-Tree & B+Tree untuk disk & database indexing](01-csharp/bagian-3-pohon-dan-indexing/16-btree-dan-bplus-tree/README.md)** · 4 jam · Draft
   - Minimum degree t & analisis tinggi O(log_t n) · Node splitting, merging & range scan B+Tree · Koneksi ke page index database
-- **[17 · Segment Tree (lazy propagation) & Fenwick Tree (BIT)](01-csharp/bagian-3-pohon-dan-indexing/17-segment-tree-dan-fenwick-bit/README.md)** · 4 jam · Selesai
+- **[17 · Segment Tree (lazy propagation) & Fenwick Tree (BIT)](01-csharp/bagian-3-pohon-dan-indexing/17-segment-tree-dan-fenwick-bit/README.md)** · 4 jam · Draft
   - Range query & point/range update O(log n) · Lazy propagation · Fenwick Tree via bit manipulation x & -x
-- **[18 · Trie, compressed radix tree & Patricia trie](01-csharp/bagian-3-pohon-dan-indexing/18-trie-dan-radix-tree/README.md)** · 3 jam · Selesai
+- **[18 · Trie, compressed radix tree & Patricia trie](01-csharp/bagian-3-pohon-dan-indexing/18-trie-dan-radix-tree/README.md)** · 3 jam · Draft
   - Prefix lookup O(L) · Kompresi edge pada Radix Tree · Optimasi memori node
 
 ### Bagian IV · [Paradigma perancangan algoritma](01-csharp/bagian-4-paradigma-algoritma/README.md) · Fase 4 · ±21 jam
 
-- **[19 · Dynamic Programming: optimal substructure & memoization vs tabulation](01-csharp/bagian-4-paradigma-algoritma/19-dynamic-programming-dasar/README.md)** · 4 jam · Selesai
+- **[19 · Dynamic Programming: optimal substructure & memoization vs tabulation](01-csharp/bagian-4-paradigma-algoritma/19-dynamic-programming-dasar/README.md)** · 4 jam · Draft
   - Subproblem DAG · Top-down memoization vs bottom-up tabulation · LCS, Knapsack 0/1 & rekonstruksi solusi
-- **[20 · DP lanjutan: interval, tree, bitmask & digit DP](01-csharp/bagian-4-paradigma-algoritma/20-dynamic-programming-lanjutan/README.md)** · 4 jam · Selesai
+- **[20 · DP lanjutan: interval, tree, bitmask & digit DP](01-csharp/bagian-4-paradigma-algoritma/20-dynamic-programming-lanjutan/README.md)** · 4 jam · Draft
   - Matrix Chain Multiplication (Interval DP) · Tree DP & rerooting · Bitmask TSP O(n^2 2^n) & Digit DP
-- **[21 · Greedy algorithms & pengantar teori matroid](01-csharp/bagian-4-paradigma-algoritma/21-greedy-dan-teori-matroid/README.md)** · 4 jam · Selesai
+- **[21 · Greedy algorithms & pengantar teori matroid](01-csharp/bagian-4-paradigma-algoritma/21-greedy-dan-teori-matroid/README.md)** · 4 jam · Draft
   - Greedy-choice property & exchange argument · Huffman coding & interval scheduling · Struktur matroid (hereditary & exchange)
-- **[22 · Backtracking, pruning & branch-and-bound](01-csharp/bagian-4-paradigma-algoritma/22-backtracking-dan-branch-and-bound/README.md)** · 3 jam · Selesai
+- **[22 · Backtracking, pruning & branch-and-bound](01-csharp/bagian-4-paradigma-algoritma/22-backtracking-dan-branch-and-bound/README.md)** · 3 jam · Draft
   - Search space tree & constraint pruning · N-Queens & Sudoku solver · Lower-bound pruning di Branch-and-Bound
-- **[23 · Two pointers, sliding window & binary search on answer](01-csharp/bagian-4-paradigma-algoritma/23-two-pointers-sliding-window-dan-binary-search/README.md)** · 3 jam · Selesai
+- **[23 · Two pointers, sliding window & binary search on answer](01-csharp/bagian-4-paradigma-algoritma/23-two-pointers-sliding-window-dan-binary-search/README.md)** · 3 jam · Draft
   - Bukti monotonisitas sliding window · Invariant binary search batas kiri/kanan · Parametric search pada fungsi monoton
-- **[24 · Meet-in-the-Middle & optimasi Divide-and-Conquer DP](01-csharp/bagian-4-paradigma-algoritma/24-meet-in-the-middle-dan-dp-optimization/README.md)** · 3 jam · Selesai
+- **[24 · Meet-in-the-Middle & optimasi Divide-and-Conquer DP](01-csharp/bagian-4-paradigma-algoritma/24-meet-in-the-middle-dan-dp-optimization/README.md)** · 3 jam · Draft
   - Pemangkasan O(2^n) ke O(2^(n/2)) · Convex Hull Trick dasar · Divide-and-Conquer DP optimization
 
 ### Bagian V · [Algoritma graf & network flow](01-csharp/bagian-5-graf-dan-network-flow/README.md) · Fase 5 · ±23 jam
@@ -182,62 +182,62 @@ Estimasi ini untuk pembuktian formal, implementasi kode, pengujian invariant, da
 
 ### Bagian I · [Memori & struktur data linear](02-java/bagian-1-memori-dan-struktur-linear/README.md) · Fase 2 · ±20 jam
 
-- **[01 · Model memori runtime & representasi data](02-java/bagian-1-memori-dan-struktur-linear/01-model-memori-runtime/README.md)** · 3 jam · Selesai
+- **[01 · Model memori runtime & representasi data](02-java/bagian-1-memori-dan-struktur-linear/01-model-memori-runtime/README.md)** · 3 jam · Draft
   - JVM object header & compressed OOPs · Primitive vs boxed types · Layout array di JVM
-- **[02 · Dynamic array & bukti amortized resizing](02-java/bagian-1-memori-dan-struktur-linear/02-dynamic-array-dan-amortized-resizing/README.md)** · 3 jam · Selesai
+- **[02 · Dynamic array & bukti amortized resizing](02-java/bagian-1-memori-dan-struktur-linear/02-dynamic-array-dan-amortized-resizing/README.md)** · 3 jam · Draft
   - Implementasi DynamicArray<E> · Bukti potential method doubling · Perbandingan dengan ArrayList
-- **[03 · Linked list & probabilistic skip list](02-java/bagian-1-memori-dan-struktur-linear/03-linked-list-dan-skip-list/README.md)** · 4 jam · Selesai
+- **[03 · Linked list & probabilistic skip list](02-java/bagian-1-memori-dan-struktur-linear/03-linked-list-dan-skip-list/README.md)** · 4 jam · Draft
   - Singly & doubly linked list · Analisis ekspektasi O(log n) Skip List · Perbandingan LinkedList & ConcurrentSkipListMap
-- **[04 · Stack, queue, circular deque & monotonic structures](02-java/bagian-1-memori-dan-struktur-linear/04-stack-queue-deque-dan-monotonic/README.md)** · 3 jam · Selesai
+- **[04 · Stack, queue, circular deque & monotonic structures](02-java/bagian-1-memori-dan-struktur-linear/04-stack-queue-deque-dan-monotonic/README.md)** · 3 jam · Draft
   - Circular ring buffer O(1) · Monotonic stack & monotonic deque · Perbandingan ArrayDeque
-- **[05 · Hash table: chaining, open addressing & universal hashing](02-java/bagian-1-memori-dan-struktur-linear/05-hash-table-dan-universal-hashing/README.md)** · 4 jam · Selesai
+- **[05 · Hash table: chaining, open addressing & universal hashing](02-java/bagian-1-memori-dan-struktur-linear/05-hash-table-dan-universal-hashing/README.md)** · 4 jam · Draft
   - Separate chaining & treeification · Open addressing & probe sequence · Internal HashMap Java 25
-- **[06 · Cache locality, memory pooling & constant factor](02-java/bagian-1-memori-dan-struktur-linear/06-cache-locality-dan-constant-factor/README.md)** · 3 jam · Selesai
+- **[06 · Cache locality, memory pooling & constant factor](02-java/bagian-1-memori-dan-struktur-linear/06-cache-locality-dan-constant-factor/README.md)** · 3 jam · Draft
   - Matrix traversal row vs column major · Flat array vs object graph · Benchmark empiris JVM
 
 ### Bagian II · [Sorting & order statistics](02-java/bagian-2-sorting-dan-order-statistics/README.md) · Fase 2 · ±20 jam
 
-- **[07 · Insertion sort, merge sort & hibrida Timsort](02-java/bagian-2-sorting-dan-order-statistics/07-insertion-merge-dan-timsort/README.md)** · 3 jam · Selesai
+- **[07 · Insertion sort, merge sort & hibrida Timsort](02-java/bagian-2-sorting-dan-order-statistics/07-insertion-merge-dan-timsort/README.md)** · 3 jam · Draft
   - Loop invariant Insertion Sort · Merge Sort via Master Theorem · TimSort di Arrays.sort
-- **[08 · Quicksort, Hoare/Lomuto partition & randomized analysis](02-java/bagian-2-sorting-dan-order-statistics/08-quicksort-dan-randomized-analysis/README.md)** · 4 jam · Selesai
+- **[08 · Quicksort, Hoare/Lomuto partition & randomized analysis](02-java/bagian-2-sorting-dan-order-statistics/08-quicksort-dan-randomized-analysis/README.md)** · 4 jam · Draft
   - Invariant partisi Lomuto & Hoare · Bukti ekspektasi O(n log n) via indicator RV · Dual-Pivot Quicksort
-- **[09 · Binary heap, d-ary heap, Fibonacci heap & heapsort](02-java/bagian-2-sorting-dan-order-statistics/09-heap-heapsort-dan-priority-queue/README.md)** · 4 jam · Selesai
+- **[09 · Binary heap, d-ary heap, Fibonacci heap & heapsort](02-java/bagian-2-sorting-dan-order-statistics/09-heap-heapsort-dan-priority-queue/README.md)** · 4 jam · Draft
   - Build-heap O(n) deret matematis · Heapsort & konsep Fibonacci heap · Perbandingan PriorityQueue
-- **[10 · Decision tree lower bound & linear-time sorting](02-java/bagian-2-sorting-dan-order-statistics/10-lower-bound-dan-linear-time-sorting/README.md)** · 3 jam · Selesai
+- **[10 · Decision tree lower bound & linear-time sorting](02-java/bagian-2-sorting-dan-order-statistics/10-lower-bound-dan-linear-time-sorting/README.md)** · 3 jam · Draft
   - Bukti Omega(n log n) decision tree · Counting Sort stabil · Radix Sort & Bucket Sort
-- **[11 · Order statistics: Quickselect & Median-of-Medians](02-java/bagian-2-sorting-dan-order-statistics/11-order-statistics-dan-median-of-medians/README.md)** · 3 jam · Selesai
+- **[11 · Order statistics: Quickselect & Median-of-Medians](02-java/bagian-2-sorting-dan-order-statistics/11-order-statistics-dan-median-of-medians/README.md)** · 3 jam · Draft
   - Quickselect ekspektasi O(n) · BFPRT Median-of-Medians deterministik O(n) · Pembuktian rekurensi T(n/5)+T(7n/10)+cn
-- **[12 · External sorting, K-way merge & replacement selection](02-java/bagian-2-sorting-dan-order-statistics/12-external-sorting-dan-k-way-merge/README.md)** · 3 jam · Selesai
+- **[12 · External sorting, K-way merge & replacement selection](02-java/bagian-2-sorting-dan-order-statistics/12-external-sorting-dan-k-way-merge/README.md)** · 3 jam · Draft
   - Model I/O disk & multi-way merge · Min-heap K-way merge · Buffered streams Java NIO
 
 ### Bagian III · [Pohon seimbang & indexing](02-java/bagian-3-pohon-dan-indexing/README.md) · Fase 3 · ±23 jam
 
-- **[13 · Binary Search Tree & Order-Statistic Tree](02-java/bagian-3-pohon-dan-indexing/13-bst-dan-order-statistic-tree/README.md)** · 3 jam · Selesai
+- **[13 · Binary Search Tree & Order-Statistic Tree](02-java/bagian-3-pohon-dan-indexing/13-bst-dan-order-statistic-tree/README.md)** · 3 jam · Draft
   - Invariant BST & traversal · Successor, predecessor & deletion · Augmentasi subtree size untuk Select/Rank
-- **[14 · AVL Tree & rotasi seimbang](02-java/bagian-3-pohon-dan-indexing/14-avl-tree/README.md)** · 4 jam · Selesai
+- **[14 · AVL Tree & rotasi seimbang](02-java/bagian-3-pohon-dan-indexing/14-avl-tree/README.md)** · 4 jam · Draft
   - Bukti tinggi h <= 1.44 log n (Fibonacci) · Single & double rotation (LL, RR, LR, RL) · Verifikasi balance factor invariant
-- **[15 · Red-Black Tree & pembuktian invariant formal](02-java/bagian-3-pohon-dan-indexing/15-red-black-tree/README.md)** · 5 jam · Selesai
+- **[15 · Red-Black Tree & pembuktian invariant formal](02-java/bagian-3-pohon-dan-indexing/15-red-black-tree/README.md)** · 5 jam · Draft
   - 5 properti Red-Black & bukti tinggi <= 2 log(n+1) · Insert & Delete fixup · Perbandingan TreeMap
-- **[16 · B-Tree & B+Tree untuk disk & database indexing](02-java/bagian-3-pohon-dan-indexing/16-btree-dan-bplus-tree/README.md)** · 4 jam · Selesai
+- **[16 · B-Tree & B+Tree untuk disk & database indexing](02-java/bagian-3-pohon-dan-indexing/16-btree-dan-bplus-tree/README.md)** · 4 jam · Draft
   - Minimum degree t & analisis tinggi O(log_t n) · Node splitting, merging & range scan B+Tree · Koneksi ke page index database
-- **[17 · Segment Tree (lazy propagation) & Fenwick Tree (BIT)](02-java/bagian-3-pohon-dan-indexing/17-segment-tree-dan-fenwick-bit/README.md)** · 4 jam · Selesai
+- **[17 · Segment Tree (lazy propagation) & Fenwick Tree (BIT)](02-java/bagian-3-pohon-dan-indexing/17-segment-tree-dan-fenwick-bit/README.md)** · 4 jam · Draft
   - Range query & point/range update O(log n) · Lazy propagation · Fenwick Tree via bit manipulation x & -x
-- **[18 · Trie, compressed radix tree & Patricia trie](02-java/bagian-3-pohon-dan-indexing/18-trie-dan-radix-tree/README.md)** · 3 jam · Selesai
+- **[18 · Trie, compressed radix tree & Patricia trie](02-java/bagian-3-pohon-dan-indexing/18-trie-dan-radix-tree/README.md)** · 3 jam · Draft
   - Prefix lookup O(L) · Kompresi edge pada Radix Tree · Optimasi memori node
 
 ### Bagian IV · [Paradigma perancangan algoritma](02-java/bagian-4-paradigma-algoritma/README.md) · Fase 4 · ±21 jam
 
-- **[19 · Dynamic Programming: optimal substructure & memoization vs tabulation](02-java/bagian-4-paradigma-algoritma/19-dynamic-programming-dasar/README.md)** · 4 jam · Selesai
+- **[19 · Dynamic Programming: optimal substructure & memoization vs tabulation](02-java/bagian-4-paradigma-algoritma/19-dynamic-programming-dasar/README.md)** · 4 jam · Draft
   - Subproblem DAG · Top-down memoization vs bottom-up tabulation · LCS, Knapsack 0/1 & rekonstruksi solusi
-- **[20 · DP lanjutan: interval, tree, bitmask & digit DP](02-java/bagian-4-paradigma-algoritma/20-dynamic-programming-lanjutan/README.md)** · 4 jam · Selesai
+- **[20 · DP lanjutan: interval, tree, bitmask & digit DP](02-java/bagian-4-paradigma-algoritma/20-dynamic-programming-lanjutan/README.md)** · 4 jam · Draft
   - Matrix Chain Multiplication (Interval DP) · Tree DP & rerooting · Bitmask TSP O(n^2 2^n) & Digit DP
-- **[21 · Greedy algorithms & pengantar teori matroid](02-java/bagian-4-paradigma-algoritma/21-greedy-dan-teori-matroid/README.md)** · 4 jam · Selesai
+- **[21 · Greedy algorithms & pengantar teori matroid](02-java/bagian-4-paradigma-algoritma/21-greedy-dan-teori-matroid/README.md)** · 4 jam · Draft
   - Greedy-choice property & exchange argument · Huffman coding & interval scheduling · Struktur matroid (hereditary & exchange)
-- **[22 · Backtracking, pruning & branch-and-bound](02-java/bagian-4-paradigma-algoritma/22-backtracking-dan-branch-and-bound/README.md)** · 3 jam · Selesai
+- **[22 · Backtracking, pruning & branch-and-bound](02-java/bagian-4-paradigma-algoritma/22-backtracking-dan-branch-and-bound/README.md)** · 3 jam · Draft
   - Search space tree & constraint pruning · N-Queens & Sudoku solver · Lower-bound pruning di Branch-and-Bound
-- **[23 · Two pointers, sliding window & binary search on answer](02-java/bagian-4-paradigma-algoritma/23-two-pointers-sliding-window-dan-binary-search/README.md)** · 3 jam · Selesai
+- **[23 · Two pointers, sliding window & binary search on answer](02-java/bagian-4-paradigma-algoritma/23-two-pointers-sliding-window-dan-binary-search/README.md)** · 3 jam · Draft
   - Bukti monotonisitas sliding window · Invariant binary search batas kiri/kanan · Parametric search pada fungsi monoton
-- **[24 · Meet-in-the-Middle & optimasi Divide-and-Conquer DP](02-java/bagian-4-paradigma-algoritma/24-meet-in-the-middle-dan-dp-optimization/README.md)** · 3 jam · Selesai
+- **[24 · Meet-in-the-Middle & optimasi Divide-and-Conquer DP](02-java/bagian-4-paradigma-algoritma/24-meet-in-the-middle-dan-dp-optimization/README.md)** · 3 jam · Draft
   - Pemangkasan O(2^n) ke O(2^(n/2)) · Convex Hull Trick dasar · Divide-and-Conquer DP optimization
 
 ### Bagian V · [Algoritma graf & network flow](02-java/bagian-5-graf-dan-network-flow/README.md) · Fase 5 · ±23 jam
@@ -303,62 +303,62 @@ Estimasi ini untuk pembuktian formal, implementasi kode, pengujian invariant, da
 
 ### Bagian I · [Memori & struktur data linear](03-typescript/bagian-1-memori-dan-struktur-linear/README.md) · Fase 2 · ±20 jam
 
-- **[01 · Model memori runtime & representasi data](03-typescript/bagian-1-memori-dan-struktur-linear/01-model-memori-runtime/README.md)** · 3 jam · Selesai
+- **[01 · Model memori runtime & representasi data](03-typescript/bagian-1-memori-dan-struktur-linear/01-model-memori-runtime/README.md)** · 3 jam · Draft
   - V8 pointer tagging & Smis · Hidden classes (Shapes) · TypedArray & ArrayBuffer
-- **[02 · Dynamic array & bukti amortized resizing](03-typescript/bagian-1-memori-dan-struktur-linear/02-dynamic-array-dan-amortized-resizing/README.md)** · 3 jam · Selesai
+- **[02 · Dynamic array & bukti amortized resizing](03-typescript/bagian-1-memori-dan-struktur-linear/02-dynamic-array-dan-amortized-resizing/README.md)** · 3 jam · Draft
   - Implementasi DynamicArray<T> · Bukti potential method doubling · Pertumbuhan Array V8
-- **[03 · Linked list & probabilistic skip list](03-typescript/bagian-1-memori-dan-struktur-linear/03-linked-list-dan-skip-list/README.md)** · 4 jam · Selesai
+- **[03 · Linked list & probabilistic skip list](03-typescript/bagian-1-memori-dan-struktur-linear/03-linked-list-dan-skip-list/README.md)** · 4 jam · Draft
   - Singly & doubly linked list · Analisis ekspektasi O(log n) Skip List · Biaya pointer chasing di V8
-- **[04 · Stack, queue, circular deque & monotonic structures](03-typescript/bagian-1-memori-dan-struktur-linear/04-stack-queue-deque-dan-monotonic/README.md)** · 3 jam · Selesai
+- **[04 · Stack, queue, circular deque & monotonic structures](03-typescript/bagian-1-memori-dan-struktur-linear/04-stack-queue-deque-dan-monotonic/README.md)** · 3 jam · Draft
   - Circular ring buffer O(1) · Monotonic stack & monotonic deque · Kenapa Array.shift() lambat O(n)
-- **[05 · Hash table: chaining, open addressing & universal hashing](03-typescript/bagian-1-memori-dan-struktur-linear/05-hash-table-dan-universal-hashing/README.md)** · 4 jam · Selesai
+- **[05 · Hash table: chaining, open addressing & universal hashing](03-typescript/bagian-1-memori-dan-struktur-linear/05-hash-table-dan-universal-hashing/README.md)** · 4 jam · Draft
   - Separate chaining & Robin Hood hashing · Universal hashing & anti-collision · Perbandingan Map & Set V8
-- **[06 · Cache locality, memory pooling & constant factor](03-typescript/bagian-1-memori-dan-struktur-linear/06-cache-locality-dan-constant-factor/README.md)** · 3 jam · Selesai
+- **[06 · Cache locality, memory pooling & constant factor](03-typescript/bagian-1-memori-dan-struktur-linear/06-cache-locality-dan-constant-factor/README.md)** · 3 jam · Draft
   - Matrix traversal row vs column major · Float64Array vs object array · Benchmark empiris V8
 
 ### Bagian II · [Sorting & order statistics](03-typescript/bagian-2-sorting-dan-order-statistics/README.md) · Fase 2 · ±20 jam
 
-- **[07 · Insertion sort, merge sort & hibrida Timsort](03-typescript/bagian-2-sorting-dan-order-statistics/07-insertion-merge-dan-timsort/README.md)** · 3 jam · Selesai
+- **[07 · Insertion sort, merge sort & hibrida Timsort](03-typescript/bagian-2-sorting-dan-order-statistics/07-insertion-merge-dan-timsort/README.md)** · 3 jam · Draft
   - Loop invariant Insertion Sort · Merge Sort via Master Theorem · TimSort di V8 Array.prototype.sort
-- **[08 · Quicksort, Hoare/Lomuto partition & randomized analysis](03-typescript/bagian-2-sorting-dan-order-statistics/08-quicksort-dan-randomized-analysis/README.md)** · 4 jam · Selesai
+- **[08 · Quicksort, Hoare/Lomuto partition & randomized analysis](03-typescript/bagian-2-sorting-dan-order-statistics/08-quicksort-dan-randomized-analysis/README.md)** · 4 jam · Draft
   - Invariant partisi Lomuto & Hoare · Bukti ekspektasi O(n log n) via indicator RV · Mitigasi worst-case & stack depth
-- **[09 · Binary heap, d-ary heap, Fibonacci heap & heapsort](03-typescript/bagian-2-sorting-dan-order-statistics/09-heap-heapsort-dan-priority-queue/README.md)** · 4 jam · Selesai
+- **[09 · Binary heap, d-ary heap, Fibonacci heap & heapsort](03-typescript/bagian-2-sorting-dan-order-statistics/09-heap-heapsort-dan-priority-queue/README.md)** · 4 jam · Draft
   - Build-heap O(n) deret matematis · Heapsort & d-ary heap · Implementasi indexed priority queue
-- **[10 · Decision tree lower bound & linear-time sorting](03-typescript/bagian-2-sorting-dan-order-statistics/10-lower-bound-dan-linear-time-sorting/README.md)** · 3 jam · Selesai
+- **[10 · Decision tree lower bound & linear-time sorting](03-typescript/bagian-2-sorting-dan-order-statistics/10-lower-bound-dan-linear-time-sorting/README.md)** · 3 jam · Draft
   - Bukti Omega(n log n) decision tree · Counting Sort stabil · Radix Sort berbasis TypedArray
-- **[11 · Order statistics: Quickselect & Median-of-Medians](03-typescript/bagian-2-sorting-dan-order-statistics/11-order-statistics-dan-median-of-medians/README.md)** · 3 jam · Selesai
+- **[11 · Order statistics: Quickselect & Median-of-Medians](03-typescript/bagian-2-sorting-dan-order-statistics/11-order-statistics-dan-median-of-medians/README.md)** · 3 jam · Draft
   - Quickselect ekspektasi O(n) · BFPRT Median-of-Medians deterministik O(n) · Pembuktian rekurensi T(n/5)+T(7n/10)+cn
-- **[12 · External sorting, K-way merge & replacement selection](03-typescript/bagian-2-sorting-dan-order-statistics/12-external-sorting-dan-k-way-merge/README.md)** · 3 jam · Selesai
+- **[12 · External sorting, K-way merge & replacement selection](03-typescript/bagian-2-sorting-dan-order-statistics/12-external-sorting-dan-k-way-merge/README.md)** · 3 jam · Draft
   - Model I/O disk & multi-way merge · Min-heap K-way merge · Node.js stream chunk merging
 
 ### Bagian III · [Pohon seimbang & indexing](03-typescript/bagian-3-pohon-dan-indexing/README.md) · Fase 3 · ±23 jam
 
-- **[13 · Binary Search Tree & Order-Statistic Tree](03-typescript/bagian-3-pohon-dan-indexing/13-bst-dan-order-statistic-tree/README.md)** · 3 jam · Selesai
+- **[13 · Binary Search Tree & Order-Statistic Tree](03-typescript/bagian-3-pohon-dan-indexing/13-bst-dan-order-statistic-tree/README.md)** · 3 jam · Draft
   - Invariant BST & traversal · Successor, predecessor & deletion · Augmentasi subtree size untuk Select/Rank
-- **[14 · AVL Tree & rotasi seimbang](03-typescript/bagian-3-pohon-dan-indexing/14-avl-tree/README.md)** · 4 jam · Selesai
+- **[14 · AVL Tree & rotasi seimbang](03-typescript/bagian-3-pohon-dan-indexing/14-avl-tree/README.md)** · 4 jam · Draft
   - Bukti tinggi h <= 1.44 log n (Fibonacci) · Single & double rotation (LL, RR, LR, RL) · Verifikasi balance factor invariant
-- **[15 · Red-Black Tree & pembuktian invariant formal](03-typescript/bagian-3-pohon-dan-indexing/15-red-black-tree/README.md)** · 5 jam · Selesai
+- **[15 · Red-Black Tree & pembuktian invariant formal](03-typescript/bagian-3-pohon-dan-indexing/15-red-black-tree/README.md)** · 5 jam · Draft
   - 5 properti Red-Black & bukti tinggi <= 2 log(n+1) · Insert & Delete fixup · Test properti 5 invariant acak
-- **[16 · B-Tree & B+Tree untuk disk & database indexing](03-typescript/bagian-3-pohon-dan-indexing/16-btree-dan-bplus-tree/README.md)** · 4 jam · Selesai
+- **[16 · B-Tree & B+Tree untuk disk & database indexing](03-typescript/bagian-3-pohon-dan-indexing/16-btree-dan-bplus-tree/README.md)** · 4 jam · Draft
   - Minimum degree t & analisis tinggi O(log_t n) · Node splitting, merging & range scan B+Tree · Koneksi ke page index database
-- **[17 · Segment Tree (lazy propagation) & Fenwick Tree (BIT)](03-typescript/bagian-3-pohon-dan-indexing/17-segment-tree-dan-fenwick-bit/README.md)** · 4 jam · Selesai
+- **[17 · Segment Tree (lazy propagation) & Fenwick Tree (BIT)](03-typescript/bagian-3-pohon-dan-indexing/17-segment-tree-dan-fenwick-bit/README.md)** · 4 jam · Draft
   - Range query & point/range update O(log n) · Lazy propagation · Fenwick Tree berbasis Int32Array
-- **[18 · Trie, compressed radix tree & Patricia trie](03-typescript/bagian-3-pohon-dan-indexing/18-trie-dan-radix-tree/README.md)** · 3 jam · Selesai
+- **[18 · Trie, compressed radix tree & Patricia trie](03-typescript/bagian-3-pohon-dan-indexing/18-trie-dan-radix-tree/README.md)** · 3 jam · Draft
   - Prefix lookup O(L) · Kompresi edge pada Radix Tree · Basis autocomplete search engine
 
 ### Bagian IV · [Paradigma perancangan algoritma](03-typescript/bagian-4-paradigma-algoritma/README.md) · Fase 4 · ±21 jam
 
-- **[19 · Dynamic Programming: optimal substructure & memoization vs tabulation](03-typescript/bagian-4-paradigma-algoritma/19-dynamic-programming-dasar/README.md)** · 4 jam · Selesai
+- **[19 · Dynamic Programming: optimal substructure & memoization vs tabulation](03-typescript/bagian-4-paradigma-algoritma/19-dynamic-programming-dasar/README.md)** · 4 jam · Draft
   - Subproblem DAG · Top-down memoization vs bottom-up tabulation · LCS, Knapsack 0/1 & rekonstruksi solusi
-- **[20 · DP lanjutan: interval, tree, bitmask & digit DP](03-typescript/bagian-4-paradigma-algoritma/20-dynamic-programming-lanjutan/README.md)** · 4 jam · Selesai
+- **[20 · DP lanjutan: interval, tree, bitmask & digit DP](03-typescript/bagian-4-paradigma-algoritma/20-dynamic-programming-lanjutan/README.md)** · 4 jam · Draft
   - Matrix Chain Multiplication (Interval DP) · Tree DP & rerooting · Bitmask TSP O(n^2 2^n) & Digit DP
-- **[21 · Greedy algorithms & pengantar teori matroid](03-typescript/bagian-4-paradigma-algoritma/21-greedy-dan-teori-matroid/README.md)** · 4 jam · Selesai
+- **[21 · Greedy algorithms & pengantar teori matroid](03-typescript/bagian-4-paradigma-algoritma/21-greedy-dan-teori-matroid/README.md)** · 4 jam · Draft
   - Greedy-choice property & exchange argument · Huffman coding & interval scheduling · Struktur matroid (hereditary & exchange)
-- **[22 · Backtracking, pruning & branch-and-bound](03-typescript/bagian-4-paradigma-algoritma/22-backtracking-dan-branch-and-bound/README.md)** · 3 jam · Selesai
+- **[22 · Backtracking, pruning & branch-and-bound](03-typescript/bagian-4-paradigma-algoritma/22-backtracking-dan-branch-and-bound/README.md)** · 3 jam · Draft
   - Search space tree & constraint pruning · N-Queens & Sudoku solver · Lower-bound pruning di Branch-and-Bound
-- **[23 · Two pointers, sliding window & binary search on answer](03-typescript/bagian-4-paradigma-algoritma/23-two-pointers-sliding-window-dan-binary-search/README.md)** · 3 jam · Selesai
+- **[23 · Two pointers, sliding window & binary search on answer](03-typescript/bagian-4-paradigma-algoritma/23-two-pointers-sliding-window-dan-binary-search/README.md)** · 3 jam · Draft
   - Bukti monotonisitas sliding window · Invariant binary search batas kiri/kanan · Parametric search pada fungsi monoton
-- **[24 · Meet-in-the-Middle & optimasi Divide-and-Conquer DP](03-typescript/bagian-4-paradigma-algoritma/24-meet-in-the-middle-dan-dp-optimization/README.md)** · 3 jam · Selesai
+- **[24 · Meet-in-the-Middle & optimasi Divide-and-Conquer DP](03-typescript/bagian-4-paradigma-algoritma/24-meet-in-the-middle-dan-dp-optimization/README.md)** · 3 jam · Draft
   - Pemangkasan O(2^n) ke O(2^(n/2)) · Convex Hull Trick dasar · Divide-and-Conquer DP optimization
 
 ### Bagian V · [Algoritma graf & network flow](03-typescript/bagian-5-graf-dan-network-flow/README.md) · Fase 5 · ±23 jam
@@ -420,14 +420,14 @@ Estimasi ini untuk pembuktian formal, implementasi kode, pengujian invariant, da
 
 ## 04 · [Perbandingan](04-perbandingan/README.md) · Fase 8
 
-- **[P01 · Model memori, value type vs reference type & overhead boxing](04-perbandingan/P01-model-memori-dan-boxing/README.md)** · 2 jam · Selesai
-- **[P02 · Rosetta Stone koleksi standar lintas C#, Java & TypeScript](04-perbandingan/P02-rosetta-koleksi-standar/README.md)** · 3 jam · Selesai
-- **[P03 · Cache locality, array layout & dampak GC terhadap constant factor](04-perbandingan/P03-cache-locality-dan-gc/README.md)** · 3 jam · Selesai
-- **[P04 · Implementasi custom vs standard library (Heap, BST, Hash Table)](04-perbandingan/P04-custom-ds-vs-stdlib/README.md)** · 2 jam · Selesai
-- **[P05 · Benchmark empiris kompleksitas & verifikasi rasio pertumbuhan](04-perbandingan/P05-benchmark-empiris-lintas-runtime/README.md)** · 3 jam · Selesai
-- **[P06 · Concurrency & paralelisme algoritma lintas runtime](04-perbandingan/P06-paralelisme-dan-sinkronisasi/README.md)** · 2 jam · Selesai
-- **[P07 · Strategi memilih bahasa & struktur data untuk sistem berkinerja tinggi](04-perbandingan/P07-memilih-bahasa-dan-struktur-data/README.md)** · 2 jam · Selesai
-- **[P08 · Peta pola interview & terjemahan cepat antar tiga bahasa](04-perbandingan/P08-peta-pola-interview/README.md)** · 2 jam · Selesai
+- **[P01 · Model memori, value type vs reference type & overhead boxing](04-perbandingan/P01-model-memori-dan-boxing/README.md)** · 2 jam · Draft
+- **[P02 · Rosetta Stone koleksi standar lintas C#, Java & TypeScript](04-perbandingan/P02-rosetta-koleksi-standar/README.md)** · 3 jam · Draft
+- **[P03 · Cache locality, array layout & dampak GC terhadap constant factor](04-perbandingan/P03-cache-locality-dan-gc/README.md)** · 3 jam · Draft
+- **[P04 · Implementasi custom vs standard library (Heap, BST, Hash Table)](04-perbandingan/P04-custom-ds-vs-stdlib/README.md)** · 2 jam · Draft
+- **[P05 · Benchmark empiris kompleksitas & verifikasi rasio pertumbuhan](04-perbandingan/P05-benchmark-empiris-lintas-runtime/README.md)** · 3 jam · Draft
+- **[P06 · Concurrency & paralelisme algoritma lintas runtime](04-perbandingan/P06-paralelisme-dan-sinkronisasi/README.md)** · 2 jam · Draft
+- **[P07 · Strategi memilih bahasa & struktur data untuk sistem berkinerja tinggi](04-perbandingan/P07-memilih-bahasa-dan-struktur-data/README.md)** · 2 jam · Draft
+- **[P08 · Peta pola interview & terjemahan cepat antar tiga bahasa](04-perbandingan/P08-peta-pola-interview/README.md)** · 2 jam · Draft
 
 ## 05 · [Lampiran](05-lampiran/README.md)
 

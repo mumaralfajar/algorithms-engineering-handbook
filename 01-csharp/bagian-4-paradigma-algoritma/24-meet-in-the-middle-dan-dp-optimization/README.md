@@ -1,6 +1,6 @@
 # Modul 24 · Meet-in-the-Middle & optimasi Divide-and-Conquer DP
 
-> **Track:** C# (C# 14 / .NET 10) · **Bagian IV:** Paradigma perancangan algoritma · **Estimasi:** ±3 jam
+> **Track:** C# (C# 14 / .NET 10) · **Bagian IV:** Paradigma perancangan algoritma · **Estimasi:** ±3 jam · **Prasyarat:** Modul 23 (konsep dan implementasi sebelumnya pada track ini).
 
 Ketika ruang eksponensial $O(2^n)$ terlalu besar untuk $n = 40$, **Meet-in-the-Middle** membelah himpunan menjadi dua bagian berukuran $n/2$ sehingga kompleksitas turun drastis ke $O(n \cdot 2^{n/2})$. Sementara itu, pada DP dua dimensi $\text{dp}[k][i]$ berbiaya $O(k n^2)$, sifat monotonisitas titik potong optimal dan struktur konveks memungkinkan **Convex Hull Trick** maupun **Divide-and-Conquer DP Optimization** menurunkannya ke $O(k n \log n)$ atau $O(k n)$.
 

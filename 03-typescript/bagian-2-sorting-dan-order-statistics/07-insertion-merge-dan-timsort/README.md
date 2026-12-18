@@ -1,6 +1,7 @@
 # Modul 07 · Insertion sort, merge sort & hibrida Timsort
 
 > **Track:** TypeScript (TypeScript 7 / Node.js 24) · **Bagian II:** Sorting & order statistics · **Estimasi:** ±3 jam
+> **Prasyarat:** M01 (array) dan notasi rekursi dasar.
 
 Insertion Sort lambat secara asimtotik pada data acak ($\Theta(n^2)$), namun sangat cepat untuk array kecil atau data yang hampir terurut karena loop dalamnya rapat dan ramah CPU cache. Sebaliknya, Merge Sort menjamin $\Theta(n \log n)$ di kasus terburuk dan mempertahankan stabilitas. **TimSort**—yang juga menginspirasi implementasi `Array.prototype.sort` modern di V8—menggabungkan keduanya melalui deteksi natural run.
 

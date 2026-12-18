@@ -2,7 +2,7 @@
 
 > **Runtime:** Value type `struct`, `Span<T>`, `ArrayPool<T>`, zero-allocation & SIMD · **Capstone:** [Mini Embedded Storage Engine](capstone-storage-engine/README.md)
 
-Track ini membedah struktur data dan algoritma dari sisi matematis gaya CLRS sekaligus menyoroti kekuatan unik .NET 10 CLR: value type `struct` tanpa object header, slicing memori nol-alokasi dengan `Span<T>`, serta `BenchmarkDotNet` untuk memverifikasi rasio pertumbuhan dan alokasi heap.
+Track ini membedah struktur data dan algoritma dari sisi matematis gaya CLRS sekaligus menyoroti kekuatan .NET 10 CLR: value type, slicing memori dengan `Span<T>`, dan pengukuran performa yang harus divalidasi pada runtime/mesin target.
 
 ---
 
@@ -27,5 +27,15 @@ Setiap modul berisi solution `.slnx` mandiri dengan unit test, invariant test, d
 Set-Location bagian-1-memori-dan-struktur-linear/02-dynamic-array-dan-amortized-resizing/kode
 dotnet test -c Release
 ```
+
+## Benchmark seluruh lab (CI / Linux)
+
+Dari root repository, jalankan perintah non-interaktif berikut; direktori hasil wajib diberikan dan sebaiknya berada di luar source tree:
+
+```sh
+node 01-csharp/scripts/run-benchmarks.mjs --output-dir artifacts/csharp
+```
+
+Runner memanggil operasi algoritma spesifik setiap lab dan menyiapkan input mutabel baru di luar bagian yang diukur (input untuk operasi read-only dipakai ulang). Sebelum kalibrasi, setiap ukuran `n` mendapat 5 batch warm-up awal berisi 32 pemanggilan; lalu tiga pilot memanggil algoritma sesungguhnya, dan median-nya menentukan batch terukur. Batch sampel berisi 32–8192 pemanggilan untuk operasi dengan input mutabel, atau hingga 262144 untuk input read-only yang dapat dipakai ulang; ukuran dikalibrasi dengan target sekitar 15 ms per batch. Hasil divalidasi setelah setiap batch. Default-nya 9 sampel per ukuran. `samplesMs` dan `meanMs` melaporkan milidetik per pemanggilan, bukan waktu total batch. Ukuran default `16,32,64` wajib meningkat dua kali lipat setiap langkah. JSON `artifacts/csharp/benchmark-results.json` mengikuti kontrak `{ "track": "CSharp", "generatedAt": "...", "results": [{ "moduleId": "M01", "operation": "...", "measurements": [{ "n": 16, "samplesMs": [], "meanMs": 0, "doublingRatio": null }] }] }` dan berisi tepat 42 modul. JSON, project runner yang dibuat, dan binary build ditulis di bawah `--output-dir`; SDK masih dapat menyimpan cache intermediate `obj/` standar (di-ignore Git) pada project sumber. Rasio adalah observasi, bukan ambang lulus/gagal; exit code non-zero hanya untuk kegagalan setup/build atau validasi correctness. Opsi tambahan: `--sizes 32,64,128 --warmups 7 --repeats 9`.
 
 ← [Silabus](../SILABUS.md) · [README](../README.md)

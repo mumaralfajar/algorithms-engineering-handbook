@@ -1,6 +1,6 @@
 # Modul 36 · Persistent & immutable data structures
 
-> **Track:** C# (C# 14 / .NET 10) · **Bagian VI:** String, geometri & struktur probabilistik · **Estimasi:** ±3 jam · **Status:** Selesai
+> **Track:** C# (C# 14 / .NET 10) · **Bagian VI:** String, geometri & struktur probabilistik · **Estimasi:** ±3 jam · **Status:** Selesai · **Prasyarat:** M17 (range query) dan pohon (M13).
 
 Struktur data persisten mempertahankan seluruh versi historisnya setiap kali dimodifikasi, tanpa menyalin seluruh struktur dari nol. Melalui teknik Path Copying dan Structural Sharing, sebuah Persistent Segment Tree hanya mengalokasikan $\Theta(\log N)$ simpul baru per pembaruan sambil tetap mengizinkan query historis maupun percabangan versi dalam $O(\log N)$.
 
@@ -49,6 +49,21 @@ Implementasi tersedia di [PersistentStructures.cs](kode/src/PersistentStructures
 Set-Location kode
 dotnet test -c Release
 ```
+
+---
+
+## Bukti dan analisis
+
+Path-copying persistent tree menyalin hanya jalur root-ke-leaf yang berubah; subtree lain tetap dibagi ant versi. Pada tree seimbang update membuat O(log n) node, berbeda dari salin array penuh O(n). Versi lama tetap immutable dan query dapat diarahkan ke versi mana pun.
+
+Rujukan teknis: [Persistent segment tree dan pelestarian versi](https://cp-algorithms.com/data_structures/segment_tree.html#preserving-the-history-of-its-values-persistent-segment-tree).
+
+## Latihan
+
+1. Dari `[2,4,6,8]`, buat versi baru dengan indeks 1 menjadi 9. Hitung jumlah masing-masing versi.
+2. Bandingkan jumlah node update untuk n=16 dengan salin penuh.
+
+[Solusi lengkap dan pembahasan langkah demi langkah](solusi/README.md).
 
 ---
 

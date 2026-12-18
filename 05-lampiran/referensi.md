@@ -31,7 +31,9 @@
 
 - **Tarjan, R. E. (1972 / 1975):** Depth-First Search, Strongly Connected Components, dan analisis Inverse Ackermann $\alpha(n)$ pada Disjoint Set Union.
 - **Dinic, E. A. (1970):** Algorithm for solution of a problem of maximum flow in networks with power estimation.
+- **CP-Algorithms contributors:** [Dinic's algorithm](https://cp-algorithms.com/graph/dinic.html). Ringkasan analisis batas untuk graf umum, unit network, dan unit-capacity network.
 - **Pugh, W. (1990):** Skip Lists: A Probabilistic Alternative to Balanced Trees.
+- **Kasai, T., Lee, G., Arimura, H., Arikawa, S., & Park, K. (2001):** [Linear-Time Longest-Common-Prefix Computation in Suffix Arrays and Its Applications](https://doi.org/10.1007/3-540-48194-X_17). *CPM 2001*. Algoritmanya membangun informasi LCP dalam waktu linear ketika teks dan suffix array sudah tersedia.
 - **Aho, A. V., & Corasick, M. J. (1975):** Efficient String Matching: An Aid to Bibliographic Search.
 - **Robertson, S. E., & Zaragoza, H. (2009):** The Probabilistic Relevance Framework: BM25 and Beyond.
 - **Page, L., Brin, S., Motwani, R., & Winograd, T. (1999):** The PageRank Citation Ranking: Bringing Order to the Web.

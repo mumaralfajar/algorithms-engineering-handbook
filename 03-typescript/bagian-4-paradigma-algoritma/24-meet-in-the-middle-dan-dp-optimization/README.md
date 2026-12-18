@@ -1,6 +1,7 @@
 # Modul 24 · Meet-in-the-Middle & optimasi Divide-and-Conquer DP
 
 > **Track:** TypeScript (TypeScript 7 / Node.js 24) · **Bagian IV:** Paradigma perancangan algoritma · **Estimasi:** ±3 jam · **Status:** Selesai
+> **Prasyarat:** M19 (DP) dan M11 (subproblem / order statistics).
 
 Ketika ukuran input berada tepat di ambang batas algoritma standar—misalnya $n = 40$ terlalu besar untuk brute-force $O(2^n)$ atau $n = 10^5$ terlalu besar untuk transisi DP $O(n^2)$—kita memotong eksponen dengan Meet-in-the-Middle atau memanfaatkan struktur geometris dan monotonisitas titik belah optimal untuk menurunkan DP kuadratik menjadi $O(n)$ atau $O(n \log n)$.
 

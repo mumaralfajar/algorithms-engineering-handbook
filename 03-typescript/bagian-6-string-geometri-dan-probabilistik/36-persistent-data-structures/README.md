@@ -1,6 +1,7 @@
 # Modul 36 · Persistent & immutable data structures
 
 > **Track:** TypeScript (TypeScript 7 / Node.js 24) · **Bagian VI:** String, geometri & struktur probabilistik · **Estimasi:** ±3 jam · **Status:** Selesai
+> **Prasyarat:** M17 (segment tree/range query) dan rekursi pohon.
 
 Di aplikasi TypeScript modern (state management, editor dokumen, undo/redo bercabang), immutability tidak harus dicapai dengan menyalin seluruh array lewat `[...arr]` yang berbiaya $\Theta(N)$. Melalui Path Copying dan Structural Sharing, Persistent Segment Tree dan Persistent Stack mempertahankan seluruh versi historis dalam $O(\log N)$ dan $O(1)$ per perubahan.
 
@@ -58,6 +59,27 @@ pnpm test
 
 - Path Copying hanya menyalin $\lceil \log_2 N \rceil + 1$ simpul di sepanjang jalur dari akar ke daun.
 - Structural Sharing menjaga versi lama tetap valid dan bebas mutasi tanpa menyalin subtree yang tidak berubah.
+
+---
+
+## Analisis, bukti, dan latihan
+
+### Bukti dan analisis persistent segment tree
+
+Pada update satu indeks, hanya satu jalur root-ke-leaf yang berubah; semua subpohon di luar jalur tetap valid dan dibagi bersama versi lama. Pohon biner seimbang memiliki tinggi $⌈\log_2 n⌉$, sehingga satu update membuat paling banyak $⌈\log_2 n⌉+1$ node baru dan membutuhkan $O(\log n)$ waktu. Query rentang kanonik mengunjungi $O(\log n)$ node untuk satu prefix/point, atau $O(\log n + k)$ node untuk dekomposisi rentang sesuai struktur.
+
+Invariant versi: root versi v menunjuk representasi lengkap array setelah tepat serangkaian update versi tersebut; node yang dibagikan tidak dimutasi. Karena mutasi pada node bersama akan merusak semua versi, immutability adalah syarat kebenaran, bukan sekadar gaya.
+
+## Latihan
+1. Mulai `[1,2,3,4]`, buat versi baru dengan indeks 1 menjadi 9. Hitung jumlah range `[0,3]` pada kedua versi.
+2. Berapa maksimum node baru untuk update satu elemen pada pohon dengan n=8 daun?
+3. Mengapa update mutable in-place merusak makna versi lama?
+
+[Solusi langkah demi langkah](solusi/README.md).
+
+## Referensi runtime dan implementasi
+
+**Runtime version-sensitive:** strategi arena array mengandalkan perilaku array JS umum, bukan layout objek yang dijamin; periksa konsumsi memori via [Node.js v24 `process.memoryUsage()`](https://nodejs.org/docs/latest-v24.x/api/process.html#processmemoryusage) saat membandingkan representasi.
 
 ---
 

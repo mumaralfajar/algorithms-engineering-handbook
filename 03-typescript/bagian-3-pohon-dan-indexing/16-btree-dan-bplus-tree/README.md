@@ -1,6 +1,7 @@
 # Modul 16 · B-Tree & B+Tree untuk disk & database indexing
 
 > **Track:** TypeScript (TypeScript 7 / Node.js 24) · **Bagian III:** Pohon seimbang & indexing · **Estimasi:** ±4 jam
+> **Prasyarat:** M13 (BST, pemisahan/penyatuan node).
 
 **B-Tree** dan **B+Tree** menaikkan faktor percabangan (branching factor) menjadi puluhan hingga ratusan kunci per node agar sepadan dengan satu halaman disk/SSD (4 KB–16 KB), memangkas tinggi pohon menjadi hanya $3$–$4$ level pada miliaran baris.
 

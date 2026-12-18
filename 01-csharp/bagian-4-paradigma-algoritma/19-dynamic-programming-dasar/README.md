@@ -1,6 +1,6 @@
 # Modul 19 · Dynamic Programming: optimal substructure & memoization vs tabulation
 
-> **Track:** C# (C# 14 / .NET 10) · **Bagian IV:** Paradigma perancangan algoritma · **Estimasi:** ±4 jam
+> **Track:** C# (C# 14 / .NET 10) · **Bagian IV:** Paradigma perancangan algoritma · **Estimasi:** ±4 jam · **Prasyarat:** Modul 18 (konsep dan implementasi sebelumnya pada track ini).
 
 Banyak persoalan optimasi kombinatorial memiliki ruang solusi eksponensial $\Omega(2^n)$ jika diselesaikan dengan enumerasi naif, namun subproblemnya saling tumpang tindih (overlapping subproblems). **Dynamic Programming (DP)** memecah persoalan menjadi graf dependensi asiklik berarah (**Subproblem DAG**), menyimpan hasil setiap state tepat satu kali, lalu merekonstruksi solusi optimalnya.
 

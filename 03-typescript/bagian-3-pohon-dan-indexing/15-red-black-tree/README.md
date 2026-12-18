@@ -1,6 +1,7 @@
 # Modul 15 · Red-Black Tree & pembuktian invariant formal
 
 > **Track:** TypeScript (TypeScript 7 / Node.js 24) · **Bagian III:** Pohon seimbang & indexing · **Estimasi:** ±5 jam
+> **Prasyarat:** M13 (BST dan rotasi pohon).
 
 **Red-Black Tree** melonggarkan aturan tinggi ketat AVL memakai pewarnaan node Merah/Hitam sehingga tinggi terpanjang tidak melebihi $2 \log_2(n + 1)$, namun setiap operasi `insert` maupun `remove` hanya membutuhkan paling banyak $2$–$3$ rotasi. Karena TypeScript/JavaScript tidak memiliki struktur map terurut bawaan (`Map` menjaga urutan penyisipan, bukan urutan kunci), membangun Red-Black Tree sendiri memberi kemampuan query rentang dan urutan dalam $O(\log n)$.
 

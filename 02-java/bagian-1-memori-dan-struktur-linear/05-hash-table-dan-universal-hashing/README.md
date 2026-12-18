@@ -2,7 +2,7 @@
 
 > **Track:** Java (Java 25 / Maven) · **Bagian I:** Memori & struktur data linear · **Estimasi:** ±4 jam · **Prasyarat:** F05 · Probabilitas diskrit & M01 · Model memori runtime.
 
-`HashMap<K, V>` di Java adalah struktur lookup $O(1)$ ekspektasi yang sangat matang, lengkap dengan treeification ke Red-Black Tree untuk menangkis serangan HashDoS. Modul ini membuktikan jaminan Universal Hashing, mengimplementasikan Separate Chaining serta **Robin Hood Open Addressing** dari nol, dan membedah internal `HashMap` Java 25.
+`HashMap<K, V>` di Java memberi lookup ber-waktu konstan ekspektasian bila hash menyebarkan key dengan baik. Modul ini membuktikan jaminan Universal Hashing untuk key yang tetap dan dipilih independen dari fungsi hash acak, mengimplementasikan Separate Chaining serta **Robin Hood Open Addressing** dari nol, dan membedah detail implementasi `HashMap` pada Java 25. Universal hashing membatasi ekspektasi kolisi untuk model tersebut; ia tidak menghapus worst case dan tidak dengan sendirinya melindungi dari adversary adaptif yang dapat memilih key setelah mengamati hash.
 
 ---
 
@@ -17,16 +17,18 @@ Setelah menyelesaikan modul ini, Anda mampu:
 
 ## 1. Analisis matematis Universal Hashing & Treeification Java
 
-Dengan memilih fungsi hash acak dari keluarga universal $\mathcal{H}$, $\Pr_{h \in \mathcal{H}}\{h(x) = h(y)\} \le 1/m$, sehingga ekspektasi panjang rantai per bucket adalah:
+Untuk dua key tetap berbeda yang dipilih tanpa mengetahui pilihan acak `h`, keluarga universal memenuhi $\Pr_{h \in \mathcal{H}}\{h(x) = h(y)\} \le 1/m$. Untuk himpunan key tetap yang independen dari `h`, linearitas ekspektasi memberi ekspektasi kolisi berpasangan yang dibatasi dan ekspektasi panjang bucket `O(1+α)` (untuk chaining). Pernyataan probabilistik ini bukan jaminan terhadap setiap pilihan `h`: worst-case suatu fungsi tetap dapat menaruh semua key di satu bucket. Jaminan juga tidak otomatis berlaku jika attacker dapat mengamati `h` lalu memilih key secara adaptif.
 
 $$
-E[N_x] \le \frac{n}{m} = \alpha
+E[X_x] \le \frac{n-1}{m}
 $$
 
-Untuk integer 32-bit penuh pada `long` 64-bit tanpa overflow, kita memecah kunci menjadi dua bagian 16-bit $(lo, hi)$ lalu menghitung $((a_1 \cdot lo + a_2 \cdot hi + b) \bmod (2^{31}-1)) \bmod m$.
+Di sini $X_x$ adalah jumlah key lain dalam bucket yang sama dengan key tetap $x$; bucket load yang mencakup $x$ sendiri memiliki ekspektasi paling banyak $1+(n-1)/m$.
 
-**Bagaimana `HashMap` Java 25 mencegah serangan HashDoS?**
-Jika sebuah bucket di `HashMap` menerima $\ge 8$ entri (`TREEIFY_THRESHOLD = 8`) dan total kapasitas tabel $\ge 64$, `HashMap` otomatis mengubah linked list bucket tersebut menjadi **Red-Black Tree** (bila key mengimplementasikan `Comparable`), sehingga lookup worst-case turun dari $O(n)$ menjadi $O(\log n)$!
+Untuk integer 32-bit penuh pada `long` 64-bit tanpa overflow, implementasi memecah kunci menjadi dua bagian 16-bit $(lo, hi)$ lalu menghitung $((a_1 \cdot lo + a_2 \cdot hi + b) \bmod (2^{31}-1)) \bmod m$.
+
+**Apa mitigasi collision pada `HashMap` Java 25?**
+Implementasi OpenJDK 25 menggunakan tree bin pada bucket padat; source menetapkan threshold treeification 8 dan kapasitas minimum 64. Ini adalah detail implementasi, bukan kontrak bahwa semua pola collision/adversary memiliki lookup worst-case `O(log n)`: perilaku tree bin juga bergantung pada hash dan kemampuan membandingkan key. Lihat [Java 25 `HashMap` API](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/HashMap.html) dan [source OpenJDK 25](https://github.com/openjdk/jdk/blob/jdk-25-ga/src/java.base/share/classes/java/util/HashMap.java). Jangan menyamakan mitigasi ini dengan bukti universal-hashing terhadap key adaptif.
 
 ---
 
@@ -50,7 +52,7 @@ Project Maven mandiri tersedia di [kode/pom.xml](kode/pom.xml):
 - [HashTableTest.java](kode/src/test/java/com/handbook/dsa/m05/HashTableTest.java): fuzz 4.000 operasi melawan `HashMap<Integer, Integer>` dan uji `maxProbeDistance() < 32` pada $n=6000$.
 
 > [!IMPORTANT]
-> **Di dunia nyata:** Pada `HashMap` ber-kunci primitif besar di Java, `HashMap<Integer, Long>` tetap melakukan boxing pada setiap `put`/`get`. Untuk graf/cache berskala jutaan entri, gunakan open addressing primitive array seperti `RobinHoodHashTable` (memakai `int[]` dan `long[]` tanpa boxing).
+> **Model serangan:** Batas universal berlaku atas pemilihan hash acak untuk key-key yang tetap/independen. Jika hash seed diketahui, fungsi hash dapat diserang dengan input yang disesuaikan; randomization bukan bukti bahwa worst-case telah hilang. Selain itu, `HashMap<Integer, Long>` melakukan boxing; gunakan struktur primitif bila representasi datanya memang primitif.
 
 > [!WARNING]
 > **Jebakan:** Menggunakan objek mutable sebagai key `HashMap` lalu mengubah field yang memengaruhi `hashCode()` setelah objek dimasukkan ke map—entri akan "hilang" selamanya karena berada di bucket hash lama!
@@ -67,9 +69,9 @@ Project Maven mandiri tersedia di [kode/pom.xml](kode/pom.xml):
 
 ## Ringkasan
 
-- Universal Hashing memberi ekspektasi panjang rantai $O(1+\alpha)$ terhadap input adversial.
+- Universal hashing memberi ekspektasi panjang rantai $O(1+\alpha)$ untuk himpunan key tetap yang independen dari fungsi hash acak; bukan jaminan worst-case/adaptif.
 - Robin Hood Hashing menekan variansi DIB dan menghapus entri lewat backward-shift tanpa tombstone.
-- `HashMap` Java 25 memakai treeification ke Red-Black Tree pada bucket $\ge 8$ entri untuk melindungi worst-case $O(\log n)$.
+- Source OpenJDK 25 memakai treeification pada bucket padat (threshold detail implementasi); jangan menganggap ini sebagai jaminan API untuk melawan semua collision atau key adaptif.
 
 ---
 

@@ -1,6 +1,7 @@
 # Modul 21 · Greedy algorithms & pengantar teori matroid
 
 > **Track:** TypeScript (TypeScript 7 / Node.js 24) · **Bagian IV:** Paradigma perancangan algoritma · **Estimasi:** ±4 jam · **Status:** Selesai
+> **Prasyarat:** M07 (sorting) dan bukti exchange argument dasar.
 
 Algoritma greedy memilih opsi yang tampak paling menguntungkan secara lokal pada setiap langkah tanpa meninjau ulang keputusan sebelumnya. Karena bersifat miopik, algoritma greedy hanya sah secara matematis bila kita membuktikan bahwa pilihan lokal tersebut selalu merupakan bagian dari setidaknya satu solusi optimal global.
 

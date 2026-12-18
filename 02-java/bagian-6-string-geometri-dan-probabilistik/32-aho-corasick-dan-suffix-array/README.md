@@ -1,6 +1,7 @@
 # Modul 32 · Aho-Corasick automaton, Suffix Array & LCP
 
 > **Track:** Java (Java 25 / Maven) · **Bagian VI:** String, geometri & struktur probabilistik · **Estimasi:** ±4 jam · **Status:** Selesai
+> **Prasyarat:** M31 (string matching dan prefix function), trie M18, serta sorting.
 
 Aho-Corasick menyatukan ribuan pola kata kunci ke dalam satu state machine berbasis Trie dengan failure links dan output links sehingga seluruh kecocokan ditemukan dalam satu pass $O(N + K)$. Sementara itu, Suffix Array + LCP (Kasai) mengindeks seluruh sufiks teks statis dalam $O(N \log N)$ tanpa memakan memori pointer node sebesar Suffix Tree.
 
@@ -55,6 +56,22 @@ Set-Location kode
 
 - Aho-Corasick memperluas logika KMP ke banyak pola serentak via BFS failure link.
 - Algoritma Kasai menghitung LCP seluruh pasangan sufiks bersebelahan dalam $\Theta(N)$.
+
+---
+
+## Bukti dan analisis
+
+**Aho–Corasick.** Setiap state mewakili prefix suatu pattern. Failure link menunjuk suffix proper terpanjang state itu yang juga merupakan prefix pattern. Saat membaca karakter, transisi failure mempertahankan invariant bahwa state adalah suffix-prefix terpanjang dari teks yang sudah dipindai. Output pada state dan failure chain mencakup tepat semua pattern yang berakhir di posisi itu. Dengan alfabet/transisi yang sesuai, teks dipindai linear ditambah jumlah output; biaya konstruksi tergantung representasi alfabet.
+
+## Latihan
+
+Bangun trie untuk pattern `he`, `she`, `his`, `hers`. Tuliskan failure link untuk state `she` dan `hers`, lalu semua match pada `ushers`. Bandingkan dengan menjalankan KMP empat kali dan nyatakan kapan automaton bersama lebih hemat.
+
+**Praktik:** hitung suffix array dan LCP untuk `banana`; gunakan LCP dua suffix berdampingan untuk menjelaskan common prefix terpanjang. Uji pattern duplikat dan pattern kosong dengan kebijakan yang eksplisit.
+
+**Rujukan Java:** [String Java 25](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html) menggunakan indeks UTF-16; dokumentasikan apakah alfabet algoritma berupa `char` atau code point.
+
+Solusi: [solusi modul 32](solusi/README.md).
 
 ---
 

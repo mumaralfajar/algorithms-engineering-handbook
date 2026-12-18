@@ -69,7 +69,7 @@ Project mandiri tersedia di [kode/LinkedSkipLab.slnx](kode/LinkedSkipLab.slnx):
 **Perbandingan dengan `LinkedList<T>` .NET:** `LinkedList<T>` adalah doubly linked list terkelola yang mengalokasikan `LinkedListNode<T>` per elemen di heap. Ia berguna untuk struktur LRU $O(1)$ bila dipasangkan dengan `Dictionary`, tetapi sangat buruk untuk iterasi berurutan akibat cache miss.
 
 > [!IMPORTANT]
-> **Di dunia nyata:** Skip List dipilih oleh Redis (`zskiplist`), LevelDB, dan RocksDB (untuk `MemTable`) karena operasi `RangeQuery` terurut sangat cepat dan dapat dibuat lock-free secara jauh lebih sederhana daripada Red-Black Tree.
+> **Di dunia nyata:** Implementasi Skip List dipakai pada sejumlah struktur terurut dan MemTable. Struktur dasarnya tidak otomatis thread-safe atau lock-free; jaminan progres memerlukan desain concurrent tersendiri, misalnya operasi atomik, safe publication, dan pengelolaan umur node yang aman.
 
 > [!WARNING]
 > **Jebakan:** Menggunakan PRNG non-thread-safe (`System.Random` instance tunggal) di dalam Skip List yang diakses banyak thread, atau lupa membatasi `MaxLevel` sehingga node outlier boros memori.

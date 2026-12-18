@@ -1,6 +1,7 @@
 # Modul 27 · Disjoint Set Union (O(alpha(n))) & Minimum Spanning Tree
 
 > **Track:** Java (Java 25 / Maven) · **Bagian V:** Algoritma graf & network flow · **Estimasi:** ±4 jam · **Status:** Selesai
+> **Prasyarat:** M25 (graf dan edge), sorting M07–M09, serta invariant struktur data.
 
 Disjoint Set Union (DSU) dengan Union by Rank dan Path Compression mendukung operasi penggabungan dan pencarian komponen dalam waktu amortisasi $O(\alpha(n))$. Bersama Teorema Cut Property, DSU memungkinkan algoritma Kruskal membangun Minimum Spanning Tree (MST) dalam $O(E \log E)$.
 
@@ -55,6 +56,22 @@ Set-Location kode
 
 - DSU mencapai kompleksitas amortisasi $O(\alpha(n))$ dengan memadukan Union by Rank dan Path Compression.
 - Kruskal dan Prim selalu menghasilkan total bobot MST yang identik untuk graf terhubung yang sama.
+
+---
+
+## Bukti dan analisis
+
+**Cut property Kruskal.** Pada setiap langkah, edge minimum yang melintasi cut aman untuk MST. Ambil cut yang memisahkan komponen DSU sebelum penggabungan; edge yang dipilih adalah edge minimum pada cut tersebut. Setiap spanning tree harus melintasi cut. Jika suatu MST tidak memuat edge pilihan, penambahannya membentuk siklus; mengganti edge lain pada siklus yang melintasi cut tidak menambah bobot. Argumen pertukaran mempertahankan MST yang memuat seluruh pilihan Kruskal. Sorting memberi `O(E log E)` dan operasi DSU amortisasi `O(α(V))`.
+
+## Latihan
+
+Gunakan edge `AB=1, BC=2, AC=3, CD=4, BD=5`. Tulis keputusan union/reject Kruskal, bobot MST, dan alasan `AC` ditolak. Kemudian tambahkan self-loop dan edge paralel yang lebih berat: jelaskan dampaknya.
+
+**Praktik:** acak urutan input edge secara deterministik dan pastikan bobot MST tetap; periksa invariant DSU setelah setiap union.
+
+**Rujukan Java:** semantik [`PriorityQueue`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/PriorityQueue.html) didokumentasikan, tetapi kapasitas dan footprint internal bukan jaminan API.
+
+Solusi lengkap: [solusi modul 27](solusi/README.md).
 
 ---
 

@@ -1,6 +1,7 @@
 # Modul 34 · Struktur data probabilistik: Bloom Filter, Count-Min Sketch & HyperLogLog
 
 > **Track:** Java (Java 25 / Maven) · **Bagian VI:** String, geometri & struktur probabilistik · **Estimasi:** ±4 jam · **Status:** Selesai
+> **Prasyarat:** M05 (hashing), probabilitas diskrit, dan logaritma/ekspektasi.
 
 Struktur data probabilistik memungkinkan kita menjawab pertanyaan keanggotaan, estimasi frekuensi, dan jumlah elemen unik pada stream data raksasa dengan konsumsi memori beberapa kilobyte saja menggunakan array primitif di JVM.
 
@@ -56,6 +57,22 @@ Set-Location kode
 
 - Double hashing (`h1 + i * h2`) dengan `h2` ganjil menghasilkan $k$ probe bit independen.
 - HyperLogLog memadukan rata-rata harmonik dan LinearCounting pada register yang masih banyak bernilai nol.
+
+---
+
+## Bukti dan analisis
+
+**False-positive Bloom Filter.** Setelah menyisipkan `n` elemen dan melakukan `k` probe independen ke `m` bit, peluang suatu bit tetap nol kira-kira `(1−1/m)^(kn) ≈ e^(−kn/m)`. Peluang false positive sekitar `(1−e^(−kn/m))^k`; minimisasi terhadap `k` memberi `k≈(m/n)ln 2`, dan substitusi menghasilkan `p≈(0.6185)^(m/n)`. Bit hanya berubah 0→1, jadi elemen yang pernah ditambahkan tidak menjadi false negative selama implementasi probe konsisten.
+
+## Latihan
+
+Rancang Bloom Filter untuk 1.000 elemen dan target false-positive 1%. Hitung `m` minimum dan `k` optimal (bulat), lalu jelaskan trade-off jika jumlah elemen aktual dua kali lipat. Untuk Count-Min Sketch, buktikan `min` antarbaris tidak underestimate ketika semua counter hanya bertambah.
+
+**Praktik:** masukkan himpunan deterministik, pastikan semua elemen yang ditambahkan lolos `mightContain`, lalu ukur false-positive pada sampel disjoint dan laporkan, jangan mengharuskan rasio empiris tepat sama teori.
+
+**Rujukan Java:** [`Long.remainderUnsigned`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Long.html#remainderUnsigned(long,long)) menangani sisa unsigned untuk hash `long` bertanda.
+
+Perhitungan lengkap: [solusi modul 34](solusi/README.md).
 
 ---
 

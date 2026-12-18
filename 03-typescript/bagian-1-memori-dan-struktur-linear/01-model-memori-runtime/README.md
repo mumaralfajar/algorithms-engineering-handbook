@@ -1,6 +1,7 @@
 # Modul 01 · Model memori runtime & representasi data
 
 > **Track:** TypeScript (TypeScript 7 / Node.js 24) · **Bagian I:** Memori & struktur data linear · **Estimasi:** ±3 jam
+> **Prasyarat:** Dasar TypeScript/JavaScript dan notasi kompleksitas; belum memerlukan modul sebelumnya.
 
 Pada model teoretis Random Access Machine (RAM), setiap operasi memori diasumsikan berbiaya $O(1)$ yang seragam. Namun di runtime V8 (Node.js dan Chrome), satu angka atau objek dapat disimpan sebagai nilai 31-bit langsung di dalam pointer, dialokasikan sebagai objek IEEE-754 di heap, atau dikemas rapat di dalam `ArrayBuffer` kontigu. Memahami representasi internal ini menjelaskan mengapa kode dengan kompleksitas asimtotik identik dapat memiliki selisih performa beberapa kali lipat.
 

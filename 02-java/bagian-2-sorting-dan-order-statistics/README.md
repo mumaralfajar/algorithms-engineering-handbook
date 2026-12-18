@@ -7,11 +7,11 @@ Algoritma pengurutan berbasis perbandingan dan linear-time, randomized analysis 
 
 | # | Modul | Estimasi | Status |
 |---|---|---|---|
-| 07 | [Insertion sort, merge sort & hibrida Timsort](07-insertion-merge-dan-timsort/README.md) | 3 jam | Selesai |
-| 08 | [Quicksort, Hoare/Lomuto partition & randomized analysis](08-quicksort-dan-randomized-analysis/README.md) | 4 jam | Selesai |
-| 09 | [Binary heap, d-ary heap, Fibonacci heap & heapsort](09-heap-heapsort-dan-priority-queue/README.md) | 4 jam | Selesai |
-| 10 | [Decision tree lower bound & linear-time sorting](10-lower-bound-dan-linear-time-sorting/README.md) | 3 jam | Selesai |
-| 11 | [Order statistics: Quickselect & Median-of-Medians](11-order-statistics-dan-median-of-medians/README.md) | 3 jam | Selesai |
-| 12 | [External sorting, K-way merge & replacement selection](12-external-sorting-dan-k-way-merge/README.md) | 3 jam | Selesai |
+| 07 | [Insertion sort, merge sort & hibrida Timsort](07-insertion-merge-dan-timsort/README.md) | 3 jam | Draft |
+| 08 | [Quicksort, Hoare/Lomuto partition & randomized analysis](08-quicksort-dan-randomized-analysis/README.md) | 4 jam | Draft |
+| 09 | [Binary heap, d-ary heap, Fibonacci heap & heapsort](09-heap-heapsort-dan-priority-queue/README.md) | 4 jam | Draft |
+| 10 | [Decision tree lower bound & linear-time sorting](10-lower-bound-dan-linear-time-sorting/README.md) | 3 jam | Draft |
+| 11 | [Order statistics: Quickselect & Median-of-Medians](11-order-statistics-dan-median-of-medians/README.md) | 3 jam | Draft |
+| 12 | [External sorting, K-way merge & replacement selection](12-external-sorting-dan-k-way-merge/README.md) | 3 jam | Draft |
 
 ← [Track Java](../README.md) · [Silabus](../../SILABUS.md)

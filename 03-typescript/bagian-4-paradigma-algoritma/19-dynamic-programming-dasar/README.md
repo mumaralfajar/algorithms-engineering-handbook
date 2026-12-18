@@ -1,6 +1,7 @@
 # Modul 19 · Dynamic Programming: optimal substructure & memoization vs tabulation
 
 > **Track:** TypeScript (TypeScript 7 / Node.js 24) · **Bagian IV:** Paradigma perancangan algoritma · **Estimasi:** ±4 jam · **Status:** Selesai
+> **Prasyarat:** M07 (rekurensi dasar) dan relasi matematika.
 
 Dynamic Programming (DP) memecahkan masalah optimasi atau pencacahan dengan memecahnya menjadi submasalah yang saling tumpang tindih (overlapping subproblems tidak lagi dihitung berulang kali) dan menyimpannya dalam struktur tabel atau memo. Kunci utamanya adalah merumuskan state sedemikian rupa sehingga graf ketergantungan antar-state membentuk Directed Acyclic Graph (DAG).
 

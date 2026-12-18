@@ -1,6 +1,7 @@
 # Modul 22 · Backtracking, pruning & branch-and-bound
 
 > **Track:** TypeScript (TypeScript 7 / Node.js 24) · **Bagian IV:** Paradigma perancangan algoritma · **Estimasi:** ±3 jam · **Status:** Selesai
+> **Prasyarat:** M19 (state/rekurensi) dan backtracking dasar.
 
 Ketika suatu masalah NP-hard tidak memiliki skema DP polinomial yang memadai, kita menelusuri state-space tree secara sistematis sambil memangkas cabang yang mustahil menghasilkan solusi sah (Backtracking) atau mustahil melampaui solusi terbaik yang sudah ditemukan (Branch-and-Bound).
 

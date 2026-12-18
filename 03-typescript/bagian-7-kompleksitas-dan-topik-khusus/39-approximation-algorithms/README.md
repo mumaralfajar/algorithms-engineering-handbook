@@ -1,6 +1,7 @@
 # Modul 39 · Approximation algorithms, rasio aproksimasi & FPTAS
 
 > **Track:** TypeScript (TypeScript 7 / Node.js 24) · **Bagian VII:** Teori kompleksitas & optimasi runtime · **Estimasi:** ±4 jam
+> **Prasyarat:** M21 (greedy/exchange argument) dan optimisasi kombinatorial dasar.
 
 Ketika masalah optimasi bersifat NP-Hard dan $\text{P} \neq \text{NP}$, kita memerlukan **approximation algorithm** waktu polinomial dengan **jaminan rasio aproksimasi matematis** serta **FPTAS** (Fully Polynomial-Time Approximation Scheme).
 
@@ -59,6 +60,32 @@ pnpm install --frozen-lockfile
 pnpm run typecheck
 pnpm test
 ```
+
+---
+
+## Analisis, bukti, dan latihan
+
+### Bukti dan analisis aproksimasi
+
+Algoritma 2-approx vertex cover memilih edge yang belum tertutup, memasukkan kedua endpoint, lalu menghapus/menandai semua edge yang tersentuh. Edge-edge yang dipilih membentuk matching M karena edge berikutnya tidak berbagi endpoint dengan edge sebelumnya. Setiap vertex cover optimal harus mengambil setidaknya satu endpoint dari setiap edge matching, sehingga `OPT≥|M|`. Algoritma memilih `2|M|` vertex, maka ukuran hasil `≤2 OPT`.
+
+Untuk knapsack FPTAS, skala nilai dengan `K=ε·Vmax/n` dan bulatkan turun; DP atas nilai skala memberi biaya polynomial dalam n dan 1/ε. Total nilai yang hilang akibat pembulatan paling banyak `nK=εVmax≤εOPT` (untuk item optimum terbesar yang feasible), jadi nilai solusi setidaknya `(1−ε)OPT`; biaya kapasitas tetap dijaga tepat.
+
+## Latihan
+1. Pada star dengan 4 leaf, apa vertex cover yang dipilih greedy 2-approx dan berapa OPT?
+2. Dari matching tiga edge saling lepas, turunkan batas bawah OPT.
+3. Jika ε dibagi dua pada FPTAS, apa perubahan orde biaya DP dan jaminan kualitas?
+
+[Solusi langkah demi langkah](solusi/README.md).
+
+## Referensi runtime dan implementasi
+
+**Runtime version-sensitive:** FPTAS memberi jaminan matematis terhadap ε, bukan jaminan latency tertentu; catat versi [Node.js `perf_hooks`](https://nodejs.org/docs/latest-v24.x/api/perf_hooks.html) dalam benchmark.
+
+## Ringkasan
+
+- Bukti aproksimasi mengikat kualitas solusi terhadap OPT, bukan terhadap waktu runtime tertentu.
+- Vertex cover dari maximal matching memberi faktor 2; FPTAS menukar waktu polynomial dalam `1/ε` untuk jaminan `(1−ε)` pada knapsack.
 
 ---
 

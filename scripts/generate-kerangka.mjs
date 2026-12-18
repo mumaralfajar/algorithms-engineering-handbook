@@ -8,6 +8,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { tracks, bagian, fondasi, modules, capstoneMilestones, perbandingan, lampiran } from './silabus-data.mjs';
+import { completionStatus, isTeachingModule } from './curriculum-quality.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const STUB = '<!-- kerangka:stub -->';
@@ -24,6 +25,7 @@ function statusOf(p) {
   const c = read(p);
   if (c === null || c.startsWith(STUB)) return 'belum';
   if (c.includes(DRAFT)) return 'draft';
+  if (isTeachingModule(p)) return completionStatus(p, c);
   return 'selesai';
 }
 const LABEL = { belum: 'Belum ditulis', draft: 'Draft', selesai: 'Selesai' };

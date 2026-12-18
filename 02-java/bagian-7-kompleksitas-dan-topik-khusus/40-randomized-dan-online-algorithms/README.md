@@ -1,6 +1,7 @@
 # Modul 40 · Randomized (Las Vegas vs Monte Carlo) & online algorithms
 
 > **Track:** Java (Java 25 / Maven) · **Bagian VII:** Teori kompleksitas & optimasi runtime · **Estimasi:** ±3 jam
+> **Prasyarat:** M08 (analisis randomized), M05 (hashing), probabilitas, dan amortized analysis.
 
 Modul ini membedah dua paradigma penting di luar algoritma deterministik offline: **randomized algorithm** (Las Vegas vs Monte Carlo serta amplifikasi probabilitas) dan **online algorithm** (pengambilan keputusan tanpa mengetahui masukan masa depan dengan jaminan **competitive ratio**).
 
@@ -62,6 +63,30 @@ Project mandiri modul ini berada di [kode/pom.xml](kode/pom.xml):
 Set-Location kode
 .\mvnw.cmd -B test
 ```
+
+---
+
+## Bukti dan analisis
+
+**Ski rental 2-competitive.** Beli setelah menyewa `B` hari, untuk biaya `B` dan harga beli `B`. Jika musim berlangsung `D≤B`, algoritma membayar `D`, sama dengan optimum. Jika `D>B`, biaya algoritma `2B`, sedangkan optimum membeli pada biaya `B`; jadi rasio paling banyak 2. Batas ini memasukkan keputusan online tanpa mengetahui `D`.
+
+**Miller–Rabin.** Untuk kandidat ganjil `n`, tulis `n−1=2^s d` dengan `d` ganjil. Jika `n` prima, Fermat dan struktur akar kuadrat modulo prima membatasi hasil rantai kuadrat ke `1` atau `−1`; witness yang melanggar membuktikan komposit. Untuk bilangan 64-bit, basis tertentu memberi determinisme hanya bila batas domain dan basisnya persis yang dibuktikan. Perkalian `long` biasa dapat overflow.
+
+## Latihan
+
+Dengan biaya beli `B=10`, hitung biaya strategi “sewa sampai hari 10 lalu beli” dan optimum untuk musim 4, 10, dan 13 hari; buktikan rasio maksimum 2. Pada LRU kapasitas 2 dan request `A,B,A,C`, hitung miss LRU dan bandingkan clairvoyant optimum.
+
+**Praktik:** uji primality pada batas domain yang didokumentasikan, bilangan genap, kuadrat prima, dan nilai dekat `Long.MAX_VALUE`; jangan memperluas klaim deterministik ke domain yang tidak dibuktikan.
+
+**Rujukan Java:** [`BigInteger.modPow`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigInteger.html#modPow(java.math.BigInteger,java.math.BigInteger)) menghindari overflow pada modular exponentiation.
+
+Solusi beserta kasus batas: [solusi modul 40](solusi/README.md).
+
+## Ringkasan
+
+- Las Vegas menjaga correctness dengan runtime acak; Monte Carlo membatasi probabilitas salah.
+- Klaim deterministik Miller–Rabin berlaku hanya pada domain dan basis yang dibuktikan.
+- Competitive ratio membandingkan biaya online dengan optimum clairvoyant pada input sama.
 
 ---
 

@@ -1,6 +1,6 @@
 # Modul 16 · B-Tree & B+Tree untuk disk & database indexing
 
-> **Track:** C# (C# 14 / .NET 10) · **Bagian III:** Pohon seimbang & indexing · **Estimasi:** ±4 jam
+> **Track:** C# (C# 14 / .NET 10) · **Bagian III:** Pohon seimbang & indexing · **Estimasi:** ±4 jam · **Prasyarat:** Modul 15 (konsep dan implementasi sebelumnya pada track ini).
 
 Pohon biner (AVL dan Red-Black Tree) memiliki tinggi $O(\log_2 n)$, sehingga pada 1 miliar baris data di SSD/disk, setiap pencarian bisa membutuhkan $\sim 30$ kali pembacaan halaman disk terpisah. **B-Tree** dan variannya **B+Tree** menaikkan faktor percabangan (branching factor) menjadi ratusan hingga ribuan kunci per node agar satu node pas dengan ukuran 1 halaman disk (4 KB–16 KB), memangkas tinggi pohon menjadi hanya $3$ atau $4$ tingkat.
 

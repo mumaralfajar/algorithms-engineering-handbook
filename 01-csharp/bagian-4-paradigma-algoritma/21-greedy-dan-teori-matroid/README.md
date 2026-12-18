@@ -1,6 +1,6 @@
 # Modul 21 · Greedy algorithms & pengantar teori matroid
 
-> **Track:** C# (C# 14 / .NET 10) · **Bagian IV:** Paradigma perancangan algoritma · **Estimasi:** ±4 jam
+> **Track:** C# (C# 14 / .NET 10) · **Bagian IV:** Paradigma perancangan algoritma · **Estimasi:** ±4 jam · **Prasyarat:** Modul 20 (konsep dan implementasi sebelumnya pada track ini).
 
 Algoritma **Greedy** mengambil pilihan terbaik secara lokal di setiap langkah tanpa melihat ke belakang. Pendekatan ini sangat cepat, tetapi sering kali menghasilkan solusi suboptimal jika diterapkan sembarangan (misalnya pada 0/1 Knapsack). Modul ini membahas pembuktian formal **Greedy-Choice Property** melalui **Exchange Argument** serta kerangka aljabar **Teori Matroid** yang menjamin kapan Greedy pasti optimal.
 

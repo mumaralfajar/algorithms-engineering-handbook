@@ -1,6 +1,6 @@
 # Modul 37 · Kelas P, NP, co-NP & verifikasi waktu polinomial
 
-> **Track:** C# (C# 14 / .NET 10) · **Bagian VII:** Teori kompleksitas & optimasi runtime · **Estimasi:** ±3 jam · **Status:** Selesai
+> **Track:** C# (C# 14 / .NET 10) · **Bagian VII:** Teori kompleksitas & optimasi runtime · **Estimasi:** ±3 jam · **Status:** Selesai · **Prasyarat:** Analisis polynomial/exponential dan notasi asimtotik (M19, M23).
 
 Teori kompleksitas memisahkan antara seberapa cepat sebuah masalah **diselesaikan** dan seberapa cepat sebuah kandidat solusi (sertifikat) **diverifikasi**. Masalah seperti Hamiltonian Cycle, Subset Sum, dan SAT belum diketahui algoritma polinomialnya, tetapi bukti jawabannya dapat diverifikasi dalam waktu polinomial $O(n^k)$ oleh sebuah polynomial-time verifier.
 
@@ -49,6 +49,21 @@ Implementasi tersedia di [PolynomialVerifiers.cs](kode/src/ComplexityVerifierLab
 Set-Location kode
 dotnet test -c Release
 ```
+
+---
+
+## Bukti dan analisis
+
+Verifier NP hanya perlu menerima/menolak sertifikat yang diberikan dalam waktu polinomial; ia tidak mencari sertifikat. Untuk Hamiltonian cycle, cek panjang V, validitas indeks, tidak ada duplikasi, dan V edge termasuk edge penutup. Sertifikat indeks simpul berukuran O(V log V), jadi tetap polinomial.
+
+Rujukan teknis: [Clay Mathematics Institute: P vs NP](https://www.claymath.org/millennium/p-vs-np/).
+
+## Latihan
+
+1. Susun pemeriksaan untuk siklus `[0,2,1,3]` pada graf 4 simpul.
+2. Mengapa SAT punya verifier polinomial meski enumerasi brute-force eksponensial?
+
+[Solusi lengkap dan pembahasan langkah demi langkah](solusi/README.md).
 
 ---
 

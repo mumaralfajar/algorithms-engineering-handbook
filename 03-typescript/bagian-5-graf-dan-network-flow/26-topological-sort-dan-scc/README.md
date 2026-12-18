@@ -1,6 +1,7 @@
 # Modul 26 · Topological sort, SCC (Kosaraju/Tarjan) & articulation points
 
 > **Track:** TypeScript (TypeScript 7 / Node.js 24) · **Bagian V:** Algoritma graf & network flow · **Estimasi:** ±4 jam · **Status:** Selesai
+> **Prasyarat:** M25 (representasi graf dan DFS/BFS).
 
 Graf dependensi di aplikasi web—seperti resolusi modul bundler (Vite/Rollup) atau evaluasi sel spreadsheet—membutuhkan Topological Sort agar tidak ada dependensi yang dievaluasi sebelum prasyaratnya selesai. Bila siklus hadir, Tarjan atau Kosaraju SCC mengidentifikasi klaster siklus tersebut dalam $\Theta(V + E)$.
 
@@ -59,6 +60,27 @@ pnpm test
 
 - Kahn mengembalikan `null` jika dan hanya jika graf mengandung siklus.
 - Tarjan dan Kosaraju selalu menghasilkan partisi himpunan SCC yang identik.
+
+---
+
+## Analisis, bukti, dan latihan
+
+### Bukti dan analisis topological sort serta SCC
+
+**Kahn.** Pada DAG, selalu ada simpul berderajat masuk nol: bila tidak, menelusuri predecessor terus-menerus dalam graf berhingga akan mengulang simpul dan membentuk siklus. Menghapus simpul nol-indegree dan semua sisi keluarnya mempertahankan DAG; secara induksi urutan yang dihasilkan topologis. Jika proses berhenti sebelum mengeluarkan semua simpul, sisa graf memuat siklus. Dengan queue, kerja $O(V+E)$.
+
+**Tarjan.** `index[u]` adalah waktu discovery, sedangkan `low[u]` adalah index terkecil yang dapat dicapai dari subtree DFS `u` melalui nol atau lebih tree-edge lalu paling banyak satu back-edge menuju node pada stack. Saat anak `v` selesai, `low[u]=min(low[u],low[v])`; untuk edge ke node yang masih di stack, gunakan `index[v]`. Tepat ketika `low[u]=index[u]`, `u` adalah akar SCC; pop sampai `u` menghasilkan satu komponen. Tiap simpul/sisi diproses konstan kali: $O(V+E)$.
+
+## Latihan
+1. Jalankan Kahn pada `0→1, 0→2, 1→3, 2→3`; berikan satu urutan valid dan nilai awal indegree.
+2. Pada `0→1, 1→2, 2→0, 2→3`, tentukan SCC dan tunjukkan alasan `low[0]` menutup komponen.
+3. Tambahkan `3→1`; jelaskan mengapa Kahn tidak dapat menghasilkan urutan lengkap.
+
+[Solusi langkah demi langkah](solusi/README.md).
+
+## Referensi runtime dan implementasi
+
+**Runtime version-sensitive:** modul ini bergantung pada semantik iterable/array standar ECMAScript; untuk pengukuran reproducible pada Node 24, gunakan [`node:perf_hooks`](https://nodejs.org/docs/latest-v24.x/api/perf_hooks.html), bukan asumsi waktu eksekusi tetap.
 
 ---
 

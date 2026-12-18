@@ -1,6 +1,6 @@
 # Modul 40 · Randomized (Las Vegas vs Monte Carlo) & online algorithms
 
-> **Track:** C# (C# 14 / .NET 10) · **Bagian VII:** Teori kompleksitas & optimasi runtime · **Estimasi:** ±3 jam · **Status:** Selesai
+> **Track:** C# (C# 14 / .NET 10) · **Bagian VII:** Teori kompleksitas & optimasi runtime · **Estimasi:** ±3 jam · **Status:** Selesai · **Prasyarat:** Probabilitas dasar, modular arithmetic, dan analisis algoritma online.
 
 Algoritma acak menukar determinisme dengan kesederhanaan dan kecepatan: **Las Vegas** selalu benar tetapi waktu berjalannya acak (mis. Randomized Quicksort), sedangkan **Monte Carlo** waktunya terjamin tetapi memiliki peluang galat satu/dua sisi yang dapat ditekan lewat amplifikasi (mis. Miller-Rabin). Di sisi lain, **algoritma online** harus mengambil keputusan langsung saat input datang satu per satu tanpa mengetahui masa depan.
 
@@ -49,6 +49,21 @@ Implementasi tersedia di [RandomizedOnlineAlgorithms.cs](kode/src/RandomizedOnli
 Set-Location kode
 dotnet test -c Release
 ```
+
+---
+
+## Bukti dan analisis
+
+Ski rental dengan biaya beli B menyewa B−1 hari lalu membeli, sehingga biaya terburuk 2B−1<2B; offline optimum minimal B. Monte Carlo membatasi runtime tetapi dapat memberi jawaban salah dengan probabilitas terkontrol; Las Vegas selalu benar dan runtime-nya yang acak.
+
+Rujukan teknis: [Miller–Rabin primality test](https://cp-algorithms.com/algebra/primality_tests.html#miller-rabin-primality-test) dan analisis algoritma online pada [Introduction to Algorithms (MIT Press)](https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/).
+
+## Latihan
+
+1. Untuk B=5 dan horizon 3 atau 8, hitung biaya strategi sewa lalu beli.
+2. Bedakan karakteristik jaminan Las Vegas dan Monte Carlo.
+
+[Solusi lengkap dan pembahasan langkah demi langkah](solusi/README.md).
 
 ---
 

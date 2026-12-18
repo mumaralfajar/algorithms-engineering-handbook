@@ -1,6 +1,7 @@
 # Modul 03 · Linked list & probabilistic skip list
 
 > **Track:** TypeScript (TypeScript 7 / Node.js 24) · **Bagian I:** Memori & struktur data linear · **Estimasi:** ±4 jam
+> **Prasyarat:** M01 (referensi objek dan kompleksitas operasi).
 
 Linked list menawarkan penyisipan dan penghapusan $O(1)$ ketika posisi node sudah diketahui, tanpa perlu realokasi buffer. Namun pencarian pada linked list biasa tetap $\Theta(n)$ dan sangat tidak ramah terhadap CPU cache karena pointer chasing. **Skip List** mengatasi pencarian linear tersebut dengan menambah jalur ekspres probabilistik sehingga pencarian, penyisipan, dan penghapusan berjalan dalam $O(\log n)$ ekspektasi tanpa rotasi pohon yang rumit.
 
@@ -70,7 +71,7 @@ pnpm test
 ```
 
 > [!IMPORTANT]
-> **Di dunia nyata:** Redis Sorted Set (`zset`) dan struktur memtable pada RocksDB/LevelDB memilih Skip List daripada Red-Black Tree karena implementasi penyisipan serentak (concurrent lock-free) pada Skip List jauh lebih sederhana secara lokal tanpa perlu rotasi global.
+> **Di dunia nyata:** Skip List dipakai pada sejumlah struktur terurut dan MemTable. Bentuk dasarnya tidak otomatis mendukung akses concurrent atau lock-free; implementasi serentak memerlukan sinkronisasi/operasi atomik, safe publication, dan strategi pengelolaan umur node.
 
 > [!WARNING]
 > **Jebakan:** Menggunakan `Math.random()` langsung di dalam Skip List membuat perilaku dan bug urutan pointer mustahil diulang saat debugging. Selalu suntikkan PRNG deterministik (seperti Mulberry32 dengan seed eksplisit) pada lapisan uji dan benchmark.

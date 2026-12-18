@@ -1,6 +1,6 @@
 # Modul 28 · Single-source shortest paths: Bellman-Ford, Dijkstra & A*
 
-> **Track:** C# (C# 14 / .NET 10) · **Bagian V:** Algoritma graf & network flow · **Estimasi:** ±4 jam · **Status:** Selesai
+> **Track:** C# (C# 14 / .NET 10) · **Bagian V:** Algoritma graf & network flow · **Estimasi:** ±4 jam · **Status:** Selesai · **Prasyarat:** M25 dan M09 (priority queue untuk Dijkstra).
 
 Pencarian lintasan terpendek dari satu simpul sumber bergantung pada sifat bobot edge dan ketersediaan heuristik tujuan. Dijkstra bekerja cepat dalam $O((V + E) \log V)$ untuk bobot non-negatif, Bellman-Ford menangani bobot negatif sekaligus mendeteksi siklus negatif dalam $O(VE)$, dan A* memfokuskan eksplorasi menuju target menggunakan fungsi heuristik.
 
@@ -50,6 +50,21 @@ Implementasi tersedia di [kode/src/ShortestPathLab/ShortestPathAlgorithms.cs](ko
 Set-Location kode
 dotnet test -c Release
 ```
+
+---
+
+## Bukti dan analisis
+
+Setiap label jarak finite adalah bobot lintasan yang benar-benar ditemukan. Dengan bobot nonnegatif, Dijkstra boleh memfinalkan label minimum yang belum diproses karena lintasan alternatif melalui simpul berlabel lebih besar tak dapat memperbaikinya. Bellman–Ford cukup V−1 putaran karena lintasan sederhana punya paling banyak V−1 edge; perbaikan pada putaran berikutnya membuktikan siklus negatif terjangkau.
+
+Rujukan teknis: [Dijkstra](https://cp-algorithms.com/graph/dijkstra.html) dan [Bellman–Ford](https://cp-algorithms.com/graph/bellman_ford.html).
+
+## Latihan
+
+1. Hitung jarak Bellman–Ford pada `s→a:4, s→b:5, a→b:-2, b→c:3`.
+2. Beri contoh bobot negatif yang membuat finalisasi greedy Dijkstra salah.
+
+[Solusi lengkap dan pembahasan langkah demi langkah](solusi/README.md).
 
 ---
 

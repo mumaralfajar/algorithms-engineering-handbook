@@ -1,6 +1,6 @@
 # Modul 38 · NP-Completeness & reduksi polinomial formal
 
-> **Track:** C# (C# 14 / .NET 10) · **Bagian VII:** Teori kompleksitas & optimasi runtime · **Estimasi:** ±4 jam · **Status:** Selesai
+> **Track:** C# (C# 14 / .NET 10) · **Bagian VII:** Teori kompleksitas & optimasi runtime · **Estimasi:** ±4 jam · **Status:** Selesai · **Prasyarat:** M37 (sertifikat, verifier, dan kelas NP).
 
 Untuk membuktikan suatu masalah baru $B$ adalah NP-Hard, kita mereduksi masalah NP-Complete yang sudah dikenal $A$ ke $B$ dalam waktu polinomial ($A \le_p B$). Artinya, jika Anda punya solver polinomial untuk $B$, Anda otomatis bisa menyelesaikan $A$ dalam waktu polinomial.
 
@@ -52,6 +52,21 @@ Implementasi tersedia di [PolynomialReductions.cs](kode/src/NpReductionLab/Polyn
 Set-Location kode
 dotnet test -c Release
 ```
+
+---
+
+## Bukti dan analisis
+
+Reduksi many-one f harus polynomial-time dan memenuhi x∈A iff f(x)∈B. Pada reduksi 3-SAT ke Clique, tiap literal clause menjadi vertex; vertex dari clause berbeda terhubung jika tidak saling negasi. Clique sebesar jumlah clause memilih literal benar yang konsisten. Bukti perlu completeness dan soundness.
+
+Rujukan teknis: [Introduction to Algorithms (MIT Press), bab NP-Completeness](https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/).
+
+## Latihan
+
+1. Untuk `(x∨y∨¬z)∧(¬x∨z∨w)`, bentuk vertex dan pasangan yang tidak terhubung; tentukan k.
+2. Syarat apa selain hubungan informal agar pemetaan valid sebagai reduksi?
+
+[Solusi lengkap dan pembahasan langkah demi langkah](solusi/README.md).
 
 ---
 

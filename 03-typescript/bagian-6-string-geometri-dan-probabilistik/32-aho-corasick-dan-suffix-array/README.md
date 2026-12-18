@@ -1,6 +1,7 @@
 # Modul 32 · Aho-Corasick automaton, Suffix Array & LCP
 
 > **Track:** TypeScript (TypeScript 7 / Node.js 24) · **Bagian VI:** String, geometri & struktur probabilistik · **Estimasi:** ±4 jam · **Status:** Selesai
+> **Prasyarat:** M31 (pencocokan string dan border/prefix).
 
 Aho-Corasick mengompilasi kamus pola menjadi satu state machine Trie ber-failure-link agar pemindaian ribuan kata kunci berjalan dalam satu pass $O(N + K)$. Sementara itu, Suffix Array + LCP di atas `Int32Array` mengindeks seluruh sufiks teks statis dalam $O(N \log N)$ dengan jejak memori jauh lebih kecil dibanding Suffix Tree.
 
@@ -57,6 +58,27 @@ pnpm test
 
 - `outputLink` pada Aho-Corasick memastikan setiap kecocokan pola tumpang tindih dilaporkan dalam $O(1)$ per kecocokan.
 - Prefix Doubling + Counting Sort membangun Suffix Array dalam $O(N \log N)$ dan Kasai menghasilkan LCP dalam $\Theta(N)$.
+
+---
+
+## Analisis, bukti, dan latihan
+
+### Bukti dan analisis Aho–Corasick serta suffix array
+
+Aho–Corasick menggabungkan trie pola dan failure link. Failure link suatu state menunjuk suffix terpanjang yang juga prefix trie. Saat membaca karakter, failure link diikuti sampai transisi tersedia atau akar tercapai; state tidak mundur pada teks. Dengan output link untuk pola yang menjadi suffix state, semua match dilaporkan. Biaya pencarian $O(n+z)$ setelah automaton dibangun, untuk teks panjang n dan z hasil.
+
+Suffix array dengan doubling mengurutkan suffix berdasarkan pasangan rank dua blok sepanjang `k`; setiap putaran menggandakan prefix yang sudah dibedakan. Ada $O(\log n)$ putaran dan sort tiap putaran $O(n\log n)$ pada implementasi comparison-sort, sehingga batas sederhana $O(n\log^2 n)$ (atau dapat ditingkatkan dengan radix sort). LCP Kasai amortizes perbandingan karakter dengan menurunkan panjang reuse paling banyak satu tiap posisi, menghasilkan $O(n)$.
+
+## Latihan
+1. Untuk pola `he`, `she`, `his`, `hers`, state saat teks berakhir pada `she` harus melaporkan pola apa saja?
+2. Untuk string `banana`, suffix array berisi indeks awal dalam urutan apa?
+3. Gunakan `n(n+1)/2 - ΣLCP[i]` untuk memperoleh jumlah substring berbeda pada `banana`.
+
+[Solusi langkah demi langkah](solusi/README.md).
+
+## Referensi runtime dan implementasi
+
+**Runtime version-sensitive:** string JavaScript diindeks sebagai unit UTF-16; bila alfabet dimaksudkan sebagai code point, normalisasi/iterasi harus eksplisit. Rujuk [ECMAScript String iterator](https://tc39.es/ecma262/#sec-string.prototype-@@iterator).
 
 ---
 

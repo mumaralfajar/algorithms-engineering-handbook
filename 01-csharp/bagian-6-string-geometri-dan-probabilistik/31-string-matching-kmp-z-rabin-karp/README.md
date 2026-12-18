@@ -1,6 +1,6 @@
 # Modul 31 · String matching: Rabin-Karp, KMP & Z-Algorithm
 
-> **Track:** C# (C# 14 / .NET 10) · **Bagian VI:** String, geometri & struktur probabilistik · **Estimasi:** ±4 jam · **Status:** Selesai
+> **Track:** C# (C# 14 / .NET 10) · **Bagian VI:** String, geometri & struktur probabilistik · **Estimasi:** ±4 jam · **Status:** Selesai · **Prasyarat:** Dasar string dan array (M01–M02), serta analisis kompleksitas.
 
 Pencarian substring naif membutuhkan $\Theta(nm)$ pada kasus terburuk (misalnya mencari `"aa...ab"` di dalam `"aa...aa"`). Knuth-Morris-Pratt (KMP) dan Z-Algorithm menurunkannya menjadi $\Theta(n + m)$ tanpa pernah memundurkan pointer teks, sementara Rabin-Karp memakai rolling hash untuk pencocokan rata-rata $O(n + m)$ yang mudah diperluas ke pencocokan multi-pola atau 2D.
 
@@ -49,6 +49,21 @@ Implementasi tersedia di [StringMatcher.cs](kode/src/StringMatchingLab/StringMat
 Set-Location kode
 dotnet test -c Release
 ```
+
+---
+
+## Bukti dan analisis
+
+Prefix-function KMP menyimpan prefix proper terpanjang yang juga suffix. Saat mismatch, fallback ke `π[j−1]` mempertahankan kandidat yang konsisten tanpa memundurkan indeks teks, sehingga waktu Θ(n+m). Hash Rabin–Karp hanya filter; collision harus diverifikasi dengan perbandingan substring exact.
+
+Rujukan teknis: [Prefix function dan KMP](https://cp-algorithms.com/string/prefix-function.html) serta [Rabin–Karp](https://cp-algorithms.com/string/rabin-karp.html).
+
+## Latihan
+
+1. Temukan semua `aba` pada `ababa`; jelaskan fallback setelah match pertama.
+2. Mengapa hash cocok belum membuktikan substring sama?
+
+[Solusi lengkap dan pembahasan langkah demi langkah](solusi/README.md).
 
 ---
 

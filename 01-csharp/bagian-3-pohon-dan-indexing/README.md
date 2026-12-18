@@ -7,11 +7,11 @@ Binary Search Tree, AVL Tree, Red-Black Tree beserta pembuktian invariant, B-Tre
 
 | # | Modul | Estimasi | Status |
 |---|---|---|---|
-| 13 | [Binary Search Tree & Order-Statistic Tree](13-bst-dan-order-statistic-tree/README.md) | 3 jam | Selesai |
-| 14 | [AVL Tree & rotasi seimbang](14-avl-tree/README.md) | 4 jam | Selesai |
-| 15 | [Red-Black Tree & pembuktian invariant formal](15-red-black-tree/README.md) | 5 jam | Selesai |
-| 16 | [B-Tree & B+Tree untuk disk & database indexing](16-btree-dan-bplus-tree/README.md) | 4 jam | Selesai |
-| 17 | [Segment Tree (lazy propagation) & Fenwick Tree (BIT)](17-segment-tree-dan-fenwick-bit/README.md) | 4 jam | Selesai |
-| 18 | [Trie, compressed radix tree & Patricia trie](18-trie-dan-radix-tree/README.md) | 3 jam | Selesai |
+| 13 | [Binary Search Tree & Order-Statistic Tree](13-bst-dan-order-statistic-tree/README.md) | 3 jam | Draft |
+| 14 | [AVL Tree & rotasi seimbang](14-avl-tree/README.md) | 4 jam | Draft |
+| 15 | [Red-Black Tree & pembuktian invariant formal](15-red-black-tree/README.md) | 5 jam | Draft |
+| 16 | [B-Tree & B+Tree untuk disk & database indexing](16-btree-dan-bplus-tree/README.md) | 4 jam | Draft |
+| 17 | [Segment Tree (lazy propagation) & Fenwick Tree (BIT)](17-segment-tree-dan-fenwick-bit/README.md) | 4 jam | Draft |
+| 18 | [Trie, compressed radix tree & Patricia trie](18-trie-dan-radix-tree/README.md) | 3 jam | Draft |
 
 ← [Track C#](../README.md) · [Silabus](../../SILABUS.md)

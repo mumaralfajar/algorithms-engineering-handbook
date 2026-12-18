@@ -44,7 +44,7 @@
 ## D
 
 - **Differential Testing:** Teknik pengujian dengan membandingkan hasil implementasi baru terhadap referensi sederhana (oracle) atau standard library pada ribuan input acak.
-- **Dinic's Algorithm:** Algoritma Maximum Flow menggunakan level graph (BFS) dan blocking flow (DFS) dengan kompleksitas $O(V^2 E)$ atau $O(E\sqrt{V})$ pada graf unit.
+- **Dinic's Algorithm:** Algoritma Maximum Flow menggunakan level graph (BFS) dan blocking flow (DFS), dengan batas umum $O(V^2E)$. Pada unit network, termasuk konstruksi bipartite matching, batasnya $O(E\sqrt{V})$; untuk unit-capacity network umum, salah satu batasnya $O(E\sqrt{E})$.
 - **Disjoint Set Union (DSU):** Struktur data union-find yang mengelola partisi himpunan saling lepas; dengan union by rank dan path compression mencapai kompleksitas amortized $O(\alpha(n))$ per operasi.
 - **Dynamic Programming (DP):** Teknik optimasi untuk masalah dengan optimal substructure dan overlapping subproblems, diimplementasikan via memoization (top-down) atau tabulation (bottom-up).
 
@@ -112,7 +112,7 @@
 
 ## Q
 
-- **Quickselect / Quicksort:** Algoritma berbasis partisi pivot; Quicksort rata-rata $O(n \log n)$ dengan worst case $O(n^2)$ kecuali menggunakan randomized pivot atau introsort.
+- **Quickselect / Quicksort:** Algoritma berbasis partisi pivot; randomized Quicksort memiliki ekspektasi $O(n \log n)$ untuk input tetap, tetapi worst case tetap $O(n^2)$. Introsort membatasi kedalaman Quicksort dan fallback ke Heapsort untuk menjamin worst case $O(n \log n)$.
 
 ## R
 
@@ -122,10 +122,10 @@
 ## S
 
 - **Segment Tree:** Pohon biner berbasis interval untuk range query dan range update (via lazy propagation) dalam waktu $O(\log n)$.
-- **Skip List:** Struktur data terurut probabilistik berlapis-lapis dengan ekspektasi pencarian, penyisipan, dan penghapusan $O(\log n)$.
+- **Skip List:** Struktur data terurut probabilistik berlapis-lapis dengan ekspektasi pencarian, penyisipan, dan penghapusan $O(\log n)$ untuk model pengacakan standar; sifat concurrent atau lock-free bergantung pada implementasi.
 - **Strongly Connected Component (SCC):** Subgraf maksimal di mana setiap pasangan simpul saling dapat dicapai dalam graf berarah (algoritma Kosaraju dan Tarjan dalam $O(V+E)$).
 - **Structural Induction:** Varian induksi matematis yang membuktikan properti struktur data rekursif (seperti pohon atau list) dari kasus dasar menuju gabungan sub-struktur.
-- **Suffix Array & LCP Array:** Array indeks seluruh sufiks string terurut leksikografis beserta panjang awalan bersama (dibangun dalam $O(n)$ lewat algoritma Kasai).
+- **Suffix Array & LCP Array:** Suffix Array menyimpan indeks sufiks dalam urutan leksikografis; algoritma Kasai membangun LCP array dalam $O(n)$ setelah Suffix Array tersedia.
 
 ## T
 
@@ -135,7 +135,7 @@
 
 ## U
 
-- **Universal Hashing:** Pemilihan fungsi hash secara acak dari keluarga fungsi tertentu sehingga probabilitas kolisi dua kunci berbeda tetap kecil ($\le 1/m$) terhadap input adversial.
+- **Universal Hashing:** Pemilihan fungsi hash acak dari keluarga fungsi tertentu sehingga untuk setiap pasangan kunci berbeda yang ditetapkan sebelum fungsi dipilih, peluang kolisinya dibatasi (misalnya $\le 1/m$ untuk tabel berukuran $m$ pada keluarga universal).
 
 ## V
 

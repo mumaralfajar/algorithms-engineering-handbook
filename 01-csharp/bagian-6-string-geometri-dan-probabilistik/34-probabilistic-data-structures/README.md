@@ -1,6 +1,6 @@
 # Modul 34 · Struktur data probabilistik: Bloom Filter, Count-Min Sketch & HyperLogLog
 
-> **Track:** C# (C# 14 / .NET 10) · **Bagian VI:** String, geometri & struktur probabilistik · **Estimasi:** ±4 jam · **Status:** Selesai
+> **Track:** C# (C# 14 / .NET 10) · **Bagian VI:** String, geometri & struktur probabilistik · **Estimasi:** ±4 jam · **Status:** Selesai · **Prasyarat:** M05 (hashing), probabilitas dasar dan analisis ekspektasian.
 
 Ketika himpunan data mencapai miliaran entri, menyimpan `HashSet<string>` atau `Dictionary<string, long>` persis di RAM tidak lagi ekonomis. Struktur data probabilistik menukar sedikit ketepatan deterministik dengan penghematan memori hingga 100×–1000× menggunakan ruang sublinear $O(1)$ per elemen.
 
@@ -49,6 +49,21 @@ Implementasi tersedia di [ProbabilisticStructures.cs](kode/src/ProbabilisticLab/
 Set-Location kode
 dotnet test -c Release
 ```
+
+---
+
+## Bukti dan analisis
+
+Bloom Filter tidak false-negative: insert menyetel k bit dan bit tidak dihapus, sehingga item tersimpan selalu lolos query. Item lain dapat lolos sebagai false-positive. Perkiraan peluangnya `(1−e^(−kn/m))^k`; optimum k≈(m/n)ln2. Count-Min Sketch hanya overestimate sebab collision menambah counter.
+
+Rujukan teknis: [Bloom, “Space/Time Trade-offs in Hash Coding with Allowable Errors”](https://doi.org/10.1145/362686.362692).
+
+## Latihan
+
+1. Jelaskan hasil query terhadap item yang baru dimasukkan dan terhadap key berbeda dengan hash sama.
+2. Sketch melaporkan frekuensi 15 untuk key yang frekuensi sebenarnya 12. Batas arah error?
+
+[Solusi lengkap dan pembahasan langkah demi langkah](solusi/README.md).
 
 ---
 

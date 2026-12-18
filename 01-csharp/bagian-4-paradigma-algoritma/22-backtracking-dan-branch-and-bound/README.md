@@ -1,6 +1,6 @@
 # Modul 22 · Backtracking, pruning & branch-and-bound
 
-> **Track:** C# (C# 14 / .NET 10) · **Bagian IV:** Paradigma perancangan algoritma · **Estimasi:** ±3 jam
+> **Track:** C# (C# 14 / .NET 10) · **Bagian IV:** Paradigma perancangan algoritma · **Estimasi:** ±3 jam · **Prasyarat:** Modul 21 (konsep dan implementasi sebelumnya pada track ini).
 
 Untuk persoalan NP-Hard atau pencacahan kendala (constraint satisfaction) di mana struktur subproblem tidak dapat diringkas menjadi tabel DP polinomial, **Backtracking** menelusuri pohon ruang pencarian secara mendalam dan memangkas cabang sesegera mungkin ketika kendala dilanggar. **Branch-and-Bound** melangkah lebih jauh pada persoalan optimasi dengan menghitung batas atas (upper bound) relaksasi agar cabang yang mustahil melampaui solusi terbaik saat ini langsung dipangkas.
 

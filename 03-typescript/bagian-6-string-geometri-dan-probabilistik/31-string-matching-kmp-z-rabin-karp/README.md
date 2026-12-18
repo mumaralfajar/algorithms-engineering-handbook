@@ -1,6 +1,7 @@
 # Modul 31 · String matching: Rabin-Karp, KMP & Z-Algorithm
 
 > **Track:** TypeScript (TypeScript 7 / Node.js 24) · **Bagian VI:** String, geometri & struktur probabilistik · **Estimasi:** ±4 jam · **Status:** Selesai
+> **Prasyarat:** M01 (array/string) dan dasar fungsi prefiks.
 
 Pencarian pola secara naif memakan waktu $\Theta(nm)$ pada kasus terburuk. KMP dan Z-Algorithm menurunkannya menjadi $\Theta(n + m)$ deterministik dengan menghindari pemunduran indeks teks, sedangkan Rabin-Karp memakai rolling hash yang sangat berguna untuk pencocokan multi-pola dan content-defined chunking.
 
@@ -58,6 +59,27 @@ pnpm test
 
 - KMP dan Z-Algorithm menjamin waktu $\Theta(n + m)$ pada semua input.
 - Rabin-Karp wajib memverifikasi kecocokan aktual (`text.startsWith(pattern, i)`) saat hash cocok agar bebas false positive.
+
+---
+
+## Analisis, bukti, dan latihan
+
+### Bukti dan analisis pencocokan string
+
+Prefix function `π[i]` menyimpan panjang border terpanjang proper prefix yang juga suffix untuk `pattern[0..i]`. Ketika karakter tidak cocok, kandidat border berikutnya adalah `π[j-1]`: border lebih panjang lain pasti juga border dari border sebelumnya. Setiap fallback menurunkan `j`, sementara keberhasilan menaikkannya paling banyak sekali per karakter; total kerja preprocessing dan pencarian $O(n+m)$, tanpa mundur pada indeks teks.
+
+Rabin–Karp memakai hash rolling untuk menapis jendela. Kesamaan hash hanya kandidat, bukan bukti string sama; verifikasi karakter mencegah collision menghasilkan false match. Dengan hash acak dan aritmetika modulo yang tepat, collision probabilistik rendah, tetapi worst case deterministik tetap dapat $O(nm)$.
+
+## Latihan
+1. Hitung prefix function untuk `ababaca`.
+2. Jika KMP sedang cocok sepanjang 5 karakter lalu mismatch, bagaimana prefix function menentukan posisi pattern berikutnya tanpa mengulang teks?
+3. Mengapa Rabin–Karp wajib memverifikasi substring setelah hash sama?
+
+[Solusi langkah demi langkah](solusi/README.md).
+
+## Referensi runtime dan implementasi
+
+**Runtime version-sensitive:** indeks string JavaScript bekerja atas unit UTF-16, bukan otomatis code point; lihat spesifikasi [`String.prototype.charCodeAt`](https://tc39.es/ecma262/#sec-string.prototype.charcodeat) dan dokumentasi [`String`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String).
 
 ---
 

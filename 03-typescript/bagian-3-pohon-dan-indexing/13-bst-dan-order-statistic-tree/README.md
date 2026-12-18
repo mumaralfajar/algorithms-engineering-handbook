@@ -1,6 +1,7 @@
 # Modul 13 · Binary Search Tree & Order-Statistic Tree
 
 > **Track:** TypeScript (TypeScript 7 / Node.js 24) · **Bagian III:** Pohon seimbang & indexing · **Estimasi:** ±3 jam
+> **Prasyarat:** M07 (urutan total dan rekursi pohon).
 
 Binary Search Tree (BST) menjaga urutan kunci terstruktur sehingga pencarian, penyisipan, penghapusan, serta pencarian tetangga terdekat (`successor` dan `predecessor`) berjalan dalam waktu $O(h)$. Dengan mengaugmentasi setiap simpul memakai atribut ukuran subpohon (`size`), BST berubah menjadi **Order-Statistic Tree** yang mampu menjawab query peringkat (`select(k)` dan `rank(key)`) dalam $O(h)$.
 

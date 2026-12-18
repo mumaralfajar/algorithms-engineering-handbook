@@ -1,6 +1,7 @@
 # Modul 33 · Computational geometry: orientation, Convex Hull & Closest Pair
 
 > **Track:** TypeScript (TypeScript 7 / Node.js 24) · **Bagian VI:** String, geometri & struktur probabilistik · **Estimasi:** ±4 jam · **Status:** Selesai
+> **Prasyarat:** M07 (sorting) dan geometri koordinat dasar.
 
 Di JavaScript/TypeScript, tipe `number` hanya eksak hingga $2^{53} - 1$. Ketika koordinat peta atau kanvas bernilai besar ($10^8$–$10^9$), perkalian cross product $(b_x - a_x)(c_y - a_y)$ melampaui $2^{53}$ dan merusak predikat orientasi. Menggunakan `bigint` membuat uji orientasi, perpotongan segmen, Convex Hull, dan Closest Pair menjadi 100% eksak.
 
@@ -58,6 +59,27 @@ pnpm test
 
 - Andrew's Monotone Chain mengurutkan titik secara leksikografis tanpa perlu menghitung sudut polar.
 - Membandingkan kuadrat jarak (`dx*dx + dy*dy`) menghindari akar kuadrat `Math.sqrt` yang mahal dan tidak eksak.
+
+---
+
+## Analisis, bukti, dan latihan
+
+### Bukti dan analisis geometri komputasional
+
+Untuk titik `a,b,c`, tanda orientasi sama dengan tanda determinan $(b_x-a_x)(c_y-a_y)-(b_y-a_y)(c_x-a_x)$. Nilai positif/negatif membedakan belok kiri/kanan; nol berarti kolinear. Andrew monotone chain mengurutkan titik lalu membangun rantai bawah dan atas. Saat tiga titik terakhir tidak membentuk belok kiri ketat, titik tengah tidak dapat menjadi vertex hull pada rantai itu dan dihapus. Tiap titik ditambahkan/dikeluarkan konstan kali setelah sorting: $O(n\log n)$ total.
+
+Presisi menentukan kebenaran tanda. Float64 dapat membulatkan determinan dekat nol; untuk koordinat integer terbatas, aritmetika integer lebar atau `BigInt` menjaga tanda eksak, dengan biaya lebih tinggi. Implementasi modul memakai `BigInt` pada kuadrat jarak.
+
+## Latihan
+1. Hitung orientasi untuk `(0,0),(2,0),(1,1)` dan `(0,0),(2,0),(3,0)`.
+2. Tentukan hull titik persegi panjang dengan satu titik interior.
+3. Mengapa menghapus titik kolinear di tengah sisi dapat tetap menghasilkan hull yang benar? Kapan aplikasi mungkin perlu mempertahankan semua titik boundary?
+
+[Solusi langkah demi langkah](solusi/README.md).
+
+## Referensi runtime dan implementasi
+
+**Runtime version-sensitive:** `Number` adalah binary64; batas representasi integer aman dijelaskan pada [`Number.MAX_SAFE_INTEGER`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/MAX_SAFE_INTEGER). Gunakan `BigInt` bila domain koordinat menuntut determinan eksak.
 
 ---
 

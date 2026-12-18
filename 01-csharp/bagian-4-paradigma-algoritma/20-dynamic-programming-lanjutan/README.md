@@ -1,6 +1,6 @@
 # Modul 20 · DP lanjutan: interval, tree, bitmask & digit DP
 
-> **Track:** C# (C# 14 / .NET 10) · **Bagian IV:** Paradigma perancangan algoritma · **Estimasi:** ±4 jam
+> **Track:** C# (C# 14 / .NET 10) · **Bagian IV:** Paradigma perancangan algoritma · **Estimasi:** ±4 jam · **Prasyarat:** Modul 19 (konsep dan implementasi sebelumnya pada track ini).
 
 Ketika state DP tidak lagi berupa indeks linear tunggal $(i, c)$, kita memodelkan ruang keadaan ke dalam rentang sub-interval, struktur pohon, himpunan bagian bitmask, maupun digit desimal. Modul ini membedah empat pola DP lanjutan terpenting beserta implementasi dan verifikasi oracle-nya.
 

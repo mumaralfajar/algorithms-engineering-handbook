@@ -1,8 +1,9 @@
 # Modul 05 · Hash table: chaining, open addressing & universal hashing
 
 > **Track:** TypeScript (TypeScript 7 / Node.js 24) · **Bagian I:** Memori & struktur data linear · **Estimasi:** ±4 jam
+> **Prasyarat:** M01 (objek/array) dan konsep kesetaraan kunci.
 
-Hash table menjanjikan operasi `get`, `set`, dan `delete` dalam waktu $O(1)$ ekspektasi, tetapi sebuah fungsi hash deterministik yang buruk dapat diserang dengan pola kunci yang selalu bertabrakan sehingga performa jatuh ke $\Theta(n)$ per operasi. Modul ini membahas pembuktian **Universal Hashing**, perbandingan **Separate Chaining** dan **Robin Hood Hashing** dengan backward-shift deletion, serta struktur internal `Map`/`Set` pada V8.
+Dengan load factor yang dibatasi, hash table dapat memberi biaya operasi $O(1)$ ekspektasi atas pemilihan fungsi hash untuk suatu himpunan kunci tetap yang dipilih independen dari fungsi tersebut. Itu bukan jaminan worst-case: tabrakan tetap dapat membuat satu operasi berbiaya $\Theta(n)$, dan batas universal tidak umumnya melindungi dari adversary adaptif yang memilih kunci setelah mengetahui fungsi hash. Modul ini membahas **Universal Hashing**, **Separate Chaining**, **Robin Hood Hashing** dengan backward-shift deletion, serta `Map`/`Set` pada V8.
 
 ---
 
@@ -17,11 +18,13 @@ Setelah menyelesaikan modul ini, Anda mampu:
 
 ## 1. Universal hashing & batas tabrakan
 
-Keluarga fungsi hash $\mathcal{H}$ disebut **universal** jika untuk setiap pasangan kunci berbeda $x \neq y$ dan $h$ dipilih seragam acak dari $\mathcal{H}$:
+Keluarga fungsi hash $\mathcal{H}$ disebut **universal** jika untuk setiap pasangan kunci berbeda $x \neq y$, ketika $h$ dipilih seragam acak dari $\mathcal{H}$:
 
 $$
 \Pr_{h \in \mathcal{H}}[h(x) = h(y)] \le \frac{1}{m}
 $$
+
+Ekspektasi di sini diambil atas pilihan acak `h`, untuk kunci tetap yang pemilihannya independen dari `h`. Untuk himpunan tetap berisi `n` kunci, ekspektasi jumlah kunci lain yang bertabrakan dengan satu kunci tertentu paling banyak $(n-1)/m$; ini memberi batas ekspektasi panjang rantai, bukan batas maksimum. Himpunan kunci tertentu masih dapat bertabrakan semua, dan jaminan tersebut tidak berlaku umum bila penyerang dapat mengadaptasi kunci setelah mengamati fungsi hash.
 
 Untuk bilangan prima besar $p = 2^{31} - 1$ dan parameter acak $a \in \{1, \dots, p-1\}, b \in \{0, \dots, p-1\}$:
 

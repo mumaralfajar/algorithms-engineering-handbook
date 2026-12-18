@@ -9,7 +9,7 @@ Untuk array primitif seperti `int[]` dan `long[]` (di mana stabilitas tidak rele
 ## Tujuan pembelajaran
 
 Setelah menyelesaikan modul ini, Anda mampu:
-1. Membuktikan ekspektasi $2n \ln n = \Theta(n \log n)$ pada Randomized Quicksort menggunakan Indicator Random Variables.
+1. Membuktikan batas ekspektasi $O(n \log n)$ perbandingan pada Randomized Quicksort menggunakan Indicator Random Variables.
 2. Mengimplementasikan partisi Lomuto, Hoare, 3-Way (Dutch National Flag), dan Dual-Pivot Quicksort.
 3. Menjelaskan mengapa Dual-Pivot Quicksort memangkas cache traffic dibandingkan 1-pivot pada JVM.
 
@@ -17,13 +17,13 @@ Setelah menyelesaikan modul ini, Anda mampu:
 
 ## 1. Analisis matematis
 
-Menggunakan Indicator Random Variable $X_{ij} = I\{z_i \text{ dibandingkan dengan } z_j\}$ (elemen terurut ke-$i$ dan ke-$j$), probabilitas keduanya dibandingkan adalah $\frac{2}{j-i+1}$, sehingga:
+Anggap input ditetapkan sebelum random bits algoritma diketahui dan pivot dipilih secara acak seragam pada setiap partisi. Untuk input tetap tersebut, gunakan Indicator Random Variable $X_{ij} = I\{z_i \text{ dibandingkan dengan } z_j\}$ (elemen terurut ke-$i$ dan ke-$j$); probabilitas keduanya dibandingkan adalah $\frac{2}{j-i+1}$, sehingga:
 
 $$
 E[X] = \sum_{i=1}^{n-1} \sum_{j=i+1}^{n} \frac{2}{j - i + 1} < 2n H_n = \Theta(n \log n)
 $$
 
-Pada **Dual-Pivot Quicksort**, walaupun rata-rata jumlah perbandingan sedikit lebih tinggi ($\approx 1{,}9 n \ln n$ vs $2 n \ln n$), jumlah swap berkurang dan seluruh blok tengah $[p_1, p_2]$ langsung terfilter dalam satu kali pemindaian cache line dari RAM ke L1!
+Pada **Dual-Pivot Quicksort**, jumlah perbandingan dan pertukaran bergantung pada varian serta distribusi input. Banyak implementasi mengurangi beberapa jenis operasi dengan memakai dua pivot, tetapi hal itu tidak dengan sendirinya menjamin lebih sedikit cache miss; efeknya harus diukur pada workload dan runtime yang dituju.
 
 ---
 
@@ -62,7 +62,7 @@ Project Maven mandiri tersedia di [kode/pom.xml](kode/pom.xml):
 
 ## Ringkasan
 
-- Randomized Quicksort menjamin ekspektasi $O(n \log n)$ untuk sembarang input.
+- Untuk setiap input tetap, Randomized Quicksort memiliki ekspektasi $O(n \log n)$ atas pilihan pivot; batas ini tidak mengasumsikan adaptive adversary yang melihat random bits.
 - 3-Way Quicksort menyelesaikan input banyak duplikat dalam $\Theta(n)$.
 - Dual-Pivot Quicksort adalah mesin di balik `Arrays.sort(int[])` pada JDK 25 karena efisiensi cache line.
 

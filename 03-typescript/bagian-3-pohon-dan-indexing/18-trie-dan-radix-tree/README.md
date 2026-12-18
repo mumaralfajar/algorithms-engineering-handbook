@@ -1,6 +1,7 @@
 # Modul 18 · Trie, compressed radix tree & Patricia trie
 
 > **Track:** TypeScript (TypeScript 7 / Node.js 24) · **Bagian III:** Pohon seimbang & indexing · **Estimasi:** ±3 jam
+> **Prasyarat:** M13 (pohon pencarian dan urutan leksikografis).
 
 **Trie** mengindeks string karakter demi karakter sehingga lookup dan pencarian prefix berjalan dalam $O(L)$ terhadap panjang kunci $L$. **Compressed Radix Tree (Patricia Trie)** memampatkan rantai node non-terminal beranak tunggal menjadi satu edge string utuh—menjadi struktur dasar fitur autocomplete pada Capstone Search Engine Track TypeScript.
 
